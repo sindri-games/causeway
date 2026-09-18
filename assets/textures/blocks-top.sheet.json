@@ -2,7 +2,7 @@
   "format_version": 1,
   "anchor": "center",
   "grid": {
-    "columns": 10,
+    "columns": 11,
     "rows": 1,
     "names": [
       "ground-0",
@@ -14,10 +14,11 @@
       "stone-0",
       "stone-1",
       "plank",
-      "water"
+      "water",
+      "plank-slab"
     ],
     "size": [
-      520,
+      572,
       52
     ],
     "margin": [
