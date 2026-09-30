@@ -71,7 +71,7 @@
         },
         "sindri.tile_volume": {
           "cells": [],
-          "tileset": "causeway.tileset.json"
+          "tileset": "causeway.tileset"
         }
       }
     },
