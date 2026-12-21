@@ -7,11 +7,11 @@
 //! built by `tools/causeway_art.py`.
 //!
 //! **There are no game rules in this crate.** It opens the project in the one
-//! host every export ships, and keeps the offscreen tools -- the capture and
-//! the benchmark -- that play any project the way that host does.
+//! host every export ships, and photographs it offscreen the way that host
+//! plays it.
 
-/// Any project played offscreen, for the capture and benchmark tools. It
-/// lives in `sindri-capture` now, which the `sindri` command uses too.
+/// Any project played offscreen, from the engine's `sindri-capture`, for the
+/// capture tool and the tests.
 #[cfg(not(target_arch = "wasm32"))]
 pub use sindri_capture as project;
 

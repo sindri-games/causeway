@@ -1,0 +1,9 @@
+{
+  "name": "causeway-browser-check",
+  "private": true,
+  "type": "module",
+  "description": "Checks the exported Causeway board turns in a real browser.",
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

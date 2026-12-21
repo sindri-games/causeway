@@ -7,7 +7,7 @@
 //! meets it: figures standing, intents marked on the ground, a move offered.
 //!
 //! ```bash
-//! cargo run -p sindri-causeway --bin causeway-capture -- target/causeway.png [width] [height] [steps...]
+//! cargo run --bin causeway-capture -- target/causeway.png [width] [height] [steps...]
 //! ```
 //!
 //! Any further arguments are steps, as `project-capture` reads them, played

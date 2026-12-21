@@ -1,38 +1,67 @@
 [package]
 name = "sindri-causeway"
 description = "The companion game: you build the way, and somebody walks it"
-version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/sindri-games/causeway"
 publish = false
 
+# The engine at the commit in .sindri-engine. Change both together:
+# python3 tools/pin_engine.py <commit>
 [dependencies]
-sindri = { path = "../crates/sindri" }
-sindri-assets = { path = "../crates/sindri-assets" }
-sindri-core = { path = "../crates/sindri-core" }
-sindri-decay = { path = "../crates/sindri-decay" }
-sindri-desktop = { path = "../crates/sindri-desktop" }
-sindri-grid = { path = "../crates/sindri-grid" }
-sindri-platform = { path = "../crates/sindri-platform" }
-sindri-player = { path = "../crates/sindri-player" }
-sindri-render = { path = "../crates/sindri-render" }
-sindri-runtime = { path = "../crates/sindri-runtime" }
-sindri-scene = { path = "../crates/sindri-scene" }
-sindri-weave = { path = "../crates/sindri-weave" }
-glam.workspace = true
-log.workspace = true
-serde_json.workspace = true
-thiserror.workspace = true
-weave = { path = "../weave/crates/weave" }
-wgpu.workspace = true
+sindri = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-assets = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-core = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-decay = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-desktop = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-grid = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-platform = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-player = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-render = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-runtime = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-scene = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-weave = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+glam = { version = "0.34", features = ["bytemuck"] }
+log = "0.4"
+serde_json = "1"
+thiserror = "2"
+weave = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+wgpu = "30"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 env_logger = "0.11"
-pollster.workspace = true
-sindri-gpu = { path = "../crates/sindri-gpu" }
-sindri-capture = { path = "../crates/sindri-capture" }
+pollster = "1.0"
+sindri-gpu = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
+sindri-capture = { git = "https://github.com/vardirhq/sindri-engine", rev = "5fc3c355bd7af3b59a8a25cff336fe7253bf96f1" }
 png = "0.18"
 
-[lints]
-workspace = true
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
+# As in the engine: tests simulate many frames, so dependencies are optimised.
+[profile.test.package."*"]
+opt-level = 2
+debug = false
+
+[profile.test]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.dev]
+debug = "line-tables-only"
