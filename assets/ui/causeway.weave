@@ -179,6 +179,7 @@
 .skill-band {
     width: 100%;
     height: auto;
+    max-height: 112px;
     padding: 8px 12px;
     direction: column;
     gap: 1px;
@@ -548,9 +549,10 @@
 
 .boon-key.hero-key { x: 22vh; y: 8vh; }
 
-/* The muster says all it has to say on its cards and its stats line. */
+/* A screen of cards says all it has to say on them and its stats line. */
 .screen-text.muster-text, .screen-ornament.muster-ornament,
-.screen-text.route-text, .screen-ornament.route-ornament {
+.screen-text.route-text, .screen-ornament.route-ornament,
+.screen-text.upgrade-text {
     height: 0px;
 }
 
