@@ -2375,7 +2375,7 @@ script Battle {
                 if unit.acted {
                     set_text("UnitHint", "Done for this turn.");
                 } else if mode == Mode.Move {
-                    set_text("UnitHint", "Pick where to walk, or the skill (Q) to strike from here.");
+                    set_text("UnitHint", "Pick where to walk, or use the skill (Q).");
                 } else if unit.moved {
                     set_text("UnitHint", "Pick a target. Undo move (Esc) steps back.");
                 } else {

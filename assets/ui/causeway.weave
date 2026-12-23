@@ -133,10 +133,10 @@
 }
 
 .card {
-    width: 520px;
-    height: 236px;
-    x: 272px;
-    y: 130px;
+    width: 548px;
+    height: 256px;
+    x: 286px;
+    y: 140px;
     anchor: bottom_left;
     padding: 26px 30px;
     direction: row;
@@ -150,7 +150,7 @@
 }
 
 .card-words {
-    width: 326px;
+    width: 354px;
     height: auto;
     direction: column;
     gap: 6px;
@@ -179,7 +179,7 @@
 .skill-band {
     width: 100%;
     height: auto;
-    max-height: 112px;
+    max-height: 122px;
     padding: 8px 12px;
     direction: column;
     gap: 1px;
@@ -226,7 +226,7 @@
     width: 300px;
     height: 68px;
     x: 180px;
-    y: 284px;
+    y: 304px;
     anchor: bottom_left;
     direction: row;
     gap: 6px;

@@ -1091,6 +1091,11 @@ def boulder(m, material, rng, x, y, z, radius, height, sides=7, top=0.7):
         m.polygon(material, [rings[-1][i], rings[-1][(i + 1) % sides], middle], inside)
 
 
+# How far east of an island the middle of the mainland's shore is: past the edge
+# of the widest screen, so the road runs out of sight and not into a wall.
+MAINLAND = 22
+
+
 def shallows(m, rng):
     """Round an island of the causeway: the sea floor, rocks and islets, the
     causeway itself out to the mainland."""
@@ -1127,7 +1132,7 @@ def shallows(m, rng):
     # The causeway itself: a stone road on posts from the island's east edge
     # out to the mainland, low enough that the tide covers it.
     road_z = ORIGIN + 3.5
-    for k in range(10):
+    for k in range(MAINLAND - 4):
         x = ORIGIN + SIZE + 0.5 + k
         m.box("road" if k % 2 else "road-d", (x, 0.55, road_z), (1.0, 0.3, 1.2), bevel=0.04)
         m.box("post", (x - 0.4, 0.15, road_z - 0.62), (0.1, 1.2, 0.1))
@@ -1135,10 +1140,10 @@ def shallows(m, rng):
         if k % 2 == 0:
             m.box("rope", (x, 0.82, road_z - 0.62), (1.0, 0.03, 0.03))
             m.box("rope", (x, 0.82, road_z + 0.62), (1.0, 0.03, 0.03))
-    m.box("sand", (ORIGIN + SIZE + 14, -0.2, ORIGIN + 4), (8, 1.2, 30), bevel=0.2)
-    m.box("grass", (ORIGIN + SIZE + 15.5, 0.6, ORIGIN + 4), (6, 0.8, 30), bevel=0.2)
+    m.box("sand", (ORIGIN + SIZE + MAINLAND, -0.2, ORIGIN + 4), (8, 1.2, 30), bevel=0.2)
+    m.box("grass", (ORIGIN + SIZE + MAINLAND + 1.5, 0.6, ORIGIN + 4), (6, 0.8, 30), bevel=0.2)
     for t in range(9):
-        tree(m, rng, ORIGIN + SIZE + 14 + rng.uniform(0, 3), 1.0, ORIGIN - 8 + t * 3.2 + rng.uniform(-1, 1),
+        tree(m, rng, ORIGIN + SIZE + MAINLAND + rng.uniform(0, 3), 1.0, ORIGIN - 8 + t * 3.2 + rng.uniform(-1, 1),
              pine=True)
 
 
@@ -1216,15 +1221,15 @@ def rime(m, rng):
         m.box("berg", (bx + 0.3, 0.1, bz - 0.2), (1.0, 0.6, 0.8), (0, rng.uniform(0, 90), 0), bevel=0.1)
     # The Hollow's road: slabs of old ice on posts, low enough for the tide.
     road_z = ORIGIN + 3.5
-    for k in range(10):
+    for k in range(MAINLAND - 4):
         x = ORIGIN + SIZE + 0.5 + k
         m.box("frost" if k % 2 else "frost-b", (x, 0.55, road_z), (1.0, 0.3, 1.2), bevel=0.04)
         m.box("post", (x - 0.4, 0.15, road_z - 0.62), (0.1, 1.2, 0.1))
         m.box("post", (x - 0.4, 0.15, road_z + 0.62), (0.1, 1.2, 0.1))
-    m.box("frost", (ORIGIN + SIZE + 14, -0.2, ORIGIN + 4), (8, 1.2, 30), bevel=0.2)
-    m.box("snow", (ORIGIN + SIZE + 15.5, 0.6, ORIGIN + 4), (6, 0.8, 30), bevel=0.2)
+    m.box("frost", (ORIGIN + SIZE + MAINLAND, -0.2, ORIGIN + 4), (8, 1.2, 30), bevel=0.2)
+    m.box("snow", (ORIGIN + SIZE + MAINLAND + 1.5, 0.6, ORIGIN + 4), (6, 0.8, 30), bevel=0.2)
     for t in range(9):
-        snowy_pine(m, ORIGIN + SIZE + 14 + rng.uniform(0, 3), 1.0, ORIGIN - 8 + t * 3.2 + rng.uniform(-1, 1), 1.4)
+        snowy_pine(m, ORIGIN + SIZE + MAINLAND + rng.uniform(0, 3), 1.0, ORIGIN - 8 + t * 3.2 + rng.uniform(-1, 1), 1.4)
 
 
 def caldera(m, rng):
@@ -1255,11 +1260,11 @@ def caldera(m, rng):
                centre[2] + math.sin(angle) * radius), rng.uniform(0.6, 1.1), h, segments=5)
     # The Hollow's road: basalt slabs on pillars, out of a tunnel in the wall.
     road_z = ORIGIN + 3.5
-    for k in range(10):
+    for k in range(MAINLAND - 4):
         x = ORIGIN + SIZE + 0.5 + k
         m.box("basalt" if k % 2 else "basalt-b", (x, 0.55, road_z), (1.0, 0.3, 1.2), bevel=0.04)
         m.box("char-b", (x - 0.4, -0.2, road_z), (0.3, 1.2, 0.3))
-    tunnel_x = ORIGIN + SIZE + 10.5
+    tunnel_x = ORIGIN + SIZE + MAINLAND - 3.5
     m.box("char", (tunnel_x + 1.5, 2.0, road_z - 2.2), (3.0, 7.0, 2.4), bevel=0.15)
     m.box("char", (tunnel_x + 1.5, 2.0, road_z + 2.2), (3.0, 7.0, 2.4), bevel=0.15)
     m.box("char-b", (tunnel_x + 1.5, 4.6, road_z), (3.0, 1.8, 2.2), bevel=0.15)
