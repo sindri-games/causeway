@@ -149,16 +149,18 @@ shared fn mood_of(index: number) -> Mood {
 // the lava, ash falling, embers rising, the light coming red from below.
 // Each island deeper in is hotter and darker.
 shared fn fire_mood(index: number) -> Mood {
+    // The rock is lit cool against the fire: a dusk-violet fill, with the sun a
+    // warm glare, so the island stands off the lake in color as well as light.
     let depth = index - 4.0;
     return Mood(
-        sun: Color(1.0, 0.55, 0.32), sun_intensity: 1.5 - depth * 0.2, sun_pitch: -0.75, sun_yaw: 0.6 + depth * 0.4,
-        ambient: Color(0.66, 0.5, 0.48), ambient_intensity: 0.46 - depth * 0.04,
-        sky: Color(0.1 + depth * 0.02, 0.03, 0.025),
+        sun: Color(1.0, 0.74, 0.52), sun_intensity: 2.3 - depth * 0.2, sun_pitch: -0.8, sun_yaw: 0.35 + depth * 0.2,
+        ambient: Color(0.62, 0.64, 0.82), ambient_intensity: 0.78 - depth * 0.04,
+        sky: Color(0.05, 0.03, 0.045),
         sea: Color(0.03, 0.12, 0.14), swell: 0.5, foam: 0.0, glints: 0.6,
-        fog: Color(0.2, 0.08, 0.06), fog_start: 46.0 - depth * 3.0, fog_distance: 26.0,
-        fog_density: 0.008 + depth * 0.005, mist: 0.0,
-        exposure: 0.05, contrast: 1.12 + depth * 0.03, saturation: 1.05, vignette: 0.5 + depth * 0.05,
-        glow_threshold: 0.6 - depth * 0.04, glow: 0.9 + depth * 0.15,
+        fog: Color(0.16, 0.07, 0.08), fog_start: 50.0 - depth * 2.0, fog_distance: 30.0,
+        fog_density: 0.004 + depth * 0.002, mist: 0.0,
+        exposure: 0.1, contrast: 1.04, saturation: 1.02, vignette: 0.55 + depth * 0.03,
+        glow_threshold: 0.8, glow: 0.6 + depth * 0.08,
         lantern: 3.5, beacon: 6.0, windows: 2.6, rift: 1.6,
         drift: Drift.Ash, embers: true,
         rain: 0.0, wind: 0.5 + depth * 0.2, storm: 0.0,
@@ -169,17 +171,19 @@ shared fn fire_mood(index: number) -> Mood {
 // In the ice: a low white sun through haze, a cold sea, and snow on the wind.
 // Each island further north is greyer and the snow thicker.
 shared fn ice_mood(depth: number) -> Mood {
+    // Snow is only white beside blue shadow, so the fill is dimmer and bluer
+    // than the light, and the lamps burn against it.
     return Mood(
-        sun: Color(0.92, 0.95, 1.0), sun_intensity: 1.9 - depth * 0.25, sun_pitch: -0.55, sun_yaw: -0.9,
-        ambient: Color(0.7, 0.8, 0.95), ambient_intensity: 0.62,
-        sky: Color(0.58 - depth * 0.12, 0.66 - depth * 0.11, 0.76 - depth * 0.1),
-        sea: Color(0.03, 0.11, 0.16), swell: 0.4, foam: 0.9, glints: 0.8,
-        fog: Color(0.74 - depth * 0.12, 0.8 - depth * 0.11, 0.88 - depth * 0.1), fog_start: 46.0,
-        fog_distance: 28.0, fog_density: 0.003 + depth * 0.0015, mist: 0.03 + depth * 0.02,
-        exposure: 0.04 - depth * 0.08, contrast: 1.02 + depth * 0.04, saturation: 0.8 - depth * 0.05,
-        vignette: 0.32 + depth * 0.06,
-        glow_threshold: 0.88, glow: 0.4,
-        lantern: 3.0, beacon: 4.6, windows: 1.8, rift: 0.9,
+        sun: Color(1.0, 0.9, 0.78), sun_intensity: 2.05 - depth * 0.3, sun_pitch: -0.6, sun_yaw: -0.9,
+        ambient: Color(0.56, 0.69, 0.95), ambient_intensity: 0.5 - depth * 0.02,
+        sky: Color(0.2 - depth * 0.04, 0.32 - depth * 0.06, 0.46 - depth * 0.08),
+        sea: Color(0.02, 0.095, 0.15), swell: 0.5, foam: 0.9, glints: 0.8,
+        fog: Color(0.42 - depth * 0.08, 0.56 - depth * 0.09, 0.74 - depth * 0.1), fog_start: 50.0,
+        fog_distance: 34.0, fog_density: 0.001 + depth * 0.001, mist: 0.02 + depth * 0.015,
+        exposure: -0.08 - depth * 0.05, contrast: 1.1 + depth * 0.02, saturation: 0.8 - depth * 0.04,
+        vignette: 0.38 + depth * 0.05,
+        glow_threshold: 0.86, glow: 0.5,
+        lantern: 4.2, beacon: 7.0, windows: 4.2, rift: 1.3,
         drift: Drift.Snow, embers: false,
         rain: 0.0, wind: 0.5 + depth * 0.3, storm: 0.0,
         song_ice: 1.0,

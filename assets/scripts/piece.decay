@@ -28,6 +28,9 @@ script Piece {
     @export let alive: bool = true;
     // Its size, which a squash or a crumble works from.
     @export let size: number = 1.0;
+    // One of the Hollow: it looms and sways where a warden stands and looks
+    // about.
+    @export let hollow: bool = false;
 
     var motion: Motion = Motion.Still;
     var from: Vec3 = Vec3(0.0, 0.0, 0.0);
@@ -42,6 +45,11 @@ script Piece {
     var wanted_yaw: number = 0.0;
     var gone: bool = false;
     var phase: number = 0.0;
+    // How it leans: forward the way it faces, and to its side, in radians.
+    var pitch: number = 0.0;
+    var roll: number = 0.0;
+    // The squash of landing, fading.
+    var landed = Timer(0.0);
 
     fn start() {
         phase = Random.range(0.0, TAU);
@@ -55,6 +63,27 @@ script Piece {
         motion = Motion.Still;
         gone = false;
         this.transform.scale = Vec3(size, size, size);
+        lean(0.0, 0.0);
+    }
+
+    // Leans it over about its feet: `forward` the way it faces, `aside` to its
+    // side. The figures face +X, so forward is a turn about their Z, taken
+    // inside the yaw: the three turns multiplied out into one.
+    fn lean(forward: number, aside: number) {
+        pitch = forward;
+        roll = aside;
+        let sy = sin(yaw * 0.5);
+        let cy = cos(yaw * 0.5);
+        let sz = sin(-forward * 0.5);
+        let cz = cos(forward * 0.5);
+        let sx = sin(aside * 0.5);
+        let cx = cos(aside * 0.5);
+        let x = sy * sz;
+        let y = sy * cz;
+        let z = cy * sz;
+        let w = cy * cz;
+        this.transform.rotation = Quat(x: w * sx + x * cx, y: y * cx + z * sx,
+            z: z * cx - y * sx, w: w * cx - x * sx);
     }
 
     fn face(d: number) {
@@ -66,7 +95,7 @@ script Piece {
     fn face_now(d: number) {
         face(d);
         yaw = wanted_yaw;
-        this.transform.yaw = yaw;
+        lean(0.0, 0.0);
     }
 
     fn begin(kind: Motion, x: number, y: number, z: number, seconds: number) {
@@ -111,7 +140,7 @@ script Piece {
     }
 
     fn hit() {
-        struck = Timer(0.28);
+        struck = Timer(0.42);
     }
 
     // Into the water, and gone.
@@ -141,24 +170,54 @@ script Piece {
         while turn > PI { turn -= TAU; }
         while turn < -PI { turn += TAU; }
         yaw += turn * min(1.0, dt * 14.0);
-        if alive { this.transform.yaw = yaw; }
+        var forward = 0.0;
+        var aside = 0.0;
 
         // A breath while standing, a squash when struck, a stretch in the air.
         var sx = size;
         var sy = size;
+        let now = Time.elapsed;
         if alive && motion == Motion.Still && !gone {
-            let breath = sin(Time.elapsed * 2.4 + phase) * 0.018;
-            sy = size * (1.0 + breath);
-            sx = size * (1.0 - breath * 0.5);
+            if hollow {
+                // Heaving and swaying, never quite still, with a twitch now and
+                // then.
+                let heave = sin(now * 1.9 + phase);
+                sy = size * (1.0 + heave * 0.035);
+                sx = size * (1.0 - heave * 0.02);
+                forward = 0.04 + sin(now * 0.95 + phase) * 0.05;
+                aside = sin(now * 1.35 + phase * 2.0) * 0.055;
+                let twitch = sin(now * 0.8 + phase * 3.0);
+                if twitch > 0.97 { aside += sin(now * 42.0) * 0.045; }
+            } else {
+                // Shifting from foot to foot, and a glance to one side.
+                let breath = sin(now * 2.4 + phase);
+                sy = size * (1.0 + breath * 0.024);
+                sx = size * (1.0 - breath * 0.012);
+                aside = sin(now * 1.2 + phase) * 0.028;
+                forward = sin(now * 0.7 + phase * 2.0) * 0.018;
+            }
         }
         if !struck.done {
+            // Rocked back on its heels, then a shiver as it steadies.
             let k = struck.left / max(0.001, struck.duration);
-            sy = sy * (1.0 - 0.22 * k);
-            sx = sx * (1.0 + 0.16 * k);
+            sy = sy * (1.0 - 0.26 * k * k);
+            sx = sx * (1.0 + 0.2 * k * k);
+            if alive {
+                forward -= 0.34 * k * k;
+                aside += sin(struck.left * 46.0) * 0.12 * k;
+            }
+        }
+        if !landed.done {
+            let k = landed.left / max(0.001, landed.duration);
+            sy = sy * (1.0 - 0.14 * sin(k * PI));
+            sx = sx * (1.0 + 0.09 * sin(k * PI));
         }
 
         if motion == Motion.Still {
-            if !gone { this.transform.scale = Vec3(sx, sy, sx); }
+            if !gone {
+                this.transform.scale = Vec3(sx, sy, sx);
+                if alive { lean(forward, aside); }
+            }
             return;
         }
         let t = clamp(clock.progress, 0.0, 1.0);
@@ -167,35 +226,74 @@ script Piece {
                 var p = from.lerp(to, t);
                 p.y += sin(t * PI) * arc;
                 this.transform.position = p;
-                let stretch = sin(t * PI) * 0.12;
+                let stretch = sin(t * PI) * 0.14;
                 sy = sy * (1.0 + stretch);
                 sx = sx * (1.0 - stretch * 0.5);
+                forward = sin(t * TAU) * 0.16;
             }
             Motion.Slide => {
+                // Thrown: over backwards as it goes, whichever way it faces.
                 var p = from.lerp(to, ease_out(t));
                 p.y += sin(t * PI) * arc;
                 this.transform.position = p;
+                aside += sin(t * PI) * 0.4;
             }
-            Motion.Lunge | Motion.Nudge => {
+            Motion.Lunge => {
+                // Drawn back, then through the blow, and home.
+                var amount = 0.0;
+                if t < 0.22 {
+                    amount = -0.28 * ease_out(t / 0.22);
+                } else if t < 0.45 {
+                    let q = (t - 0.22) / 0.23;
+                    amount = -0.28 + 1.28 * q * q;
+                } else {
+                    let q = (t - 0.45) / 0.55;
+                    amount = 1.0 - q * q * (3.0 - 2.0 * q);
+                }
+                this.transform.position = home + (tip - home) * amount;
+                forward = amount * 0.42;
+                sy = sy * (1.0 - abs(amount) * 0.06);
+                sx = sx * (1.0 + max(0.0, amount) * 0.08);
+            }
+            Motion.Nudge => {
                 var amount = 0.0;
                 if t < 0.3 { amount = ease_out(t / 0.3); } else { amount = 1.0 - (t - 0.3) / 0.7; }
                 this.transform.position = home.lerp(tip, amount);
+                aside += amount * 0.16;
             }
             Motion.Sink => {
-                this.transform.position = from.lerp(to, t * t);
+                // Toppling as it goes in, a bob at the surface, then under.
+                let bob = sin(min(1.0, t * 2.0) * PI) * 0.16;
+                var p = from.lerp(to, t * t * t);
+                p.y += bob;
+                this.transform.position = p;
                 sx = sx * (1.0 - t * 0.3);
+                forward = t * 0.7;
+                aside = sin(t * 9.0) * 0.3 * (1.0 - t * 0.5);
             }
             Motion.Crumble => {
-                // Squashed flat and spread, then gone.
-                sy = size * max(0.02, 1.0 - t);
-                sx = size * (1.0 + t * 0.4) * max(0.02, 1.0 - t * t);
+                // A shudder, then squashed flat and spread, then gone.
+                let fall = max(0.0, (t - 0.25) / 0.75);
+                sy = size * max(0.02, 1.0 - fall * fall);
+                sx = size * (1.0 + t * 0.45) * max(0.02, 1.0 - fall * fall * fall);
+                if alive {
+                    aside = sin(t * 60.0) * 0.08 * (1.0 - fall);
+                    forward = -0.2 * t;
+                }
             }
             Motion.Rise => {
+                // Shouldering up out of the ground.
                 this.transform.position = from.lerp(to, ease_out(t));
+                if alive {
+                    aside = sin(t * 26.0) * 0.12 * (1.0 - t);
+                    sx = sx * (0.8 + 0.2 * t);
+                    sy = sy * (1.0 + 0.16 * sin(t * PI));
+                }
             }
             _ => {}
         }
         this.transform.scale = Vec3(sx, sy, sx);
+        if alive || motion == Motion.Sink { lean(forward, aside); }
         if clock.done {
             match motion {
                 Motion.Sink | Motion.Crumble => {
@@ -207,6 +305,7 @@ script Piece {
                     to = home;
                 }
                 _ => {
+                    if motion == Motion.Hop || motion == Motion.Slide { landed = Timer(0.2); }
                     this.transform.position = to;
                 }
             }

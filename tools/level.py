@@ -119,21 +119,21 @@ def button(entities, id, name, label, parent, classes, layer=130, label_size=0.0
 
 FIGURES = {
     # kind: (model, alive, size)
-    "bulwark": ("bulwark", True, 1.0),
-    "mason": ("mason", True, 1.0),
-    "lamplighter": ("lamplighter", True, 1.0),
-    "husk": ("husk", True, 1.0),
+    "bulwark": ("bulwark", True, 1.1),
+    "mason": ("mason", True, 1.1),
+    "lamplighter": ("lamplighter", True, 1.1),
+    "husk": ("husk", True, 1.1),
     "brute": ("brute", True, 1.0),
-    "spitter": ("spitter", True, 1.0),
-    "mortar": ("mortar", True, 1.0),
+    "spitter": ("spitter", True, 1.1),
+    "mortar": ("mortar", True, 1.1),
     "colossus": ("colossus", True, 1.0),
-    "tidecaller": ("tidecaller", True, 1.0),
-    "harpooner": ("harpooner", True, 1.0),
-    "shieldback": ("shieldback", True, 1.0),
-    "imp": ("imp", True, 1.0),
-    "burster": ("burster", True, 1.0),
+    "tidecaller": ("tidecaller", True, 1.1),
+    "harpooner": ("harpooner", True, 1.1),
+    "shieldback": ("shieldback", True, 1.1),
+    "imp": ("imp", True, 1.1),
+    "burster": ("burster", True, 1.1),
     "kiln": ("kiln", True, 1.0),
-    "hailer": ("hailer", True, 1.0),
+    "hailer": ("hailer", True, 1.1),
     "rimeback": ("rimeback", True, 1.0),
     "house": ("house", False, 1.0),
     "beacon": ("beacon", False, 1.0),
@@ -166,7 +166,8 @@ def write_prefabs():
                              **({"occluded_color": [0.85, 0.67, 0.32, 0.32] if kind in
                                 WARDEN_KINDS else [0.65, 0.24, 0.18, 0.3]}
                                 if alive else {})},
-            **script("Piece", "scripts/piece.decay", alive=alive, size=size),
+            **script("Piece", "scripts/piece.decay", alive=alive, size=size,
+                     hollow=alive and kind not in WARDEN_KINDS),
         })
         write(folder / f"{kind}.prefab", prefab(title, [root]))
     mark = entity("mark", "Mark", {
@@ -208,7 +209,7 @@ def write_prefabs():
     }, rotation=FLAT, scale=(0.94, 0.94, 1.0))
     write(folder / "water-pool.prefab", prefab("Water Pool", [water]))
     lava = entity("lava-pool", "Lava Pool", {
-        "sindri.sprite": {"texture": "textures/white.png", "tint": [0.09, 0.045, 0.04, 1.0], "layer": 4,
+        "sindri.sprite": {"texture": "textures/white.png", "tint": [0.052, 0.04, 0.05, 1.0], "layer": 4,
                           "unlit": True, "shader": "shaders/lava.wgsl", "shader_params": [1.3, 0.6, 0.35, 1.0]},
         "sindri.tags": {"tags": ["lava"]},
     }, rotation=FLAT, scale=(0.96, 0.96, 1.0))
@@ -288,7 +289,7 @@ def world_entities():
     # `Atmosphere` fades one out and the other in with the world.
     e.append(entity("lava-surface", "Lava Surface", {
         "sindri.sprite": {
-            "texture": "textures/white.png", "tint": [0.09, 0.045, 0.04, 1.0], "layer": -10,
+            "texture": "textures/white.png", "tint": [0.052, 0.04, 0.05, 1.0], "layer": -10,
             "unlit": True, "shader": "shaders/lava.wgsl", "shader_params": [1.2, 0.5, 0.3, 0.0],
         },
         "sindri.tags": {"tags": ["lava"]},

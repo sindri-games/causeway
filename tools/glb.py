@@ -110,6 +110,16 @@ class Mesh:
             inside = (inside[0] + position[0], inside[1] + position[1], inside[2] + position[2])
             self.polygon(material, moved, inside)
 
+    def reshape(self, shape):
+        """Moves every point through `shape` and faces each facet anew."""
+        for positions, normals, indices in self.groups.values():
+            positions[:] = [shape(p) for p in positions]
+            for i in range(0, len(indices), 3):
+                a, b, c = (positions[k] for k in indices[i:i + 3])
+                normal = norm(cross(sub(b, a), sub(c, a)))
+                for k in indices[i:i + 3]:
+                    normals[k] = normal
+
     # --- Shapes ---------------------------------------------------------------
 
     def box(self, material, position, size, rotation=None, bevel=0.0, bevel_bottom=True):
