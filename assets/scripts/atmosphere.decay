@@ -244,7 +244,7 @@ script Atmosphere {
     @export let puffs_max: number = 18.0;
     @export let motes_max: number = 16.0;
     // Drops and chips thrown up when something goes in the water or breaks.
-    @export let spray_max: number = 36.0;
+    @export let spray_max: number = 60.0;
 
     var shown: Mood = mood_of(0.0);
     var from: Mood = mood_of(0.0);
@@ -427,7 +427,8 @@ script Atmosphere {
     fn plunge(at: Vec3, molten: bool) {
         var color = Color(0.86, 0.96, 1.0);
         if molten { color = Color(1.0, 0.42, 0.08); }
-        throw_up(at, 14.0, 3.4, color);
+        throw_up(at, 14.0, 4.6, color);
+        throw_up(at, 10.0, 2.6, color);
         surging = max(surging, 0.45);
         steam(at);
     }
@@ -485,7 +486,7 @@ script Atmosphere {
             f.z += f.vz * dt;
             spray[i] = f;
             let k = f.age / f.life;
-            let size = (0.1 + f.seed * 0.1) * (1.0 - k * 0.6);
+            let size = (0.16 + f.seed * 0.2) * (1.0 - k * 0.6);
             World.set_active(e, true);
             e.transform.position = Vec3(f.x, f.y, f.z);
             e.transform.scale = Vec3(size, size, size);
