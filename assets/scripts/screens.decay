@@ -30,7 +30,7 @@ script Screens {
     // How many cards each screen deals.
     var card_counts: List<number> = [6.0, 0.0, 4.0, 2.0, 0.0, 0.0];
     // The title's color on each screen: gold for good news, ember for bad.
-    var title_colors: List<String> = ["f3d79a", "f3d79a", "f3d79a", "f3d79a", "ff9e80", "ffd76a"];
+    var title_colors: List<String> = ["fff1d0", "04080c", "fff1d0", "fff1d0", "640904", "7a1903"];
     var clocks: List<number> = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0];
     var was_on: List<bool> = [false, false, false, false, false, false];
     var kickers: List<String> = ["", "", "", "", "", ""];
@@ -146,11 +146,22 @@ script Screens {
         fade_image(n + "Halo", ramp_at(c, 0.1, 0.7));
         fade_image(n + "ShadeTop", ramp_at(c, 0.0, 0.8));
         fade_image(n + "ShadeBottom", ramp_at(c, 0.0, 0.8));
-        fade_words(n + "Kicker", kickers[i], "e9c98a", ramp_at(c, 0.15, 0.6));
+        // Ink on the sheet, pale over the dimmed board.
+        let sheet = card_counts[i] == 0.0;
+        fade_image(n + "Sheet", ramp_at(c, 0.05, 0.5));
+        var kicker = "ffc873";
+        var body = "eef3f4";
+        var line = "c5d3d9";
+        if sheet {
+            kicker = "7a1903";
+            body = "0b1114";
+            line = "322b19";
+        }
+        fade_words(n + "Kicker", kickers[i], kicker, ramp_at(c, 0.15, 0.6));
         fade_words(n + "Title", titles[i], title_colors[i], ramp_at(c, 0.25, 0.85));
-        fade_words(n + "Ornament", "—  ◆  —", "c9a96a", ramp_at(c, 0.35, 0.9));
-        fade_words(n + "Text", bodies[i], "dfe8ec", ramp_at(c, 0.45, 1.0));
-        fade_words(n + "Stats", stats[i], "9fb4bf", ramp_at(c, 0.55, 1.1));
+        fade_words(n + "Ornament", "—  ◆  —", "b1480b", ramp_at(c, 0.35, 0.9));
+        fade_words(n + "Text", bodies[i], body, ramp_at(c, 0.45, 1.0));
+        fade_words(n + "Stats", stats[i], line, ramp_at(c, 0.55, 1.1));
         for k in 0..card_counts[i] {
             draw_card(i, k, ramp_at(c, 0.5 + k * 0.08, 0.95 + k * 0.08));
         }
@@ -168,27 +179,30 @@ script Screens {
         let name = names[i] + k;
         let at = i * MOST_CARDS + k;
         let button = World.find(name);
-        var light = 0.78;
-        if card_counts[i] > 4.0 && !card_lit[at] { light = 0.5; }
+        let waiting = card_counts[i] > 4.0 && !card_lit[at];
+        var light = 0.95;
+        if waiting { light = 0.7; }
         if card_lit[at] { light = 1.0; }
         var over = false;
         if button != null && alpha > 0.9 && Ui.is_hovered(button) {
-            light = min(1.0, light + 0.22);
+            light = min(1.0, light + 0.16);
             over = true;
         }
-        if button != null && Ui.is_held(button) { light = 0.65; }
+        if button != null && Ui.is_held(button) { light = 0.78; }
         tick(name, over);
         let art = World.find(name + " Card");
         if art != null {
-            let color = card_colors[at];
+            let color = Color(1.0, 1.0, 1.0).lerp(card_colors[at], 0.42);
             art.ui_image.tint = Color(color.r * light, color.g * light, color.b * light);
             art.ui_image.tint.a = alpha;
         }
-        var mark_color = "ffd27a";
-        var title_color = "f3d79a";
-        if card_counts[i] > 4.0 && !card_lit[at] {
-            mark_color = "9fb4bf";
-            title_color = "c9d2d6";
+        var mark_color = "7a1903";
+        var title_color = "04080c";
+        var text_color = "0d1316";
+        if waiting {
+            mark_color = "27251b";
+            title_color = "0b0f11";
+            text_color = "121717";
         }
         let face = card_faces[at];
         for h in 0..HERO_COUNT {
@@ -198,7 +212,7 @@ script Screens {
             if World.is_active(portrait) != shown { World.set_active(portrait, shown); }
             if shown {
                 var dim = 1.0;
-                if card_counts[i] > 4.0 && !card_lit[at] { dim = 0.6; }
+                if waiting { dim = 0.72; }
                 portrait.ui_image.tint = Color(dim, dim, dim);
                 portrait.ui_image.tint.a = alpha;
             }
@@ -207,25 +221,31 @@ script Screens {
         if face >= 0.0 { mark = ""; }
         fade_words(name + "Mark", mark, mark_color, alpha);
         fade_words(name + "Title", card_titles[at], title_color, alpha);
-        fade_words(name + "Text", card_texts[at], "dfe8ec", alpha);
+        fade_words(name + "Text", card_texts[at], text_color, alpha);
         var key = "" + (k + 1.0);
-        if card_lit[at] { key = "◆ " + key; }
-        fade_words(name + "Key", key, "9fb4bf", alpha);
+        var key_color = "413720";
+        if card_lit[at] {
+            key = "◆";
+            key_color = "a41407";
+        }
+        fade_words(name + "Key", key, key_color, alpha);
     }
 
     // The road, a step at a time from the start: islands held in gold, the
     // fork on offer bright and breathing, the road beyond dim.
     fn draw_route(c: number) {
+        fade_image("RouteSheet", ramp_at(c, 0.25, 0.7));
         for step in 0..ROUTE_STEPS {
             let alpha = ramp_at(c, 0.35 + step * 0.06, 0.8 + step * 0.06);
             if step > 0.0 {
                 let link = World.find("RouteLink" + step);
                 if link != null {
-                    var tone = 0.35;
+                    var walked = false;
                     for k in 0..ROUTE_STOPS {
-                        if stop_states[step * ROUTE_STOPS + k] == STOP_HELD { tone = 0.85; }
+                        if stop_states[step * ROUTE_STOPS + k] == STOP_HELD { walked = true; }
                     }
-                    link.ui_image.tint = Color(0.95 * tone, 0.82 * tone, 0.55 * tone);
+                    link.ui_image.tint = Color(0.5, 0.42, 0.25);
+                    if walked { link.ui_image.tint = Color(0.72, 0.32, 0.03); }
                     link.ui_image.tint.a = alpha;
                 }
             }
@@ -237,20 +257,20 @@ script Screens {
                     World.set_active(stop, state != STOP_NONE);
                 }
                 if state == STOP_NONE { continue; }
-                var tint = Color(0.3, 0.34, 0.38);
-                var words = "6f8089";
+                var tint = Color(0.3, 0.27, 0.18);
+                var words = "252216";
                 if state == STOP_HELD {
-                    tint = Color(1.0, 0.82, 0.48);
-                    words = "f3d79a";
+                    tint = Color(0.72, 0.32, 0.03);
+                    words = "04080c";
                 }
                 if state == STOP_PASSED {
-                    tint = Color(0.26, 0.3, 0.33);
-                    words = "5d6b72";
+                    tint = Color(0.6, 0.53, 0.36);
+                    words = "5d5233";
                 }
                 if state == STOP_OFFERED {
-                    let breath = 0.8 + 0.2 * sin(Time.elapsed * 3.0);
-                    tint = Color(breath, breath * 0.97, breath * 0.9);
-                    words = "ffffff";
+                    let breath = 0.88 + 0.12 * sin(Time.elapsed * 3.0);
+                    tint = Color(0.7 * breath, 0.08 * breath, 0.03 * breath);
+                    words = "6f0b04";
                 }
                 let node = World.find("RouteNode" + step + "_" + k);
                 if node != null {

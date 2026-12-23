@@ -197,6 +197,8 @@ script Battle {
     var wait = Timer(0.0);
 
     // The player's hand.
+    // The wardens over the card, by id, in their places.
+    var party: List<number> = [];
     var selected: number = -1.0;
     var mode: Mode = Mode.Move;
     var cursor_x: number = 3.0;
@@ -538,6 +540,17 @@ script Battle {
         return text + "[/color]";
     }
 
+    // The same on a warden's card, in ink on its paper.
+    fn card_pips(unit: Unit) -> String {
+        var text = "[color=#a41407]";
+        for i in 0..unit.hp { text += "◆"; }
+        text += "[/color][color=#9c8049]";
+        for i in unit.hp..unit.max_hp { text += "◆"; }
+        text += "[/color]";
+        if unit.ward > 0.0 { text += "  [color=#033643]◇ warded[/color]"; }
+        return text;
+    }
+
     // Health over every piece that has some, and the order each Hollow
     // strikes in.
     fn refresh_labels() {
@@ -751,6 +764,20 @@ script Battle {
         Camera.impact(amount);
     }
 
+    fn lean_in(amount: number) {
+        CameraRig.on(World.find("World Camera")).lean_in(amount);
+    }
+
+    // The color of what a thing leaves when it breaks.
+    fn chips_of(kind: Kind) -> Color {
+        if is_warden(kind) { return Color(1.0, 0.78, 0.4); }
+        if is_hollow(kind) {
+            if board.molten { return Color(0.9, 0.3, 0.1); }
+            return Color(0.42, 0.24, 0.7);
+        }
+        return Color(0.62, 0.52, 0.4);
+    }
+
     fn show_beat(beat: Beat) -> number {
         let piece = piece_of(beat.unit);
         match beat.kind {
@@ -793,7 +820,9 @@ script Battle {
                     let p = piece.transform.position;
                     pop(p.x, p.y + 1.3, p.z, "[color=#ffcf5a]-" + beat.amount + "[/color]");
                     burst(Vec3(p.x, p.y + 0.55, p.z));
+                    air().shatter(Vec3(p.x, p.y + 0.5, p.z), Color(1.0, 0.86, 0.55), 3.0 + beat.amount);
                 }
+                lean_in(0.008 + beat.amount * 0.006);
                 refresh_hit(beat.unit, beat.amount);
                 shake(0.25 + beat.amount * 0.15);
                 Audio.play("audio/hit.wav", 0.7);
@@ -828,6 +857,9 @@ script Battle {
                     Piece.on(piece).sink(0.6);
                     let p = piece.transform.position;
                     pop(p.x, p.y + 0.6, p.z, "[color=#8fd3ff]drowned[/color]");
+                    air().plunge(Vec3(p.x, shown_tide + 0.1, p.z), false);
+                    lean_in(0.035);
+                    shake(0.35);
                 }
                 hide_labels(beat.unit);
                 Audio.play("audio/splash.wav", 0.7);
@@ -835,6 +867,12 @@ script Battle {
             }
             BeatKind.Die => {
                 if piece != null {
+                    let p = piece.transform.position;
+                    let index = unit_index(board, beat.unit);
+                    if index >= 0.0 {
+                        air().shatter(Vec3(p.x, p.y + 0.35, p.z), chips_of(board.units[index].kind), 12.0);
+                    }
+                    lean_in(0.03);
                     Piece.on(piece).crumble(0.45);
                 }
                 hide_labels(beat.unit);
@@ -870,6 +908,9 @@ script Battle {
             BeatKind.Tide => {
                 tide_from = shown_tide;
                 tide_tween = Timer(1.4);
+                air().tide_surge(shown_tide + 0.2, board.molten);
+                lean_in(-0.05);
+                shake(0.35);
                 if board.molten {
                     banner("The lava rises", "Anything low is under fire. Only what the mountain made stands in it.");
                     Audio.play("audio/erupt.wav", 0.6);
@@ -884,6 +925,8 @@ script Battle {
                     Piece.on(piece).sink(0.6);
                     let p = piece.transform.position;
                     pop(p.x, p.y + 0.6, p.z, "[color=#ffa04a]burned[/color]");
+                    air().plunge(Vec3(p.x, p.y + 0.1, p.z), true);
+                    lean_in(0.035);
                     burst(Vec3(p.x, p.y + 0.3, p.z));
                 }
                 hide_labels(beat.unit);
@@ -937,6 +980,8 @@ script Battle {
             BeatKind.Burst => {
                 let at = spot(beat.x, beat.z);
                 burst(at + Vec3(0.0, 0.4, 0.0));
+                air().shatter(at + Vec3(0.0, 0.4, 0.0), Color(1.0, 0.45, 0.1), 14.0);
+                lean_in(0.045);
                 shake(0.6);
                 Audio.play("audio/erupt.wav", 0.6);
                 return 0.22;
@@ -1095,12 +1140,12 @@ script Battle {
         let screens = Screens.on(World.find("Screens"));
         for i in 0..HERO_COUNT {
             let kind = hero_kind(i);
-            var about = hero_blurb(kind) + "  [color=#9fb4bf]Health " + kind_hp(kind) + ", move " + kind_move(kind) + ".[/color]";
+            var about = hero_blurb(kind) + "  [color=#3c321b]Health " + kind_hp(kind) + ", move " + kind_move(kind) + ".[/color]";
             var title = kind_name(kind);
             var color = hero_color(kind);
             if !hero_open(i) {
-                about = "[color=#9fb4bf]" + hero_calling(i) + "[/color]";
-                title = "[color=#8fa3ad]" + title + "[/color]";
+                about = "[color=#27251b]" + hero_calling(i) + "[/color]";
+                title = "[color=#1c201f]" + title + "[/color]";
                 color = Color(0.45, 0.5, 0.55);
             }
             screens.card("Muster", i, hero_mark(kind), title, about, color);
@@ -1686,7 +1731,8 @@ script Battle {
         }
         if Input.Keyboard.just_pressed("E") { end_turn(); }
         // Aim from where the warden stands, or back to walking.
-        if Input.Keyboard.just_pressed("Q") || pressed("SkillName") { toggle_aim(); }
+        if Input.Keyboard.just_pressed("Q") || pressed("SkillBand") { toggle_aim(); }
+        press_party();
         if Input.Keyboard.just_pressed("R") { rewind(); }
         let end_button = World.find("EndTurn");
         if end_button != null && Ui.is_pressed(end_button) { end_turn(); }
@@ -1861,14 +1907,14 @@ script Battle {
     // mark once it is won or lost.
     fn objective_line() -> String {
         let objective = objective_on(island);
-        var line = "[color=#9fe6ff]" + objective_name(objective, def) + "[/color]";
+        var line = "[color=#033643]" + objective_name(objective, def) + "[/color]";
         let goal = objective_goal(objective);
         if goal > 0.0 { line += "  " + min(obj_count, goal) + " of " + goal; }
         if objective == OBJ_EMBER { line += "  " + max(0.0, obj_hearth - board.hearth) + " lost"; }
         if obj_failed || (objective == OBJ_EMBER && !objective_met()) {
-            line += "  [color=#ff9e80]failed[/color]";
+            line += "  [color=#8a0b04]failed[/color]";
         } else if goal > 0.0 && objective_met() {
-            line += "  [color=#c8ff9a]done[/color]";
+            line += "  [color=#0c410b]done[/color]";
         }
         return line;
     }
@@ -1883,7 +1929,7 @@ script Battle {
     fn omen_line(index: number) -> String {
         let omen = omen_on(index);
         if omen == OMEN_PLAIN { return ""; }
-        return "[color=#ffcf7a]" + omen_name(omen) + ":[/color] " + omen_text(omen);
+        return "[color=#7a1903]" + omen_name(omen) + ":[/color] " + omen_text(omen);
     }
 
     // After the boon: on down the road, or a choice where it forks.
@@ -1901,7 +1947,7 @@ script Battle {
             var waves = "";
             for wave in at.waves { waves += wave; }
             var text = at.blurb + "  " + at.rounds + " rounds, " + (waves.length + at.start.length) + " Hollow.";
-            if is_uncharted(road) { text = "[color=#9fe6ff]Uncharted.[/color] " + text; }
+            if is_uncharted(road) { text = "[color=#033643]Uncharted.[/color] " + text; }
             if omen_line(road) != "" { text += "  " + omen_line(road); }
             screens.card("Route", k, "◆", at.name, text, world_color(road));
             screens.taken("Route", k, false);
@@ -2265,8 +2311,8 @@ script Battle {
         let hold = 2.4;
         let alpha = ramp_at(banner_age, 0.0, 0.4) * (1.0 - ramp_at(banner_age, hold, hold + 0.6));
         fade_image("BannerHalo", alpha);
-        fade_words("BannerTitle", banner_title, "f3d79a", alpha);
-        fade_words("BannerText", banner_text, "d5e0e5", alpha);
+        fade_words("BannerTitle", banner_title, "04080c", alpha);
+        fade_words("BannerText", banner_text, "0d1316", alpha);
         if banner_age >= hold + 0.6 { World.set_active(b, false); }
     }
 
@@ -2274,7 +2320,7 @@ script Battle {
         set_text("IslandName", def.name);
         var round = "Round " + min(board.round, board.rounds) + " of " + board.rounds;
         let omen = omen_on(island);
-        if omen != OMEN_PLAIN && phase != Phase.Title { round += "  ·  [color=#ffcf7a]" + omen_name(omen) + "[/color]"; }
+        if omen != OMEN_PLAIN && phase != Phase.Title { round += "  ·  [color=#7a1903]" + omen_name(omen) + "[/color]"; }
         set_text("RoundText", round);
         if phase == Phase.Title {
             set_text("ObjectiveText", "");
@@ -2284,7 +2330,7 @@ script Battle {
         var tide = "Tide " + board.tide;
         if board.molten { tide = "Lava " + board.tide; }
         if rises_this_round(board) {
-            tide += "  ·  [color=#ffcf7a]rises this round[/color]";
+            tide += "  ·  [color=#8a0b04]rises this round[/color]";
         } else {
             tide += "  ·  steady";
         }
@@ -2300,18 +2346,28 @@ script Battle {
             fade_image("HearthFlame" + i, lit);
         }
         set_text("Preview", "");
+        for i in 0..8 {
+            let pip = World.find("RoundPip" + i);
+            if pip == null { continue; }
+            let shown = i < board.rounds;
+            if World.is_active(pip) != shown { World.set_active(pip, shown); }
+            pip.ui_image.tint = Color(0.55, 0.45, 0.26);
+            if i < board.round - 1.0 { pip.ui_image.tint = Color(0.016, 0.032, 0.045); }
+            if i == board.round - 1.0 { pip.ui_image.tint = Color(0.65, 0.08, 0.03); }
+        }
+        update_party();
         if selected >= 0.0 {
             let index = unit_index(board, selected);
             if index >= 0.0 {
                 let unit = board.units[index];
                 show_portrait(unit.kind);
                 set_text("UnitName", kind_name(unit.kind));
-                set_text("UnitStats", pip_text(unit) + "   Move " + unit.move);
+                set_text("UnitStats", card_pips(unit) + "    Move " + unit.move);
                 set_text("SkillName", skill_name(unit.kind));
                 var skill = skill_text(unit.kind);
                 for perk in [PERK_A, PERK_B] {
                     if has_perk(unit, perk) {
-                        skill += "  [color=#9fe6ff]" + perk_name(unit.kind, perk) + ":[/color] "
+                        skill += "  [color=#033643]" + perk_name(unit.kind, perk) + ":[/color] "
                             + perk_text(unit.kind, perk);
                     }
                 }
@@ -2319,11 +2375,11 @@ script Battle {
                 if unit.acted {
                     set_text("UnitHint", "Done for this turn.");
                 } else if mode == Mode.Move {
-                    set_text("UnitHint", "Choose where to move, or tap the skill (Q) to strike from here.");
+                    set_text("UnitHint", "Pick where to walk, or use the skill (Q).");
                 } else if unit.moved {
-                    set_text("UnitHint", "Choose a target. Undo move (Esc) takes the step back.");
+                    set_text("UnitHint", "Pick a target. Undo move (Esc) steps back.");
                 } else {
-                    set_text("UnitHint", "Choose a target, or tap the skill (Q) again to move instead.");
+                    set_text("UnitHint", "Pick a target, or the skill (Q) again to walk.");
                 }
                 show_card(true);
                 return;
@@ -2340,6 +2396,51 @@ script Battle {
             set_text("UnitHint", "");
             // An empty card is just a box over the board.
             show_card(false);
+        }
+    }
+
+    // The wardens over the card: a face each, ringed if it is the one in hand,
+    // dimmed and ticked once it has had its turn.
+    fn update_party() {
+        party.clear();
+        for unit in board.units {
+            if is_warden(unit.kind) && unit.hp > 0.0 && party.length < 4.0 { party.push(unit.id); }
+        }
+        for i in 0..4 {
+            let slot = World.find("Party" + i);
+            if slot == null { continue; }
+            let shown = i < party.length && phase != Phase.Title;
+            if World.is_active(slot) != shown { World.set_active(slot, shown); }
+            if !shown { continue; }
+            let unit = board.units[unit_index(board, party[i])];
+            var light = 1.0;
+            if unit.acted { light = 0.5; }
+            for h in 0..HERO_COUNT {
+                let face = World.find("Party" + i + " " + kind_name(hero_kind(h)));
+                if face == null { continue; }
+                let mine = hero_kind(h) == unit.kind;
+                if World.is_active(face) != mine { World.set_active(face, mine); }
+                if mine { face.ui_image.tint = Color(light, light, light); }
+            }
+            var ring = 0.0;
+            if unit.id == selected { ring = 1.0; }
+            fade_image("Party" + i + " Ring", ring);
+            var done = 0.0;
+            if unit.acted { done = 1.0; }
+            fade_image("Party" + i + " Done", done);
+        }
+    }
+
+    // A face over the card takes that warden in hand, if it has its turn left.
+    fn press_party() {
+        for i in 0..party.length {
+            if !pressed("Party" + i) { continue; }
+            let index = unit_index(board, party[i]);
+            if index >= 0.0 && !board.units[index].acted {
+                select(party[i]);
+                Audio.play("audio/select.wav", 0.3);
+            }
+            return;
         }
     }
 
@@ -2375,7 +2476,9 @@ script Battle {
     fn plate_action(name: String, label: String, on: bool) {
         var alpha = 0.45;
         if on { alpha = 1.0; }
-        fade_plate(name, label, "fff4dc", alpha);
+        var ink = "04080c";
+        if name == "EndTurn" { ink = "fff8e8"; }
+        fade_plate(name, label, ink, alpha);
     }
 
     fn show_card(on: bool) {
@@ -2550,7 +2653,7 @@ script Battle {
                 if Save.flag("open_spring", false) {
                     var label = "Calm tides";
                     if spring { label = "Spring tides"; }
-                    fade_plate("MusterSpring", label, "fff4dc", 1.0);
+                    fade_plate("MusterSpring", label, "04080c", 1.0);
                 } else {
                     fade_plate("MusterSpring", "", "fff4dc", 0.0);
                 }

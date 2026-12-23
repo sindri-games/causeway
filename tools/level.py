@@ -14,6 +14,7 @@ of.
 """
 import json
 import math
+import re
 import pathlib
 import sys
 
@@ -119,21 +120,21 @@ def button(entities, id, name, label, parent, classes, layer=130, label_size=0.0
 
 FIGURES = {
     # kind: (model, alive, size)
-    "bulwark": ("bulwark", True, 1.0),
-    "mason": ("mason", True, 1.0),
-    "lamplighter": ("lamplighter", True, 1.0),
-    "husk": ("husk", True, 1.0),
+    "bulwark": ("bulwark", True, 1.1),
+    "mason": ("mason", True, 1.1),
+    "lamplighter": ("lamplighter", True, 1.1),
+    "husk": ("husk", True, 1.1),
     "brute": ("brute", True, 1.0),
-    "spitter": ("spitter", True, 1.0),
-    "mortar": ("mortar", True, 1.0),
+    "spitter": ("spitter", True, 1.1),
+    "mortar": ("mortar", True, 1.1),
     "colossus": ("colossus", True, 1.0),
-    "tidecaller": ("tidecaller", True, 1.0),
-    "harpooner": ("harpooner", True, 1.0),
-    "shieldback": ("shieldback", True, 1.0),
-    "imp": ("imp", True, 1.0),
-    "burster": ("burster", True, 1.0),
+    "tidecaller": ("tidecaller", True, 1.1),
+    "harpooner": ("harpooner", True, 1.1),
+    "shieldback": ("shieldback", True, 1.1),
+    "imp": ("imp", True, 1.1),
+    "burster": ("burster", True, 1.1),
     "kiln": ("kiln", True, 1.0),
-    "hailer": ("hailer", True, 1.0),
+    "hailer": ("hailer", True, 1.1),
     "rimeback": ("rimeback", True, 1.0),
     "house": ("house", False, 1.0),
     "beacon": ("beacon", False, 1.0),
@@ -166,7 +167,8 @@ def write_prefabs():
                              **({"occluded_color": [0.85, 0.67, 0.32, 0.32] if kind in
                                 WARDEN_KINDS else [0.65, 0.24, 0.18, 0.3]}
                                 if alive else {})},
-            **script("Piece", "scripts/piece.decay", alive=alive, size=size),
+            **script("Piece", "scripts/piece.decay", alive=alive, size=size,
+                     hollow=alive and kind not in WARDEN_KINDS),
         })
         write(folder / f"{kind}.prefab", prefab(title, [root]))
     mark = entity("mark", "Mark", {
@@ -208,7 +210,7 @@ def write_prefabs():
     }, rotation=FLAT, scale=(0.94, 0.94, 1.0))
     write(folder / "water-pool.prefab", prefab("Water Pool", [water]))
     lava = entity("lava-pool", "Lava Pool", {
-        "sindri.sprite": {"texture": "textures/white.png", "tint": [0.09, 0.045, 0.04, 1.0], "layer": 4,
+        "sindri.sprite": {"texture": "textures/white.png", "tint": [0.052, 0.04, 0.05, 1.0], "layer": 4,
                           "unlit": True, "shader": "shaders/lava.wgsl", "shader_params": [1.3, 0.6, 0.35, 1.0]},
         "sindri.tags": {"tags": ["lava"]},
     }, rotation=FLAT, scale=(0.96, 0.96, 1.0))
@@ -288,7 +290,7 @@ def world_entities():
     # `Atmosphere` fades one out and the other in with the world.
     e.append(entity("lava-surface", "Lava Surface", {
         "sindri.sprite": {
-            "texture": "textures/white.png", "tint": [0.09, 0.045, 0.04, 1.0], "layer": -10,
+            "texture": "textures/white.png", "tint": [0.052, 0.04, 0.05, 1.0], "layer": -10,
             "unlit": True, "shader": "shaders/lava.wgsl", "shader_params": [1.2, 0.5, 0.3, 0.0],
         },
         "sindri.tags": {"tags": ["lava"]},
@@ -347,23 +349,51 @@ def world_entities():
     return e
 
 
-def frame(e, id, name, parent, layer=101):
-    """The framed panel behind a HUD panel's words: out of its parent's flow,
-    filling it, its brass corners kept whole by the nine-slice."""
-    art = image("textures/frame.png", layer)
+def sliced(texture, layer, border_scale=0.0024, tint=(1, 1, 1, 1)):
+    """An image drawn in nine pieces, its corners kept whole at any size."""
+    art = image(texture, layer, tint)
     art["sindri.ui.image"]["draw"] = "sliced"
-    art["sindri.ui.image"]["border_scale"] = 0.0011
-    e.append(entity(id, name, {**styled("frame"), **art}, parent=parent, spatial=False))
+    art["sindri.ui.image"]["border_scale"] = border_scale
+    return art
 
 
-def chip_button(e, id, name, label, parent, classes, layer=130):
-    """A small brass-edged chip, for the view's buttons."""
+def frame(e, id, name, parent, layer=101):
+    """The sheet of paper behind a HUD panel's words: out of its parent's flow,
+    and as big as the parent with its padding, which `100%` leaves out."""
+    e.append(entity(id, name, {**styled("frame", id), **sliced("textures/frame.png", layer)}, parent=parent,
+                    spatial=False))
+
+
+def icon_row(e, id, name, icon, text_id, text_name, parent, words=""):
+    """A line of a panel: a small picture and what it says."""
+    e.append(entity(id, name, {**styled("icon-row"), **clear_shape(102),
+                               "sindri.ui.layout": {"direction": "row", "spacing": 0.008, "align": "center",
+                                                    "justify": "start"}}, parent=parent, spatial=False))
+    e.append(entity(id + "-icon", name + "Icon", {**styled("row-icon"), **image(f"textures/icon-{icon}.png", 121,
+                                                                               INK_BLUE)},
+                    parent=id, spatial=False))
+    e.append(entity(text_id, text_name, {**styled("status-line"), **text(words, BOLD_FONT, 0.026, 122, rich=True, wrap="word")},
+                    parent=id, spatial=False))
+
+
+# Linear, as a tint is: the sheet's ink and sea-green.
+INK = (0.016, 0.032, 0.045, 1)
+INK_BLUE = (0.011, 0.21, 0.26, 1)
+MOST_ROUNDS = 8
+PARTY = 4
+
+
+def chip_button(e, id, name, label, parent, classes, layer=130, icon=None):
+    """A small raised key, for the view's buttons: a word on it, or a picture."""
     e.append(entity(id, name, {**styled("chip-button", *classes), "sindri.ui.button": {"label": label},
                                **clear_shape(layer)}, parent=parent, spatial=False))
-    art = image("textures/chip.png", layer + 1)
-    art["sindri.ui.image"]["draw"] = "sliced"
-    art["sindri.ui.image"]["border_scale"] = 0.0014
-    e.append(entity(id + "-chip", name + " Chip", {**styled("frame"), **art}, parent=id, spatial=False))
+    e.append(entity(id + "-chip", name + " Chip", {**styled("frame"), **sliced("textures/chip.png", layer + 1)},
+                    parent=id, spatial=False))
+    if icon:
+        e.append(entity(id + "-icon", name + " Icon", {**styled("chip-icon"),
+                                                       **image(f"textures/icon-{icon}.png", layer + 3, INK)},
+                        parent=id, spatial=False))
+        return
     e.append(entity(id + "-label", name + " Label",
                     {**styled("button-label"), **text(label, BOLD_FONT, 0.03, layer + 3)},
                     parent=id, spatial=False))
@@ -387,23 +417,29 @@ def hud_entities():
                     parent="hud", spatial=False))
     frame(e, "status-frame", "StatusFrame", "status")
     e.append(entity("island-name", "IslandName", {**styled("island-name"), **text("Saltmarsh", TITLE_FONT, 0.05,
-                                                                                   122)},
+                                                                                   122, wrap="word")},
                     parent="status", spatial=False))
+    # A pip for each round the island must be held, filled as they pass.
+    e.append(entity("round-pips", "RoundPips", {**styled("round-pips"), **clear_shape(102),
+                                                "sindri.ui.layout": {"direction": "row", "spacing": 0.004,
+                                                                     "align": "center", "justify": "start"}},
+                    parent="status", spatial=False))
+    for i in range(MOST_ROUNDS):
+        e.append(entity(f"round-pip-{i}", f"RoundPip{i}", {**styled("round-pip"),
+                                                           **image("textures/icon-dot.png", 121, INK)},
+                        parent="round-pips", disabled=i >= 5, spatial=False))
     e.append(entity("round-text", "RoundText", {**styled("status-line"), **text("Round 1 of 5", BOLD_FONT, 0.03,
-                                                                                122, rich=True)},
+                                                                                122, rich=True, wrap="word")},
                     parent="status", spatial=False))
-    e.append(entity("tide-text", "TideText", {**styled("status-line", "dim"), **text("Tide 0", BODY_FONT, 0.026,
-                                                                                    122, rich=True)},
-                    parent="status", spatial=False))
+    icon_row(e, "tide-row", "TideRow", "wave", "tide-text", "TideText", "status", "Tide 0")
     # The island's bonus objective and how it is going.
-    e.append(entity("objective-text", "ObjectiveText", {**styled("status-line", "dim"), **text(
-        "", BODY_FONT, 0.026, 122, rich=True)}, parent="status", spatial=False))
+    icon_row(e, "objective-row", "ObjectiveRow", "star", "objective-text", "ObjectiveText", "status")
     # Top right: the Hearth, a lantern for every point it can hold.
     e.append(entity("hearth", "Hearth", {**styled("hearth"), **clear_shape(100),
                                          "sindri.ui.layout": column(0.002, "center")},
                     parent="hud", spatial=False))
     frame(e, "hearth-frame", "HearthFrame", "hearth")
-    e.append(entity("hearth-title", "HearthTitle", {**styled("hearth-title"), **text("HEARTH", TITLE_FONT, 0.03,
+    e.append(entity("hearth-title", "HearthTitle", {**styled("hearth-title"), **text("Hearth", TITLE_FONT, 0.03,
                                                                                     122, rich=True)},
                     parent="hearth", spatial=False))
     e.append(entity("hearth-lamps", "HearthLamps", {**styled("hearth-lamps"), **clear_shape(102),
@@ -422,10 +458,10 @@ def hud_entities():
         "sindri.ui.shape": {"kind": "rect", "anchor": "center", "layer": 100,
                             "fill": [0, 0, 0, 0], "stroke": [0, 0, 0, 0], "stroke_width": 0.0}},
         parent="hud", spatial=False))
-    chip_button(e, "rotate-left", "RotateLeft", "<", "view-controls", ("rotate",))
+    chip_button(e, "rotate-left", "RotateLeft", "Turn left", "view-controls", ("rotate",), icon="left")
     # Straight down from above and back; `CameraRig` says which it will do.
     chip_button(e, "view-top", "ViewTop", "Top", "view-controls", ("rotate", "top"))
-    chip_button(e, "rotate-right", "RotateRight", ">", "view-controls", ("rotate",))
+    chip_button(e, "rotate-right", "RotateRight", "Turn right", "view-controls", ("rotate",), icon="right")
     # Bottom left: the warden in hand, its portrait beside what it can do.
     e.append(entity("card", "Card", {**styled("card"), **clear_shape(100),
                                      "sindri.ui.layout": {"direction": "row", "spacing": 0.012,
@@ -441,15 +477,44 @@ def hud_entities():
     e.append(entity("card-words", "CardWords", {**styled("card-words"), **clear_shape(102),
                                                 "sindri.ui.layout": column(0.006)},
                     parent="card", spatial=False))
-    for id, name, font, size, classes in (
-            ("unit-name", "UnitName", TITLE_FONT, 0.044, ("unit-name",)),
-            ("unit-stats", "UnitStats", BOLD_FONT, 0.03, ("unit-stats",)),
-            ("skill-name", "SkillName", BOLD_FONT, 0.03, ("skill-name",)),
-            ("skill-text", "SkillText", BODY_FONT, 0.026, ("skill-text",)),
-            ("unit-hint", "UnitHint", BODY_FONT, 0.024, ("unit-hint",)),
-            ("preview", "Preview", BOLD_FONT, 0.026, ("preview",))):
-        e.append(entity(id, name, {**styled(*classes), **text("", font, size, 122, rich=True, wrap="word")},
-                        parent="card-words", spatial=False))
+    def words(id, name, font, size, cls, parent):
+        e.append(entity(id, name, {**styled(cls), **text("", font, size, 122, rich=True, wrap="word")},
+                        parent=parent, spatial=False))
+
+    words("unit-name", "UnitName", TITLE_FONT, 0.044, "unit-name", "card-words")
+    words("unit-stats", "UnitStats", BOLD_FONT, 0.03, "unit-stats", "card-words")
+    # What it does, on a band that is itself the button that readies it.
+    e.append(entity("skill-band", "SkillBand", {**styled("skill-band"), "sindri.ui.button": {"label": "Use the skill"},
+                                                "sindri.ui.shape": {"kind": "rect", "anchor": "center", "layer": 103,
+                                                                    "fill": [0.9, 0.82, 0.62, 1.0],
+                                                                    "stroke": [0, 0, 0, 0], "stroke_width": 0.0,
+                                                                    "corner_radius": 0.012},
+                                                "sindri.ui.layout": column(0.002)},
+                    parent="card-words", spatial=False))
+    words("skill-name", "SkillName", BOLD_FONT, 0.03, "skill-name", "skill-band")
+    words("skill-text", "SkillText", BODY_FONT, 0.026, "skill-text", "skill-band")
+    words("unit-hint", "UnitHint", BODY_FONT, 0.024, "unit-hint", "card-words")
+    words("preview", "Preview", BOLD_FONT, 0.026, "preview", "card-words")
+    # Over the card: the wardens on this island, who is in hand and who has
+    # had their turn. Each is a button that takes that warden in hand.
+    e.append(entity("party", "Party", {**styled("party"), **clear_shape(100),
+                                       "sindri.ui.layout": {"direction": "row", "spacing": 0.01, "align": "center",
+                                                            "justify": "start"}}, parent="hud", spatial=False))
+    for i in range(PARTY):
+        slot = f"party-{i}"
+        e.append(entity(slot, f"Party{i}", {**styled("party-slot"), "sindri.ui.button": {"label": f"Warden {i + 1}"},
+                                            **clear_shape(130)}, parent="party", disabled=True, spatial=False))
+        for hero in HERO_PORTRAITS:
+            e.append(entity(f"{slot}-{hero}", f"Party{i} {hero.capitalize()}",
+                            {**styled("frame"), **image(f"textures/portrait-{hero}.png", 131)}, parent=slot,
+                            disabled=True, spatial=False))
+        e.append(entity(slot + "-ring", f"Party{i} Ring", {**styled("party-ring"),
+                                                           **image("textures/icon-ring.png", 132, (1, 1, 1, 0))},
+                        parent=slot, spatial=False))
+        e.append(entity(slot + "-done", f"Party{i} Done", {**styled("party-done"),
+                                                           **image("textures/icon-check.png", 133,
+                                                                   (0.05, 0.36, 0.13, 0))}, parent=slot,
+                        spatial=False))
     # Bottom right: the turn's controls, as plates the battle lights.
     # A shape that draws nothing, because an anchor belongs to what is drawn:
     # without one the row would be placed by its middle from the screen's.
@@ -467,8 +532,8 @@ def hud_entities():
                                          "sindri.ui.layout": column(0.004, "center", "center")},
                     disabled=True, spatial=False))
     # Out of the column's flow, so it lies under the words at their middle.
-    e.append(entity("banner-halo", "BannerHalo", {**styled("banner-halo"), **image("textures/halo.png", 141,
-                                                                                (1, 1, 1, 0))},
+    e.append(entity("banner-halo", "BannerHalo", {**styled("banner-halo"), **sliced("textures/frame.png", 141,
+                                                                                 tint=(1, 1, 1, 0))},
                     parent="banner", spatial=False))
     e.append(entity("banner-title", "BannerTitle", {**styled("banner-title"), **text("", TITLE_FONT, 0.06, 142,
                                                                                     rich=True)},
@@ -494,7 +559,7 @@ def plate_button(e, id, name, label, parent, plate, classes, layer):
     over a box the pointer hits."""
     e.append(entity(id, name, {**styled("plate-button", *classes), "sindri.ui.button": {"label": label},
                                **clear_shape(layer)}, parent=parent, spatial=False))
-    e.append(entity(id + "-plate", name + " Plate", {**styled("plate"), **image(plate, layer + 1, (1, 1, 1, 0))},
+    e.append(entity(id + "-plate", name + " Plate", {**styled("plate"), **sliced(plate, layer + 1, tint=(1, 1, 1, 0))},
                     parent=id, spatial=False))
     e.append(entity(id + "-label", name + " Label", {**styled("plate-label", *classes), **text(
         "", BOLD_FONT, 0.034, layer + 3, rich=True)}, parent=id, spatial=False))
@@ -523,8 +588,14 @@ def title_screen(e):
     e.append(entity("title-logo", "TitleLogo", {**styled("title-logo"), **image("textures/logo.png", 186,
                                                                                 (1, 1, 1, 0))},
                     parent="title", spatial=False))
-    e.append(entity("title-tagline", "TitleTagline", {**styled("title-tagline"), **text(
-        "", TITLE_FONT, 0.03, 188, rich=True)}, parent="title", spatial=False))
+    # Words are anchored by their own corner, so a line that is to be centred
+    # somewhere stands in a box that is.
+    for id, name, font, size, layer in (("title-tagline", "TitleTagline", TITLE_FONT, 0.03, 188),
+                                        ("title-prompt", "TitlePrompt", BODY_FONT, 0.024, 196)):
+        e.append(entity(id + "-box", name + "Box", {**styled(id + "-box"), **clear_shape(180)}, parent="title",
+                        spatial=False))
+        e.append(entity(id, name, {**styled(id), **text("", font, size, layer, rich=True)}, parent=id + "-box",
+                        spatial=False))
     e.append(entity("title-menu", "TitleMenu", {**styled("title-menu"), **clear_shape(190),
                                                 "sindri.ui.layout": column(0.02, "center", "center")},
                     parent="title", spatial=False))
@@ -536,8 +607,6 @@ def title_screen(e):
     ordered_menu.append(entity("title-record", "TitleRecord", {**styled("title-record"), **text(
         "", BODY_FONT, 0.026, 196, rich=True)}, parent="title-menu", spatial=False))
     e.extend(ordered_menu)
-    e.append(entity("title-prompt", "TitlePrompt", {**styled("title-prompt"), **text(
-        "", BODY_FONT, 0.024, 196, rich=True)}, parent="title", spatial=False))
 
     # How to play: a page over the title, opened from its menu.
     e.append(entity("howto", "HowTo", {**styled("howto-root")}, parent="title", disabled=True, spatial=False))
@@ -564,7 +633,7 @@ def title_screen(e):
     ]
     for i, (head, body) in enumerate(pages):
         e.append(entity(f"howto-head-{i}", f"HowToHead{i}", {**styled("howto-head"), **text(
-            head, BOLD_FONT, 0.03, 302)}, parent="howto-card", spatial=False))
+            head, BOLD_FONT, 0.03, 302, wrap="word")}, parent="howto-card", spatial=False))
         e.append(entity(f"howto-body-{i}", f"HowToBody{i}", {**styled("howto-body"), **text(
             body, BODY_FONT, 0.026, 302, wrap="word")}, parent="howto-card", spatial=False))
     e.append(entity("howto-keys", "HowToKeys", {**styled("howto-body", "dim"), **text(
@@ -601,6 +670,11 @@ def between_screen(e, id, name, button_label, cards=0, per_row=4, kind="boon"):
     e.append(entity(id + "-halo", name + "Halo", {**styled("screen-halo"), **image("textures/halo.png", 195,
                                                                                 (1, 1, 1, 0))},
                     parent=id, spatial=False))
+    if not cards:
+        # Words alone are written on a sheet; cards are paper enough.
+        e.append(entity(id + "-sheet", name + "Sheet", {**styled("screen-sheet"),
+                                                        **sliced("textures/frame.png", 195, tint=(1, 1, 1, 0))},
+                        parent=id, spatial=False))
     column_id = id + "-column"
     e.append(entity(column_id, name + "Column", {**styled("screen-column", f"{id}-column"), **clear_shape(196),
                                                  "sindri.ui.layout": column(0.016, "center", "center")},
@@ -627,9 +701,7 @@ def between_screen(e, id, name, button_label, cards=0, per_row=4, kind="boon"):
             e.append(entity(card, f"{name}{i}", {**styled("boon-card", f"{kind}-card"),
                                                  "sindri.ui.button": {"label": f"{name} {i + 1}"},
                                                  **clear_shape(200)}, parent=row_id, spatial=False))
-            art = image("textures/card.png", 201, (1, 1, 1, 0))
-            art["sindri.ui.image"]["draw"] = "sliced"
-            art["sindri.ui.image"]["border_scale"] = 0.0022
+            art = sliced("textures/card.png", 201, 0.0024, (1, 1, 1, 0))
             e.append(entity(card + "-art", f"{name}{i} Card", {**styled("boon-art"), **art}, parent=card,
                             spatial=False))
             inner = card + "-words"
@@ -648,13 +720,18 @@ def between_screen(e, id, name, button_label, cards=0, per_row=4, kind="boon"):
                                 parent=face, disabled=True, spatial=False))
             e.append(entity(f"{card}-mark", f"{name}{i}Mark", {**styled("boon-mark", f"{kind}-mark"), **text(
                 "", BODY_FONT, 0.05, 205, rich=True)}, parent=face, spatial=False))
-            for part, cls, font, size in (("Title", "boon-title", TITLE_FONT, 0.04),
-                                          ("Text", "boon-text", BODY_FONT, 0.026),
-                                          ("Key", "boon-key", BOLD_FONT, 0.024)):
-                wrap = "word" if part == "Text" else "none"
+            lines = card + "-lines"
+            e.append(entity(lines, f"{name}{i}Lines", {**styled("boon-lines", f"{kind}-lines"), **clear_shape(203),
+                                                       "sindri.ui.layout": column(0.006, "center", "center")},
+                            parent=inner, spatial=False))
+            for part, cls, font, size, parent in (("Title", "boon-title", TITLE_FONT, 0.04, lines),
+                                                  ("Text", "boon-text", BODY_FONT, 0.026, lines),
+                                                  ("Key", "boon-key", BOLD_FONT, 0.024, card)):
+                # Only wrapped words mind which side they are set from.
+                wrap = "none" if part == "Key" else "word"
                 e.append(entity(f"{card}-{part.lower()}", f"{name}{i}{part}",
                                 {**styled(cls, f"{kind}-{part.lower()}"), **text(
-                                    "", font, size, 204, rich=True, wrap=wrap)}, parent=inner, spatial=False))
+                                    "", font, size, 204, rich=True, wrap=wrap)}, parent=parent, spatial=False))
     if button_label:
         plate_button(e, id + "-button", name + "Button", button_label, column_id, "textures/plate-ember.png",
                      ("begin",), 200)
@@ -675,6 +752,9 @@ def route_map(e, parent):
                                               "sindri.ui.layout": {"direction": "row", "spacing": 0.004,
                                                                    "align": "center", "justify": "center"}},
                     parent=parent, spatial=False))
+    e.append(entity("route-sheet", "RouteSheet", {**styled("route-sheet"),
+                                                  **sliced("textures/frame.png", 197, tint=(1, 1, 1, 0))},
+                    parent="route-map", spatial=False))
     for step in range(ROUTE_STEPS):
         if step > 0:
             e.append(entity(f"route-link-{step}", f"RouteLink{step}", {**styled("route-link"),
@@ -715,6 +795,21 @@ def screens():
     return e
 
 
+# Words that lie over the board or on coral rather than on paper.
+PALE_WORDS = re.compile(r"title-(tagline|prompt|record)|(upgrade|muster|route)-(kicker|title|ornament|text|stats)"
+                        r"|(begin|muster|held|fallen|crossed)-button-label|end-turn-label")
+
+
+def inked(entities):
+    """Pale words keep a shadow to read over the board; ink on paper has none,
+    which would only smudge it."""
+    for e in entities:
+        words = e["components"].get("sindri.ui.text")
+        if words and not PALE_WORDS.fullmatch(e["id"]):
+            words.pop("shadow", None)
+    return entities
+
+
 def write(path, document):
     path.write_text(json.dumps(document, indent=2) + "\n")
 
@@ -739,7 +834,7 @@ def ordered(entities):
 
 def main():
     write_prefabs()
-    entities = ordered(world_entities() + hud_entities() + screens())
+    entities = inked(ordered(world_entities() + hud_entities() + screens()))
     entities.sort(key=lambda item: item["id"])
     write(ASSETS / "causeway.scene", {"format_version": 10, "metadata": {"name": "Causeway"}, "entities": entities})
     print(f"wrote causeway.scene with {len(entities)} entities")

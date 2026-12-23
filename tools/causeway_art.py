@@ -44,36 +44,36 @@ def mat(color, roughness=0.85, metallic=0.0, glow=None, strength=1.0):
 
 
 WARDENS = {
-    "steel": mat("#a7b0bb", 0.38, 0.75),
-    "steel-d": mat("#6b7581", 0.45, 0.7),
+    "steel": mat("#c3ccd8", 0.42, 0.45),
+    "steel-d": mat("#76828f", 0.5, 0.45),
     "skin": mat("#eab48a", 0.75),
     "boot": mat("#3d2f27", 0.9),
     "cloth-d": mat("#38324a", 0.9),
-    "brass": mat("#e8b64e", 0.32, 0.85),
-    "oak": mat("#93603a", 0.8),
-    "teal": mat("#2a9a90", 0.8),
-    "red": mat("#d0483b", 0.8),
-    "ochre": mat("#d39a44", 0.85),
+    "brass": mat("#f2bd4c", 0.38, 0.5),
+    "oak": mat("#a5683a", 0.8),
+    "teal": mat("#1fb5a3", 0.75),
+    "red": mat("#ee4b3a", 0.75),
+    "ochre": mat("#f0a03a", 0.8),
     "apron": mat("#6f4b2f", 0.9),
     "beard": mat("#b4572e", 0.9),
     "cap": mat("#5f6670", 0.85),
     "stone": mat("#a4a39c", 0.95),
-    "navy": mat("#2f4f86", 0.8),
-    "navy-d": mat("#223a63", 0.8),
-    "scarf": mat("#e2ab3f", 0.8),
+    "navy": mat("#2f6fd0", 0.75),
+    "navy-d": mat("#1f4a93", 0.8),
+    "scarf": mat("#ffc23d", 0.8),
     "hat": mat("#2b2533", 0.8),
     "lamp": mat("#fff1b0", 0.6, 0.0, "#ffc94d", 4.0),
     "eye": mat("#1d1a22", 0.6),
-    "tide": mat("#2f8fb0", 0.8),
-    "tide-d": mat("#225f78", 0.8),
+    "tide": mat("#25a7d6", 0.75),
+    "tide-d": mat("#1b6c93", 0.8),
     "shell-w": mat("#efe2cf", 0.6),
     "clay": mat("#b5683f", 0.85),
     "water": mat("#8fdcff", 0.3, 0.0, "#4ec2ff", 2.2),
-    "oilskin": mat("#e0ad35", 0.55),
+    "oilskin": mat("#ffcb2e", 0.5),
     "oilskin-d": mat("#a97a22", 0.6),
     "rope": mat("#cfae76", 0.9),
-    "fern": mat("#5f7040", 0.85),
-    "fern-d": mat("#414d2b", 0.9),
+    "fern": mat("#6f9440", 0.85),
+    "fern-d": mat("#4a6429", 0.9),
     "shell": mat("#7b5a35", 0.7),
     "shell-d": mat("#563e24", 0.75),
 }
@@ -82,10 +82,10 @@ WARDENS = {
 # fire showing through the cracks; the same glowing eyes say whose side they
 # are on.
 FIRE = {
-    "char": mat("#2e2629", 0.95),
-    "char-d": mat("#1d181b", 0.95),
-    "char-l": mat("#4a3c3c", 0.9),
-    "slag": mat("#5a3b31", 0.85),
+    "char": mat("#54404a", 0.9),
+    "char-d": mat("#382a34", 0.92),
+    "char-l": mat("#7a5a5c", 0.88),
+    "slag": mat("#7d4a3a", 0.85),
     "brick": mat("#7d4836", 0.9),
     "brick-d": mat("#5e3428", 0.9),
     "obsidian": mat("#221d2b", 0.25, 0.3),
@@ -96,13 +96,14 @@ FIRE = {
 }
 
 HOLLOW = {
-    "mud": mat("#5d5670", 0.95),
-    "mud-d": mat("#3e384c", 0.95),
-    "mud-l": mat("#7c7390", 0.95),
-    "weed": mat("#4f7550", 0.9),
+    "mud": mat("#5a4478", 0.9),
+    "mud-d": mat("#392a52", 0.9),
+    "mud-l": mat("#8263a6", 0.85),
+    "weed": mat("#3f9a6c", 0.85),
     "bone": mat("#ddd2b6", 0.8),
-    "shell": mat("#76617a", 0.7),
+    "shell": mat("#a06a8e", 0.65),
     "eye": mat("#9ffff2", 0.5, 0.0, "#5ff4e6", 6.0),
+    "rot": mat("#5ff4e6", 0.5, 0.0, "#35e0d2", 2.6),
     "maw": mat("#140f19", 0.9),
     "bile": mat("#c4ff7a", 0.5, 0.0, "#a8ff4d", 4.0),
     "ember": mat("#ffb36b", 0.5, 0.0, "#ff8a3a", 5.0),
@@ -111,8 +112,8 @@ HOLLOW = {
 # The ice's Hollow: the same slate, rimed over, with ice growing out of them
 # and eyes the pale blue of deep ice.
 FROST = {
-    "mud": mat("#6d7488", 0.9),
-    "mud-d": mat("#4a5064", 0.9),
+    "mud": mat("#5c6590", 0.9),
+    "mud-d": mat("#3b4268", 0.9),
     "mud-l": mat("#9aa6bb", 0.85),
     "rime": mat("#e4eef6", 0.6),
     "ice": mat("#a8dcf2", 0.15, 0.1, "#6cc8ff", 0.6),
@@ -144,18 +145,25 @@ GROUND = {
     "moss": mat("#6d9b4a", 0.95),
     "moss-b": mat("#78a652", 0.95),
     "earth": mat("#a06f45", 0.95),
-    "earth-b": mat("#8a5c39", 0.95),
+    "earth-b": mat("#b58153", 0.95),
+    "earth-d": mat("#6b4329", 0.95),
     "stone": mat("#9b978e", 0.95),
-    "stone-b": mat("#8a877f", 0.95),
+    "stone-b": mat("#878379", 0.95),
+    "stone-d": mat("#5c5952", 0.95),
     "rock": mat("#7f7b74", 0.95),
-    "rock-b": mat("#716d67", 0.95),
+    "rock-b": mat("#6d6963", 0.95),
+    "rock-d": mat("#4a4743", 0.95),
     "sand": mat("#e6d5a2", 0.95),
     "sand-b": mat("#dccb96", 0.95),
+    "sand-c": mat("#cbb27a", 0.95),
+    "sand-d": mat("#94794c", 0.95),
     "mud": mat("#8b7d5c", 0.95),
     "mud-b": mat("#807352", 0.95),
+    "mud-d": mat("#524734", 0.95),
     "gravel": mat("#b3ab98", 0.95),
     "gravel-b": mat("#a69e8b", 0.95),
-    "seabed": mat("#c8b27c", 1.0),
+    "gravel-d": mat("#6f6859", 0.95),
+    "seabed": mat("#b39d69", 1.0),
     "seabed-2": mat("#9e9a76", 1.0),
     "seabed-3": mat("#5f7a72", 1.0),
     "seabed-4": mat("#355a62", 1.0),
@@ -178,14 +186,17 @@ GROUND = {
     # heights, and the char and slag it is all made of.
     "ash": mat("#a39b96", 0.98),
     "ash-b": mat("#99918c", 0.98),
-    "basalt": mat("#66606c", 0.92),
-    "basalt-b": mat("#5d5763", 0.92),
+    "basalt": mat("#5b5a63", 0.92),
+    "basalt-b": mat("#4f4e58", 0.92),
+    "basalt-c": mat("#6b6870", 0.92),
+    "basalt-d": mat("#2c2a33", 0.95),
     "cinder": mat("#8c5a48", 0.95),
     "cinder-b": mat("#7f503f", 0.95),
     "char": mat("#2e2629", 0.95),
     "char-b": mat("#26201f", 0.95),
     "slag": mat("#6e4a3d", 0.9),
-    "slag-b": mat("#654438", 0.9),
+    "slag-b": mat("#805748", 0.9),
+    "slag-d": mat("#40291f", 0.95),
     "obsidian": mat("#221d2b", 0.25, 0.3),
     # The ice: snow on the heights, frost and old ice lower down, and the
     # frozen earth the cliffs are cut from.
@@ -193,22 +204,54 @@ GROUND = {
     "snow-b": mat("#e1e9ef", 0.9),
     "frost": mat("#c3d4dd", 0.7),
     "frost-b": mat("#b5c8d2", 0.7),
-    "permafrost": mat("#6f7c86", 0.95),
-    "permafrost-b": mat("#64707a", 0.95),
+    "permafrost": mat("#73899f", 0.95),
+    "permafrost-b": mat("#5b6f86", 0.95),
+    "permafrost-d": mat("#33465e", 0.95),
     "berg": mat("#dff2fb", 0.25),
     "berg-d": mat("#9fd0e8", 0.25),
     "floe": mat("#e8f4fa", 0.4),
     "snowpine": mat("#36584a", 0.95),
     # The Glass Stair's terraces: volcanic glass, dark and polished.
-    "glass": mat("#4b4459", 0.3, 0.2),
+    "glass": mat("#4a4a66", 0.3, 0.2),
     "glass-b": mat("#433d51", 0.3, 0.2),
     "lavabed": mat("#2a1410", 1.0),
     "glow": mat("#ff7a2a", 0.5, 0.0, "#ff5a1a", 5.0),
+    "seam": mat("#ff7a2a", 0.5, 0.0, "#ff5a1a", 1.6),
     "glow-hot": mat("#ffd36b", 0.5, 0.0, "#ffb33a", 7.0),
 }
 
 
 # --- Figures --------------------------------------------------------------------
+
+def ease(low, high, value):
+    t = min(1.0, max(0.0, (value - low) / (high - low)))
+    return t * t * (3 - 2 * t)
+
+
+def stout(p):
+    """A warden's build: broad and square, the head and what crowns it large,
+    so who it is reads from across the board."""
+    x, y, z = p
+    wide = 1.12 + 0.2 * ease(0.66, 0.9, y)
+    return x * wide, y * 1.06 + 0.1 * ease(0.78, 1.15, y), z * wide
+
+
+def hunched(p):
+    """A Hollow's: heavy above, narrow below, and leaning the way it faces."""
+    x, y, z = p
+    wide = 1.0 + 0.24 * ease(0.15, 0.75, y)
+    return x * wide + 0.09 * y * y, y * 1.05, z * wide
+
+
+BUILD = {name: stout for name in ("bulwark", "mason", "lamplighter", "tidecaller", "harpooner", "shieldback")}
+BUILD.update({name: hunched for name in ("husk", "brute", "spitter", "mortar", "imp", "burster", "hailer")})
+
+
+def spines(m, material, points):
+    """What grows out of a Hollow's back: each (x, y, z, length, lean back)."""
+    for x, y, z, long, lean in points:
+        m.cone(material, (x, y, z), 0.055, long, rotation=(z * 90, 0, lean), segments=4)
+
 
 def bulwark(m, pose):
     lean = 0.04 if pose == "strike" else 0.0
@@ -297,6 +340,8 @@ def husk(m, pose):
     m.cone("bone", (0.32 + reach, 0.3, -0.27), 0.05, 0.16, rotation=(0, 0, -100), segments=5)
     m.cone("bone", (0.32 + reach, 0.3, 0.27), 0.05, 0.16, rotation=(0, 0, -100), segments=5)
     m.box("weed", (-0.14, 0.72, 0.06), (0.14, 0.1, 0.22), (0, 20, 0), bevel=0.03)
+    spines(m, "bone", ((-0.24, 0.66, -0.1, 0.26, 50), (-0.3, 0.5, 0.05, 0.24, 70), (-0.2, 0.76, 0.14, 0.2, 40)))
+    m.box("rot", (0.2, 0.45, 0), (0.05, 0.05, 0.2), (0, 0, 20))
 
 
 def brute(m, pose):
@@ -311,6 +356,11 @@ def brute(m, pose):
     m.box("mud", (0.16, 1.0, 0), (0.26, 0.22, 0.24), bevel=0.05)
     m.box("eye", (0.295, 1.02, -0.07), (0.02, 0.05, 0.06))
     m.box("eye", (0.295, 1.02, 0.07), (0.02, 0.05, 0.06))
+    m.cone("bone", (0.14, 1.18, -0.12), 0.05, 0.24, rotation=(-35, 0, -10), segments=4)
+    m.cone("bone", (0.14, 1.18, 0.12), 0.05, 0.24, rotation=(35, 0, -10), segments=4)
+    m.box("rot", (0.245, 0.7, 0.0), (0.02, 0.3, 0.05), (18, 0, 0))
+    m.box("rot", (0.245, 0.62, 0.08), (0.02, 0.05, 0.16), (-14, 0, 0))
+    spines(m, "bone", ((-0.26, 0.92, -0.2, 0.26, 55), (-0.28, 0.8, 0.16, 0.26, 60)))
     m.box("mud", (fist - 0.1, 0.62, -0.38), (0.2, 0.38, 0.16), bevel=0.04)
     m.box("mud", (fist - 0.1, 0.62, 0.38), (0.2, 0.38, 0.16), bevel=0.04)
     m.box("shell", (fist, fist_y, -0.38), (0.24, 0.24, 0.22), bevel=0.05)
@@ -328,6 +378,8 @@ def spitter(m, pose):
     m.box("eye", (0.32, 0.72, -0.1), (0.05, 0.06, 0.05))
     m.box("eye", (0.32, 0.72, 0.1), (0.05, 0.06, 0.05))
     m.box("weed", (-0.12, 0.44, 0), (0.14, 0.06, 0.26), bevel=0.02)
+    spines(m, "bone", ((0.1, 0.72, 0, 0.24, 40), (-0.06, 0.52, 0, 0.2, 40), (-0.26, 0.38, 0, 0.18, 40)))
+    m.sphere("bile", (0.16, 0.36, 0), 0.13, rings=3, segments=6)
 
 
 def mortar(m, pose):
@@ -343,6 +395,9 @@ def mortar(m, pose):
     m.box("eye", (0.28, 0.38, 0.1), (0.03, 0.06, 0.06))
     m.box("bone", (0.33, 0.25, -0.2), (0.15, 0.05, 0.08), bevel=0.01)
     m.box("bone", (0.33, 0.25, 0.2), (0.15, 0.05, 0.08), bevel=0.01)
+    for z in (-0.27, 0.27):
+        m.box("rot", (0.02, 0.34, z), (0.3, 0.05, 0.02))
+    spines(m, "bone", ((-0.26, 0.5, -0.16, 0.22, 60), (-0.26, 0.5, 0.16, 0.22, 60)))
 
 
 def colossus(m, pose):
@@ -782,31 +837,217 @@ def snowy_pine(m, x, y, z, scale=1.0):
         m.cone("snow", (x, ry + 0.12 * scale, z), r * 0.62 * scale, 0.2 * scale, segments=7)
 
 
+# How each block's cliff is cut: the shades of its strata, the dark line at the
+# foot of every level, and what juts out of it here and there.
+CLIFF = {
+    "earth": ("earth", "earth-b", "earth-d", "rock"),
+    "stone": ("stone", "stone-b", "stone-d", "moss"),
+    "rock": ("rock", "rock-b", "rock-d", "stone"),
+    "sand": ("sand-c", "sand-b", "sand-d", "pebble"),
+    "mud": ("mud", "mud-b", "mud-d", "pebble"),
+    "gravel": ("gravel", "gravel-b", "gravel-d", "pebble"),
+    "basalt": ("basalt-c", "basalt-b", "basalt-d", "glow"),
+    "slag": ("slag", "slag-b", "slag-d", "glow"),
+    "permafrost": ("permafrost", "permafrost-b", "permafrost-d", "berg"),
+}
+
+# How a top hangs over its edge: the least and most it drops, and how far it
+# stands out. Only a
+# little of either: turf has a short ragged fringe, snow is thicker, rock is worn.
+LIP = {"grass": (0.05, 0.125, 0.018), "moss": (0.05, 0.125, 0.018), "snow": (0.08, 0.15, 0.03),
+       "frost": (0.06, 0.13, 0.022), "sand": (0.05, 0.1, 0.016), "mud": (0.05, 0.1, 0.016),
+       "ash": (0.05, 0.11, 0.016), "gravel": (0.05, 0.11, 0.016)}
+LIP_ROCK = (0.06, 0.12, 0.012)
+LIP_CUTS = 6
+CLIFF_CUTS = 3
+
+# The four sides of a cell, each its outward normal; the side one round from
+# another is the one it meets at its corner.
+SIDES = ((1, 0), (0, 1), (-1, 0), (0, -1))
+
+
+def grain(*key):
+    """A steady number in 0..1 for a key of whole numbers: the same corner of
+    rock is moved the same way whichever cell is asking."""
+    h = 2166136261
+    for k in key:
+        h = ((h ^ (k & 0xFFFFFFFF)) * 16777619) & 0xFFFFFFFF
+        h ^= h >> 13
+    h = (h * 1274126177) & 0xFFFFFFFF
+    return ((h ^ (h >> 16)) & 0xFFFF) / 65535.0
+
+
+def ground_cell(m, rng, cx, cz, h, top, side, alt, around, key):
+    """One cell of an island, `h` blocks tall. `around` gives the height at an
+    offset of cells from this one, and only what stands clear of a neighbour is
+    built. `key` turns a point into whole numbers: neighbours that agree on it
+    meet without a crack, so a cliff runs on across cells as one face of rock."""
+    a, b, dark, jut = CLIFF[side]
+    least, most, out = LIP.get(top, LIP_ROCK)
+    bare = [around(dx, dz) < h for dx, dz in SIDES]
+
+    # The cliffs, a level at a time.
+    for s, (dx, dz) in enumerate(SIDES):
+        foot = around(dx, dz)
+        if foot >= h:
+            continue
+        tx, tz = SIDES[(s + 1) % 4]
+        for level in range(foot, h):
+            base = -1.0 if level == 0 else float(level)
+            tall = level + 1.0 - base
+            # Where each stratum starts, up the level, and how far it is cut in.
+            rows = [(0.0, 0.05), (0.11, 0.0), (0.42, 0.012), (0.68, 0.0), (1.0, 0.03)]
+            if level == foot and level > 0:
+                rows[0] = (-0.06, 0.05)
+            if level == h - 1:
+                # Stopped short under the cap, so it never shows through it.
+                rows[-1] = (1.0 - 0.09 / tall, 0.03)
+            strata = (dark, b, a, b) if level % 2 else (dark, a, b, a)
+            grid = []
+            for r, (f, inset) in enumerate(rows):
+                line = []
+                for i in range(CLIFF_CUTS + 1):
+                    u = i / CLIFF_CUTS - 0.5
+                    x, y, z = cx + dx * 0.5 + tx * u, base + tall * f, cz + dz * 0.5 + tz * u
+                    k = key(x, z, s) + (round((level + f) * 100),)
+                    x += (grain(*k, 1) - 0.5) * 0.09 - dx * inset
+                    z += (grain(*k, 2) - 0.5) * 0.09 - dz * inset
+                    if 0 < r < len(rows) - 1:
+                        y += (grain(*k, 3) - 0.5) * 0.12
+                    # A corner standing clear on both sides is worn back.
+                    if i in (0, CLIFF_CUTS):
+                        sign = 1 if i else -1
+                        ox, oz = tx * sign, tz * sign
+                        if around(ox, oz) <= level:
+                            chip = 0.02 + grain(*k, 4) ** 2 * 0.08
+                            x -= (dx + ox) * chip + ox * inset
+                            z -= (dz + oz) * chip + oz * inset
+                        elif around(ox + dx, oz + dz) > level:
+                            # Into the rock it meets at an inner corner.
+                            x += ox * 0.14
+                            z += oz * 0.14
+                    line.append((x, y, z))
+                grid.append(line)
+            inside = (cx, base + tall / 2, cz)
+            for r, shade in enumerate(strata):
+                for i in range(CLIFF_CUTS):
+                    p, q, v, w = grid[r][i], grid[r][i + 1], grid[r + 1][i + 1], grid[r + 1][i]
+                    tone = shade
+                    if r and rng.random() < 0.14:
+                        tone = b if shade == a else a
+                    if (r + i + s) % 2:
+                        m.polygon(tone, [p, q, v], inside)
+                        m.polygon(tone, [p, v, w], inside)
+                    else:
+                        m.polygon(tone, [p, q, w], inside)
+                        m.polygon(tone, [q, v, w], inside)
+            # Something in the rock: a stone, a seam of fire, a shard of ice.
+            if rng.random() < (0.3 if jut == "glow" else 0.4):
+                u, y = rng.uniform(-0.3, 0.3), level + rng.uniform(0.25, 0.6)
+                at = (cx + dx * 0.485 + tx * u, y, cz + dz * 0.485 + tz * u)
+                if jut == "glow":
+                    lean = rng.uniform(-35, 35)
+                    for part, slip in ((0.2, 0.0), (0.13, 0.12)):
+                        size = (0.05, part, 0.022) if dx else (0.022, part, 0.05)
+                        spot = (at[0] + tx * slip * 0.5, at[1] - slip, at[2] + tz * slip * 0.5)
+                        m.box("seam", spot, size, (lean, 0, 0) if dx else (0, 0, lean))
+                else:
+                    w = rng.uniform(0.09, 0.18)
+                    m.box(jut, at, (w, w * 0.7, w), (rng.uniform(-20, 20), rng.uniform(0, 60), rng.uniform(-20, 20)),
+                          bevel=w * 0.2)
+
+    # The top: flat, where a figure stands, sloping off at every edge so the
+    # grid reads, and hanging over where there is nothing beside it.
+    shade = top + alt
+    b = 0.04
+    ring = [(cx + (SIDES[s][0] + SIDES[(s + 1) % 4][0]) * (0.5 - b), h,
+             cz + (SIDES[s][1] + SIDES[(s + 1) % 4][1]) * (0.5 - b)) for s in range(4)]
+    under = (cx, h - 1.0, cz)
+    m.polygon(shade, ring, under)
+
+    def stands_out(s, corner):
+        """How far side `s` hangs out at the corner towards side `corner`, or
+        runs in under a cliff that stands on it."""
+        if around(*SIDES[s]) > h:
+            return 0.14
+        if not bare[s]:
+            return 0.0
+        if bare[corner]:
+            return out
+        dx, dz = SIDES[s]
+        ox, oz = SIDES[corner]
+        level = around(ox, oz) == h and around(ox + dx, oz + dz) < h
+        return out if level else 0.0
+
+    corners = []
+    for s in range(4):
+        n = (s + 1) % 4
+        ps, pn = stands_out(s, n), stands_out(n, s)
+        corners.append((cx + SIDES[s][0] * (0.5 + ps) + SIDES[n][0] * (0.5 + pn), h - b,
+                        cz + SIDES[s][1] * (0.5 + ps) + SIDES[n][1] * (0.5 + pn)))
+    for s, (dx, dz) in enumerate(SIDES):
+        start, stop = corners[(s + 3) % 4], corners[s]
+        near, far = ring[(s + 3) % 4], ring[s]
+        if not bare[s]:
+            m.polygon(shade, [near, far, stop, start], under)
+            continue
+        tx, tz = SIDES[(s + 1) % 4]
+        edge = []
+        for i in range(LIP_CUTS + 1):
+            u = i / LIP_CUTS
+            if i == 0:
+                x, y, z = start
+            elif i == LIP_CUTS:
+                x, y, z = stop
+            else:
+                bulge = out * (0.75 + 0.5 * grain(*key(cx + dx * 0.5 + tx * (u - 0.5), cz + dz * 0.5 + tz * (u - 0.5), s), 7))
+                x, y, z = cx + dx * (0.5 + bulge) + tx * (u - 0.5), h - b, cz + dz * (0.5 + bulge) + tz * (u - 0.5)
+            k = key(cx + dx * 0.5 + tx * (u - 0.5), cz + dz * 0.5 + tz * (u - 0.5), s)
+            ragged = grain(*k, h, 8)
+            edge.append(((x, y, z), y - least - (most - least) * ragged))
+        for i in range(LIP_CUTS):
+            (p, pd), (q, qd) = edge[i], edge[i + 1]
+            inner = [near[j] + (far[j] - near[j]) * i / LIP_CUTS for j in range(3)]
+            onward = [near[j] + (far[j] - near[j]) * (i + 1) / LIP_CUTS for j in range(3)]
+            m.polygon(shade, [tuple(inner), tuple(onward), q, p], under)
+            foot_p = (p[0] - dx * out * 0.35, pd, p[2] - dz * out * 0.35)
+            foot_q = (q[0] - dx * out * 0.35, qd, q[2] - dz * out * 0.35)
+            m.polygon(shade, [p, q, foot_q], under)
+            m.polygon(shade, [p, foot_q, foot_p], under)
+            back_p = (p[0] - dx * (out + 0.1), pd + 0.02, p[2] - dz * (out + 0.1))
+            back_q = (q[0] - dx * (out + 0.1), qd + 0.02, q[2] - dz * (out + 0.1))
+            m.polygon(shade, [foot_p, foot_q, back_q, back_p], (cx, h + 1.0, cz))
+            if top in ("snow", "frost") and 0 < i and rng.random() < 0.22:
+                long = rng.uniform(0.14, 0.3)
+                m.cone("berg", (foot_p[0] - dx * 0.02, pd - long / 2 + 0.03, foot_p[2] - dz * 0.02), 0.028, long,
+                       segments=4, rotation=(180, 0, 0))
+
+
 def island_mesh(island, seed):
     """An island: a column per cell, the sea floor round it, and the shore beyond."""
     m = Mesh()
     rng = random.Random(seed)
     heights = [int(c) for c in island["heights"]]
+
+    def key(x, z, side):
+        return (seed, round(x * 100), round(z * 100))
+
     for c, h in enumerate(heights):
         x, z = c % SIZE, c // SIZE
         cx, cz = ORIGIN + x + 0.5, ORIGIN + z + 0.5
         if h <= 0:
             continue
+
+        def around(dx, dz, x=x, z=z):
+            nx, nz = x + dx, z + dz
+            return heights[nz * SIZE + nx] if 0 <= nx < SIZE and 0 <= nz < SIZE else 0
+
         top_block = column_top(island, h)
-        top, side = TOP[top_block], SIDE[top_block]
         # A checker between neighbouring cells, faint, so the grid reads
         # without a line drawn over the art.
-        alt = "-b" if (x + z) % 2 else ""
-        # Each level of a cliff a shade apart, so a step is counted at a
-        # glance, and the top capped in its own block with a slight lip.
-        for level in range(h):
-            shade = side + ("-b" if level % 2 else "")
-            bottom = -1.0 if level == 0 else float(level)
-            top_y = level + 1.0 - (0.16 if level == h - 1 else 0.0)
-            m.box(shade, (cx, (bottom + top_y) / 2, cz), (0.98, top_y - bottom - 0.02, 0.98), bevel=BEVEL)
-        m.box(top + alt, (cx, h - 0.08, cz), (1.0, 0.16, 1.0), bevel=0.04)
+        ground_cell(m, rng, cx, cz, h, TOP[top_block], SIDE[top_block], "-b" if (x + z) % 2 else "", around, key)
         busy = island["features"][c] != "."
-        scatter(m, rng, top, cx, h, cz, busy)
+        scatter(m, rng, TOP[top_block], cx, h, cz, busy)
 
     surroundings(m, rng, island.get("world", "sea"))
     return m
@@ -822,6 +1063,37 @@ def surroundings(m, rng, world):
         rime(m, rng)
         return
     shallows(m, rng)
+
+
+def boulder(m, material, rng, x, y, z, radius, height, sides=7, top=0.7):
+    """An uneven lump of rock or earth: a ring of corners at the waterline,
+    another at the top, no two the same distance out."""
+    turn = rng.uniform(0, math.tau)
+    reach = [rng.uniform(0.8, 1.15) for _ in range(sides)]
+    rings = []
+    for level, (f, r) in enumerate(((0.0, 1.0), (0.62, 0.5 + top * 0.5), (1.0, top))):
+        ring = []
+        for i in range(sides):
+            a = turn + math.tau * i / sides
+            far = radius * r * reach[i] * (1 + 0.06 * rng.uniform(-1, 1) * level)
+            ring.append((x + math.cos(a) * far, y + height * f + (rng.uniform(-0.05, 0.05) * height if level == 1 else 0),
+                         z + math.sin(a) * far))
+        rings.append(ring)
+    inside = (x, y + height * 0.4, z)
+    for low, high in zip(rings, rings[1:]):
+        for i in range(sides):
+            j = (i + 1) % sides
+            m.polygon(material, [low[i], low[j], high[j]], inside)
+            m.polygon(material, [low[i], high[j], high[i]], inside)
+    # Closed round its middle: the ring is not convex enough to fan from a corner.
+    middle = tuple(sum(p[k] for p in rings[-1]) / sides for k in range(3))
+    for i in range(sides):
+        m.polygon(material, [rings[-1][i], rings[-1][(i + 1) % sides], middle], inside)
+
+
+# How far east of an island the middle of the mainland's shore is: past the edge
+# of the widest screen, so the road runs out of sight and not into a wall.
+MAINLAND = 22
 
 
 def shallows(m, rng):
@@ -842,13 +1114,17 @@ def shallows(m, rng):
             if not (-0.8 < x < 8.8 and -0.8 < z < 8.8):
                 break
         size = rng.uniform(0.25, 0.7)
-        m.box(rng.choice(["rock", "rock-b", "stone"]), (ORIGIN + x, -0.25 + size * 0.4, ORIGIN + z),
-              (size, size * 1.2, size * 0.9), (rng.uniform(-10, 10), rng.uniform(0, 90), rng.uniform(-10, 10)),
-              bevel=0.06)
+        shade = rng.choice(["rock", "rock-b", "stone"])
+        boulder(m, shade, rng, ORIGIN + x, -0.75, ORIGIN + z, size * 0.62, 0.75 + size * 0.75, 6, 0.55)
+        if size > 0.45:
+            boulder(m, "rock-b", rng, ORIGIN + x + size * 0.6, -0.75, ORIGIN + z + size * 0.25, size * 0.36,
+                    0.75 + size * 0.3, 5, 0.5)
     for ix, iz, r in ((-3.5, 2.0, 1.6), (2.0, -3.6, 1.3), (-2.6, 10.5, 1.2)):
         cx, cz = ORIGIN + ix, ORIGIN + iz
-        m.box("sand", (cx, -0.1, cz), (r * 1.6, 0.8, r * 1.4), (0, 20, 0), bevel=0.12)
-        m.box("grass", (cx, 0.45, cz), (r * 1.1, 0.5, r * 1.0), (0, 20, 0), bevel=0.1)
+        boulder(m, "sand", rng, cx, -0.75, cz, r * 1.12, 1.0, 11, 0.86)
+        boulder(m, "earth", rng, cx, 0.1, cz, r * 0.78, 0.45, 9, 0.92)
+        boulder(m, "grass", rng, cx, 0.5, cz, r * 0.78, 0.22, 9, 0.9)
+        boulder(m, "rock", rng, cx + r * 0.7, -0.2, cz + r * 0.35, r * 0.2, 0.75, 6, 0.6)
         for t in range(3):
             tree(m, rng, cx + rng.uniform(-0.4, 0.4) * r, 0.7, cz + rng.uniform(-0.35, 0.35) * r,
                  pine=rng.random() < 0.5)
@@ -856,7 +1132,7 @@ def shallows(m, rng):
     # The causeway itself: a stone road on posts from the island's east edge
     # out to the mainland, low enough that the tide covers it.
     road_z = ORIGIN + 3.5
-    for k in range(10):
+    for k in range(MAINLAND - 4):
         x = ORIGIN + SIZE + 0.5 + k
         m.box("road" if k % 2 else "road-d", (x, 0.55, road_z), (1.0, 0.3, 1.2), bevel=0.04)
         m.box("post", (x - 0.4, 0.15, road_z - 0.62), (0.1, 1.2, 0.1))
@@ -864,10 +1140,10 @@ def shallows(m, rng):
         if k % 2 == 0:
             m.box("rope", (x, 0.82, road_z - 0.62), (1.0, 0.03, 0.03))
             m.box("rope", (x, 0.82, road_z + 0.62), (1.0, 0.03, 0.03))
-    m.box("sand", (ORIGIN + SIZE + 14, -0.2, ORIGIN + 4), (8, 1.2, 30), bevel=0.2)
-    m.box("grass", (ORIGIN + SIZE + 15.5, 0.6, ORIGIN + 4), (6, 0.8, 30), bevel=0.2)
+    m.box("sand", (ORIGIN + SIZE + MAINLAND, -0.2, ORIGIN + 4), (8, 1.2, 30), bevel=0.2)
+    m.box("grass", (ORIGIN + SIZE + MAINLAND + 1.5, 0.6, ORIGIN + 4), (6, 0.8, 30), bevel=0.2)
     for t in range(9):
-        tree(m, rng, ORIGIN + SIZE + 14 + rng.uniform(0, 3), 1.0, ORIGIN - 8 + t * 3.2 + rng.uniform(-1, 1),
+        tree(m, rng, ORIGIN + SIZE + MAINLAND + rng.uniform(0, 3), 1.0, ORIGIN - 8 + t * 3.2 + rng.uniform(-1, 1),
              pine=True)
 
 
@@ -888,13 +1164,16 @@ def column_mesh(world, height, alt, seed):
     shore, land, high = GENERATED_TOPS[world]
     top_block = column_top({"shore": shore, "land": land, "high": high}, height)
     top, side = TOP[top_block], SIDE[top_block]
-    suffix = "-b" if alt else ""
-    for level in range(height):
-        shade = side + ("-b" if level % 2 else "")
-        bottom = -1.0 if level == 0 else float(level)
-        top_y = level + 1.0 - (0.16 if level == height - 1 else 0.0)
-        m.box(shade, (0, (bottom + top_y) / 2, 0), (0.98, top_y - bottom - 0.02, 0.98), bevel=BEVEL)
-    m.box(top + suffix, (0, height - 0.08, 0), (1.0, 0.16, 1.0), bevel=0.04)
+
+    def key(x, z, side):
+        # Every corner of every column is moved alike, so any two stand side by
+        # side without a crack; between the corners the two shades differ.
+        if abs(abs(x) - 0.5) < 1e-6 and abs(abs(z) - 0.5) < 1e-6:
+            return (0, 0, 0)
+        return (1 + alt, side, round((x if side % 2 else z) * 100))
+
+    ground_cell(m, rng, 0, 0, height, top, side, "-b" if alt else "",
+                lambda dx, dz: height if dx == dz == 0 else 0, key)
     scatter(m, rng, top, 0, height, 0, False)
     return m
 
@@ -942,15 +1221,15 @@ def rime(m, rng):
         m.box("berg", (bx + 0.3, 0.1, bz - 0.2), (1.0, 0.6, 0.8), (0, rng.uniform(0, 90), 0), bevel=0.1)
     # The Hollow's road: slabs of old ice on posts, low enough for the tide.
     road_z = ORIGIN + 3.5
-    for k in range(10):
+    for k in range(MAINLAND - 4):
         x = ORIGIN + SIZE + 0.5 + k
         m.box("frost" if k % 2 else "frost-b", (x, 0.55, road_z), (1.0, 0.3, 1.2), bevel=0.04)
         m.box("post", (x - 0.4, 0.15, road_z - 0.62), (0.1, 1.2, 0.1))
         m.box("post", (x - 0.4, 0.15, road_z + 0.62), (0.1, 1.2, 0.1))
-    m.box("frost", (ORIGIN + SIZE + 14, -0.2, ORIGIN + 4), (8, 1.2, 30), bevel=0.2)
-    m.box("snow", (ORIGIN + SIZE + 15.5, 0.6, ORIGIN + 4), (6, 0.8, 30), bevel=0.2)
+    m.box("frost", (ORIGIN + SIZE + MAINLAND, -0.2, ORIGIN + 4), (8, 1.2, 30), bevel=0.2)
+    m.box("snow", (ORIGIN + SIZE + MAINLAND + 1.5, 0.6, ORIGIN + 4), (6, 0.8, 30), bevel=0.2)
     for t in range(9):
-        snowy_pine(m, ORIGIN + SIZE + 14 + rng.uniform(0, 3), 1.0, ORIGIN - 8 + t * 3.2 + rng.uniform(-1, 1), 1.4)
+        snowy_pine(m, ORIGIN + SIZE + MAINLAND + rng.uniform(0, 3), 1.0, ORIGIN - 8 + t * 3.2 + rng.uniform(-1, 1), 1.4)
 
 
 def caldera(m, rng):
@@ -981,11 +1260,11 @@ def caldera(m, rng):
                centre[2] + math.sin(angle) * radius), rng.uniform(0.6, 1.1), h, segments=5)
     # The Hollow's road: basalt slabs on pillars, out of a tunnel in the wall.
     road_z = ORIGIN + 3.5
-    for k in range(10):
+    for k in range(MAINLAND - 4):
         x = ORIGIN + SIZE + 0.5 + k
         m.box("basalt" if k % 2 else "basalt-b", (x, 0.55, road_z), (1.0, 0.3, 1.2), bevel=0.04)
         m.box("char-b", (x - 0.4, -0.2, road_z), (0.3, 1.2, 0.3))
-    tunnel_x = ORIGIN + SIZE + 10.5
+    tunnel_x = ORIGIN + SIZE + MAINLAND - 3.5
     m.box("char", (tunnel_x + 1.5, 2.0, road_z - 2.2), (3.0, 7.0, 2.4), bevel=0.15)
     m.box("char", (tunnel_x + 1.5, 2.0, road_z + 2.2), (3.0, 7.0, 2.4), bevel=0.15)
     m.box("char-b", (tunnel_x + 1.5, 4.6, road_z), (3.0, 1.8, 2.2), bevel=0.15)
@@ -1100,6 +1379,48 @@ def textures():
         '    "spacing": [4, 0],\n    "names": ["spark-0", "spark-1", "spark-2", "spark-3"]\n  }\n}\n')
 
 
+def write_sheet(name, size, border):
+    """The sheet beside a texture that says where its nine-slice is cut."""
+    (TEXTURES / f"{name}.sheet").write_text(
+        '{\n  "format_version": 1,\n  "size": [%d, %d],\n'
+        '  "grid": { "columns": 1, "rows": 1, "names": ["%s"] },\n'
+        '  "borders": { "": [%d, %d, %d, %d] }\n}\n' % (*size, name, border, border, border, border))
+
+
+def raised(name, size, radius, top, bottom, lip, light, border, thick=6, margin=12):
+    """A slab of the interface: a face shading from `top` to `bottom`, standing
+    on a darker lip, lit along its upper edge, with a soft shadow under it.
+    The shadow lies in `margin`, so what is seen is that much smaller."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    scale = 4
+    w, h = size
+    W, H, m, r, t = w * scale, h * scale, margin * scale, radius * scale, thick * scale
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rounded_rectangle((m, m + 4 * scale, W - m, H - m + 3 * scale), r, fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(4 * scale))
+    out.paste((6, 16, 24, 255), (0, 0), shadow)
+    out.putalpha(shadow)
+    slab = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(slab).rounded_rectangle((m, m, W - m, H - m), r, fill=(*lip, 255))
+    out = Image.alpha_composite(out, slab)
+    face = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(face)
+    for y in range(H):
+        f = y / (H - 1)
+        d.line((0, y, W, y), fill=(*(int(top[i] + (bottom[i] - top[i]) * f) for i in range(3)), 255))
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((m, m, W - m, H - m - t), r, fill=255)
+    out.paste(face, (0, 0), mask)
+    edge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(edge).rounded_rectangle((m + scale, m + scale, W - m - scale, H - m - t - scale), r - scale,
+                                           outline=(*light, 150), width=int(1.5 * scale))
+    out = Image.alpha_composite(out, edge)
+    out.resize((w, h), Image.LANCZOS).save(TEXTURES / f"{name}.png")
+    write_sheet(name, size, border)
+
+
 def title_textures():
     """The title's shading, the halo behind its logo, its button plates and a
     white square to fade with. Drawn at four times their size and scaled down,
@@ -1148,68 +1469,12 @@ def title_textures():
     white = Image.new("RGBA", (4, 4), (255, 255, 255, 255))
     white.save(TEXTURES / "white.png")
 
-    # A button plate: a banner with pointed ends, a brass rim, an inner line
-    # and a diamond at each point. Ember for the way in, ink for the rest.
-    scale = 4
-    w, h = 640, 128
-    for name, top, bottom, rim in (
-        ("plate-ember", (214, 124, 56), (148, 66, 28), (255, 222, 160)),
-        ("plate-ink", (22, 46, 58), (10, 24, 32), (233, 201, 138)),
-    ):
-        big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
-        W, H = big.size
-        tip = H * 0.42
-        inset = H * 0.16
-
-        def banner(margin):
-            m = margin
-            return [(tip + m * 0.4, m), (W - tip - m * 0.4, m), (W - m * 1.6, H / 2), (W - tip - m * 0.4, H - m),
-                    (tip + m * 0.4, H - m), (m * 1.6, H / 2)]
-
-        body = Image.new("RGBA", big.size, (0, 0, 0, 0))
-        mask = Image.new("L", big.size, 0)
-        ImageDraw.Draw(mask).polygon(banner(inset), fill=255)
-        for y in range(H):
-            t = y / (H - 1)
-            c = tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
-            ImageDraw.Draw(body).line((0, y, W, y), fill=(*c, 238))
-        big.paste(body, (0, 0), mask)
-        d = ImageDraw.Draw(big)
-        d.line(banner(inset) + [banner(inset)[0]], fill=(*rim, 255), width=3 * scale, joint="curve")
-        d.line(banner(inset + 7 * scale) + [banner(inset + 7 * scale)[0]], fill=(*rim, 110), width=scale,
-               joint="curve")
-        for cx in (inset * 0.55, W - inset * 0.55):
-            r = H * 0.1
-            d.polygon([(cx, H / 2 - r), (cx + r * 0.7, H / 2), (cx, H / 2 + r), (cx - r * 0.7, H / 2)],
-                      fill=(*rim, 255))
-        big.resize((w, h), Image.LANCZOS).save(TEXTURES / f"{name}.png")
-
-    # A boon card: dark and near grey, with a light rim and corner diamonds,
-    # so a tint colors it for the warden it is for.
-    w, h = 300, 400
-    big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
-    W, H = big.size
-    d = ImageDraw.Draw(big)
-    m = 10 * scale
-    for y in range(m, H - m):
-        t = (y - m) / (H - 2 * m)
-        c = int(40 - 18 * t)
-        d.line((m, y, W - m, y), fill=(c, c + 4, c + 8, 236))
-    d.rounded_rectangle((m, m, W - m, H - m), 14 * scale, outline=(236, 226, 205, 255), width=3 * scale)
-    d.rounded_rectangle((m + 9 * scale, m + 9 * scale, W - m - 9 * scale, H - m - 9 * scale), 10 * scale,
-                        outline=(236, 226, 205, 110), width=scale)
-    # Diamonds in the corners, which a nine-slice never stretches.
-    for cx, cy in ((m + 6 * scale, m + 6 * scale), (W - m - 6 * scale, m + 6 * scale),
-                   (m + 6 * scale, H - m - 6 * scale), (W - m - 6 * scale, H - m - 6 * scale)):
-        r = 8 * scale
-        d.polygon([(cx, cy - r), (cx + r * 0.7, cy), (cx, cy + r), (cx - r * 0.7, cy)], fill=(236, 226, 205, 255))
-    big.resize((w, h), Image.LANCZOS).save(TEXTURES / "card.png")
-    # Drawn sliced, so a card keeps its rim whether it stands tall on a desk or
-    # lies wide on a phone.
-    (TEXTURES / "card.sheet").write_text(
-        '{\n  "format_version": 1,\n  "size": [300, 400],\n'
-        '  "grid": { "columns": 1, "rows": 1, "names": ["card"] },\n'
-        '  "borders": { "": [40, 40, 40, 40] }\n}\n')
+    # Buttons: a raised slab with a lip under it, coral for the way on and paper
+    # for the rest. Sliced, so one drawing fits every size.
+    raised("plate-ember", (160, 96), 24, (240, 112, 78), (219, 80, 52), (150, 42, 28), (255, 190, 150), 44)
+    raised("plate-ink", (160, 96), 24, (255, 247, 228), (242, 226, 188), (176, 148, 98), (255, 255, 250), 44)
+    # A card, in near white paper so a tint colors it for the warden it is for.
+    raised("card", (160, 160), 22, (255, 251, 242), (246, 238, 222), (178, 168, 150), (255, 255, 255), 44)
 
 
 # --- The HUD ---------------------------------------------------------------------
@@ -1224,47 +1489,50 @@ def hud_textures():
 
     scale = 4
 
-    def sheet(name, size, border):
-        (TEXTURES / f"{name}.sheet").write_text(
-            '{\n  "format_version": 1,\n  "size": [%d, %d],\n'
-            '  "grid": { "columns": 1, "rows": 1, "names": ["%s"] },\n'
-            '  "borders": { "": [%d, %d, %d, %d] }\n}\n' % (*size, name, border, border, border, border))
+    # A panel: a sheet of chart paper, raised off the world.
+    raised("frame", (160, 160), 22, (252, 243, 222), (243, 229, 196), (178, 150, 102), (255, 255, 248), 44)
+    # A small raised key, for the view's buttons.
+    raised("chip", (96, 96), 16, (255, 247, 228), (242, 226, 188), (176, 148, 98), (255, 255, 250), 34, thick=4,
+           margin=8)
 
-    # A panel: ink deepening downwards inside a brass rule, a fainter rule
-    # within it, and a bracket and rivet at each corner, which a nine-slice
-    # keeps whole however the panel is stretched.
-    w = h = 240
-    big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
-    W, H = big.size
-    d = ImageDraw.Draw(big)
-    m = 8 * scale
-    body = Image.new("RGBA", big.size, (0, 0, 0, 0))
-    for y in range(H):
-        t = y / H
-        body_line = (int(18 - 8 * t), int(36 - 14 * t), int(46 - 16 * t), 238)
-        ImageDraw.Draw(body).line((0, y, W, y), fill=body_line)
-    mask = Image.new("L", big.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((m, m, W - m, H - m), 12 * scale, fill=255)
-    big.paste(body, (0, 0), mask)
-    d.rounded_rectangle((m, m, W - m, H - m), 12 * scale, outline=(*BRASS, 255), width=2 * scale)
-    d.rounded_rectangle((m + 7 * scale, m + 7 * scale, W - m - 7 * scale, H - m - 7 * scale), 8 * scale,
-                        outline=(*BRASS, 70), width=scale)
-    d.line((m + 16 * scale, m + 4 * scale, W - m - 16 * scale, m + 4 * scale), fill=(255, 240, 210, 40),
-           width=scale)
-    arm, thick = 34 * scale, 7 * scale
-    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
-        cx = m if sx > 0 else W - m
-        cy = m if sy > 0 else H - m
-        d.polygon([(cx - sx * scale, cy - sy * scale), (cx + sx * arm, cy - sy * scale),
-                   (cx + sx * arm, cy + sy * (thick - scale)), (cx + sx * (thick - scale), cy + sy * (thick - scale)),
-                   (cx + sx * (thick - scale), cy + sy * arm), (cx - sx * scale, cy + sy * arm)],
-                  fill=(*BRASS, 255))
-        r = 7 * scale
-        rx, ry = cx + sx * 2 * scale, cy + sy * 2 * scale
-        d.polygon([(rx, ry - r), (rx + r, ry), (rx, ry + r), (rx - r, ry)], fill=(255, 226, 150, 255),
-                  outline=(120, 86, 40, 255))
-    big.resize((w, h), Image.LANCZOS).save(TEXTURES / "frame.png")
-    sheet("frame", (w, h), 48)
+    # What the panels say in pictures: white, for a tint to color.
+    def icon(name, draw, size=64):
+        big = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
+        draw(ImageDraw.Draw(big), size * scale / 64)
+        big.resize((size, size), Image.LANCZOS).save(TEXTURES / f"icon-{name}.png")
+
+    white = (255, 255, 255, 255)
+
+    def wave(d, k):
+        for y in (20, 36, 52):
+            points = [(x * k, (y + 5.5 * math.sin(x / 64 * math.tau * 1.5)) * k) for x in range(4, 61)]
+            d.line(points, fill=white, width=int(7 * k), joint="curve")
+
+    def star(d, k):
+        d.polygon([((32 + math.sin(i * math.pi / 5) * (28 if i % 2 == 0 else 12.5)) * k,
+                    (34 - math.cos(i * math.pi / 5) * (28 if i % 2 == 0 else 12.5)) * k) for i in range(10)], fill=white)
+
+    def dot(d, k):
+        d.ellipse((8 * k, 8 * k, 56 * k, 56 * k), fill=white)
+
+    def ring(d, k):
+        d.ellipse((2 * k, 2 * k, 62 * k, 62 * k), outline=white, width=int(5 * k))
+
+    def check(d, k):
+        d.ellipse((2 * k, 2 * k, 62 * k, 62 * k), fill=(255, 255, 255, 255))
+        d.line([(18 * k, 33 * k), (28 * k, 44 * k), (47 * k, 21 * k)], fill=(255, 250, 236, 0), width=int(8 * k),
+               joint="curve")
+
+    def arrow(left):
+        def draw(d, k):
+            xs = (42, 20, 42) if left else (22, 44, 22)
+            d.line([(xs[0] * k, 12 * k), (xs[1] * k, 32 * k), (xs[2] * k, 52 * k)], fill=white, width=int(10 * k),
+                   joint="curve")
+        return draw
+
+    for name, draw in (("wave", wave), ("star", star), ("dot", dot), ("ring", ring), ("check", check),
+                       ("left", arrow(True)), ("right", arrow(False))):
+        icon(name, draw)
 
     # A lantern of the Hearth, burning, and the same lantern gone out.
     w, h = 48, 64
@@ -1295,26 +1563,6 @@ def hud_textures():
                   fill=(*brass, 255), outline=(*dark, 255))
         big.resize((w, h), Image.LANCZOS).save(TEXTURES / f"{name}.png")
 
-    # A chip for the view's buttons: ink inside a brass edge, lit along the top.
-    w, h = 96, 72
-    big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
-    W, H = big.size
-    d = ImageDraw.Draw(big)
-    m = 4 * scale
-    for y in range(m, H - m):
-        t = (y - m) / (H - 2 * m)
-        d.line((m, y, W - m, y), fill=(int(30 - 16 * t), int(58 - 26 * t), int(70 - 30 * t), 245))
-    mask = Image.new("L", big.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((m, m, W - m, H - m), 14 * scale, fill=255)
-    chip = Image.new("RGBA", big.size, (0, 0, 0, 0))
-    chip.paste(big, (0, 0), mask)
-    d = ImageDraw.Draw(chip)
-    d.rounded_rectangle((m, m, W - m, H - m), 14 * scale, outline=(*BRASS, 255), width=3 * scale)
-    d.line((m + 14 * scale, m + 5 * scale, W - m - 14 * scale, m + 5 * scale), fill=(255, 240, 210, 70),
-           width=2 * scale)
-    chip.resize((w, h), Image.LANCZOS).save(TEXTURES / "chip.png")
-    sheet("chip", (w, h), 24)
-
 
 def route_textures():
     """A stop on the route map: a pale disc in a ring, with a diamond at its
@@ -1326,9 +1574,9 @@ def route_textures():
     big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
     S = scale
-    d.ellipse((4 * S, 4 * S, 60 * S, 60 * S), fill=(40, 52, 60, 235), outline=(255, 255, 255, 255), width=4 * S)
-    d.ellipse((11 * S, 11 * S, 53 * S, 53 * S), outline=(255, 255, 255, 110), width=S)
-    d.polygon([(32 * S, 18 * S), (44 * S, 32 * S), (32 * S, 46 * S), (20 * S, 32 * S)], fill=(255, 255, 255, 255))
+    d.ellipse((4 * S, 4 * S, 60 * S, 60 * S), fill=(255, 255, 255, 255))
+    d.ellipse((11 * S, 11 * S, 53 * S, 53 * S), fill=(255, 250, 238, 255), outline=(200, 200, 200, 255), width=S)
+    d.polygon([(32 * S, 18 * S), (44 * S, 32 * S), (32 * S, 46 * S), (20 * S, 32 * S)], fill=(150, 150, 150, 255))
     big.resize((w, h), Image.LANCZOS).save(TEXTURES / "node.png")
 
 
@@ -1407,7 +1655,8 @@ def portraits():
         build, palette, _ = FIGURES[name]
         m = Mesh()
         build(m, "idle")
-        figure = render_figure(m, palette, big, centre=0.92, half=0.52)
+        m.reshape(BUILD[name])
+        figure = render_figure(m, palette, big, centre=1.06, half=0.6)
         disc = Image.new("RGBA", (big, big), (0, 0, 0, 0))
         mask = Image.new("L", (big, big), 0)
         inset = 10 * scale
@@ -1447,6 +1696,8 @@ def main():
         for pose in poses:
             m = Mesh()
             build(m, pose)
+            if name in BUILD:
+                m.reshape(BUILD[name])
             suffix = "" if pose == "idle" else f"-{pose}"
             m.write(MODELS / f"{name}{suffix}.glb", palette, name)
     for index, island in enumerate(islands()):

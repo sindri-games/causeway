@@ -39,7 +39,7 @@
           "stroke_width": 0.0
         },
         "sindri.ui.box": {
-          "order": 4
+          "order": 5
         }
       }
     },
@@ -91,7 +91,7 @@
           ]
         },
         "sindri.ui.image": {
-          "texture": "textures/halo.png",
+          "texture": "textures/frame.png",
           "tint": [
             1,
             1,
@@ -99,7 +99,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 141
+          "layer": 141,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -129,19 +131,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -177,19 +166,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -413,7 +389,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 193
+          "layer": 193,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -467,7 +445,8 @@
       "components": {
         "weave.style": {
           "classes": [
-            "frame"
+            "frame",
+            "card-frame"
           ]
         },
         "sindri.ui.image": {
@@ -481,7 +460,7 @@
           "anchor": "center",
           "layer": 101,
           "draw": "sliced",
-          "border_scale": 0.0011
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -679,7 +658,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 201
+          "layer": 201,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -723,7 +704,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 4
+          "order": 5
         }
       }
     },
@@ -803,19 +784,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -851,19 +819,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -928,6 +883,34 @@
       }
     },
     {
+      "id": "crossed-sheet",
+      "name": "CrossedSheet",
+      "parent": "crossed",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "screen-sheet"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/frame.png",
+          "tint": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "anchor": "center",
+          "layer": 195,
+          "draw": "sliced",
+          "border_scale": 0.0024
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      }
+    },
+    {
       "id": "crossed-stats",
       "name": "CrossedStats",
       "parent": "crossed-column",
@@ -951,19 +934,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -999,19 +969,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -1048,19 +1005,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -1214,7 +1158,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 131
+          "layer": 131,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -1389,7 +1335,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 201
+          "layer": 201,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -1433,7 +1381,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 4
+          "order": 5
         }
       }
     },
@@ -1513,19 +1461,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -1561,19 +1496,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -1638,6 +1560,34 @@
       }
     },
     {
+      "id": "fallen-sheet",
+      "name": "FallenSheet",
+      "parent": "fallen",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "screen-sheet"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/frame.png",
+          "tint": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "anchor": "center",
+          "layer": 195,
+          "draw": "sliced",
+          "border_scale": 0.0024
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      }
+    },
+    {
       "id": "fallen-stats",
       "name": "FallenStats",
       "parent": "fallen-column",
@@ -1661,19 +1611,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -1709,19 +1646,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -1758,19 +1682,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -2141,7 +2052,8 @@
       "components": {
         "weave.style": {
           "classes": [
-            "frame"
+            "frame",
+            "hearth-frame"
           ]
         },
         "sindri.ui.image": {
@@ -2155,7 +2067,7 @@
           "anchor": "center",
           "layer": 101,
           "draw": "sliced",
-          "border_scale": 0.0011
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -2530,7 +2442,7 @@
           ]
         },
         "sindri.ui.text": {
-          "text": "HEARTH",
+          "text": "Hearth",
           "font": "fonts/AlegreyaSC-Bold.ttf",
           "font_size": 0.03,
           "line_height": 0.0366,
@@ -2542,19 +2454,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -2683,7 +2582,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 201
+          "layer": 201,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -2727,7 +2628,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 4
+          "order": 5
         }
       }
     },
@@ -2807,19 +2708,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -2855,19 +2743,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -2932,6 +2807,34 @@
       }
     },
     {
+      "id": "held-sheet",
+      "name": "HeldSheet",
+      "parent": "held",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "screen-sheet"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/frame.png",
+          "tint": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "anchor": "center",
+          "layer": 195,
+          "draw": "sliced",
+          "border_scale": 0.0024
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      }
+    },
+    {
       "id": "held-stats",
       "name": "HeldStats",
       "parent": "held-column",
@@ -2955,19 +2858,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -3003,19 +2893,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -3052,19 +2929,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -3217,19 +3081,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
@@ -3264,19 +3115,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
@@ -3311,19 +3149,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
@@ -3358,19 +3183,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
@@ -3444,19 +3256,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -3487,7 +3286,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 193
+          "layer": 193,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -3597,19 +3398,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -3640,7 +3428,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 305
+          "layer": 305,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -3696,23 +3486,11 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
           "order": 1
@@ -3742,23 +3520,11 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
           "order": 3
@@ -3788,23 +3554,11 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
           "order": 5
@@ -3834,23 +3588,11 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
           "order": 7
@@ -3881,19 +3623,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
@@ -3928,19 +3657,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
@@ -4419,23 +4135,11 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
           "order": 1
@@ -4502,9 +4206,9 @@
         "sindri.sprite": {
           "texture": "textures/white.png",
           "tint": [
-            0.09,
-            0.045,
+            0.052,
             0.04,
+            0.05,
             1.0
           ],
           "layer": -10,
@@ -4681,7 +4385,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 201
+          "layer": 201,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -4747,7 +4453,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -4954,7 +4660,7 @@
     {
       "id": "muster-card-0-key",
       "name": "Muster0Key",
-      "parent": "muster-card-0-words",
+      "parent": "muster-card-0",
       "components": {
         "weave.style": {
           "classes": [
@@ -4975,19 +4681,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -4995,7 +4688,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "muster-card-0-lines",
+      "name": "Muster0Lines",
+      "parent": "muster-card-0-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "hero-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -5023,19 +4757,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -5050,7 +4771,7 @@
     {
       "id": "muster-card-0-text",
       "name": "Muster0Text",
-      "parent": "muster-card-0-words",
+      "parent": "muster-card-0-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -5071,19 +4792,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -5092,14 +4800,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "muster-card-0-title",
       "name": "Muster0Title",
-      "parent": "muster-card-0-words",
+      "parent": "muster-card-0-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -5120,27 +4828,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -5244,7 +4940,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -5451,7 +5147,7 @@
     {
       "id": "muster-card-1-key",
       "name": "Muster1Key",
-      "parent": "muster-card-1-words",
+      "parent": "muster-card-1",
       "components": {
         "weave.style": {
           "classes": [
@@ -5472,19 +5168,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -5492,7 +5175,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "muster-card-1-lines",
+      "name": "Muster1Lines",
+      "parent": "muster-card-1-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "hero-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -5520,19 +5244,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -5547,7 +5258,7 @@
     {
       "id": "muster-card-1-text",
       "name": "Muster1Text",
-      "parent": "muster-card-1-words",
+      "parent": "muster-card-1-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -5568,19 +5279,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -5589,14 +5287,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "muster-card-1-title",
       "name": "Muster1Title",
-      "parent": "muster-card-1-words",
+      "parent": "muster-card-1-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -5617,27 +5315,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -5741,7 +5427,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -5948,7 +5634,7 @@
     {
       "id": "muster-card-2-key",
       "name": "Muster2Key",
-      "parent": "muster-card-2-words",
+      "parent": "muster-card-2",
       "components": {
         "weave.style": {
           "classes": [
@@ -5969,19 +5655,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -5989,7 +5662,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "muster-card-2-lines",
+      "name": "Muster2Lines",
+      "parent": "muster-card-2-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "hero-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -6017,19 +5731,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -6044,7 +5745,7 @@
     {
       "id": "muster-card-2-text",
       "name": "Muster2Text",
-      "parent": "muster-card-2-words",
+      "parent": "muster-card-2-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -6065,19 +5766,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -6086,14 +5774,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "muster-card-2-title",
       "name": "Muster2Title",
-      "parent": "muster-card-2-words",
+      "parent": "muster-card-2-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -6114,27 +5802,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -6238,7 +5914,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -6445,7 +6121,7 @@
     {
       "id": "muster-card-3-key",
       "name": "Muster3Key",
-      "parent": "muster-card-3-words",
+      "parent": "muster-card-3",
       "components": {
         "weave.style": {
           "classes": [
@@ -6466,19 +6142,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -6486,7 +6149,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "muster-card-3-lines",
+      "name": "Muster3Lines",
+      "parent": "muster-card-3-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "hero-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -6514,19 +6218,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -6541,7 +6232,7 @@
     {
       "id": "muster-card-3-text",
       "name": "Muster3Text",
-      "parent": "muster-card-3-words",
+      "parent": "muster-card-3-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -6562,19 +6253,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -6583,14 +6261,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "muster-card-3-title",
       "name": "Muster3Title",
-      "parent": "muster-card-3-words",
+      "parent": "muster-card-3-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -6611,27 +6289,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -6735,7 +6401,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -6942,7 +6608,7 @@
     {
       "id": "muster-card-4-key",
       "name": "Muster4Key",
-      "parent": "muster-card-4-words",
+      "parent": "muster-card-4",
       "components": {
         "weave.style": {
           "classes": [
@@ -6963,19 +6629,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -6983,7 +6636,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "muster-card-4-lines",
+      "name": "Muster4Lines",
+      "parent": "muster-card-4-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "hero-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -7011,19 +6705,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -7038,7 +6719,7 @@
     {
       "id": "muster-card-4-text",
       "name": "Muster4Text",
-      "parent": "muster-card-4-words",
+      "parent": "muster-card-4-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -7059,19 +6740,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -7080,14 +6748,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "muster-card-4-title",
       "name": "Muster4Title",
-      "parent": "muster-card-4-words",
+      "parent": "muster-card-4-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -7108,27 +6776,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -7232,7 +6888,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -7439,7 +7095,7 @@
     {
       "id": "muster-card-5-key",
       "name": "Muster5Key",
-      "parent": "muster-card-5-words",
+      "parent": "muster-card-5",
       "components": {
         "weave.style": {
           "classes": [
@@ -7460,19 +7116,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -7480,7 +7123,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "muster-card-5-lines",
+      "name": "Muster5Lines",
+      "parent": "muster-card-5-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "hero-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -7508,19 +7192,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -7535,7 +7206,7 @@
     {
       "id": "muster-card-5-text",
       "name": "Muster5Text",
-      "parent": "muster-card-5-words",
+      "parent": "muster-card-5-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -7556,19 +7227,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -7577,14 +7235,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "muster-card-5-title",
       "name": "Muster5Title",
-      "parent": "muster-card-5-words",
+      "parent": "muster-card-5-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -7605,27 +7263,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -8055,19 +7701,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -8098,7 +7731,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 201
+          "layer": 201,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -8251,19 +7886,84 @@
       }
     },
     {
-      "id": "objective-text",
-      "name": "ObjectiveText",
+      "id": "objective-row",
+      "name": "ObjectiveRow",
       "parent": "status",
       "components": {
         "weave.style": {
           "classes": [
-            "status-line",
-            "dim"
+            "icon-row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 102,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "row",
+          "spacing": 0.008,
+          "align": "center",
+          "justify": "start"
+        },
+        "sindri.ui.box": {
+          "order": 5
+        }
+      }
+    },
+    {
+      "id": "objective-row-icon",
+      "name": "ObjectiveRowIcon",
+      "parent": "objective-row",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row-icon"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-star.png",
+          "tint": [
+            0.011,
+            0.21,
+            0.26,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      }
+    },
+    {
+      "id": "objective-text",
+      "name": "ObjectiveText",
+      "parent": "objective-row",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "status-line"
           ]
         },
         "sindri.ui.text": {
           "text": "",
-          "font": "fonts/AlegreyaSans-Medium.ttf",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
           "font_size": 0.026,
           "line_height": 0.03172,
           "anchor": "center",
@@ -8274,29 +7974,1065 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
+          ],
+          "wrap": "word"
+        },
+        "sindri.ui.box": {
+          "order": 1
+        }
+      }
+    },
+    {
+      "id": "party",
+      "name": "Party",
+      "parent": "hud",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party"
           ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 100,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "row",
+          "spacing": 0.01,
+          "align": "center",
+          "justify": "start"
         },
         "sindri.ui.box": {
           "order": 4
         }
       }
+    },
+    {
+      "id": "party-0",
+      "name": "Party0",
+      "parent": "party",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-slot"
+          ]
+        },
+        "sindri.ui.button": {
+          "label": "Warden 1"
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 130,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-0-bulwark",
+      "name": "Party0 Bulwark",
+      "parent": "party-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-bulwark.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-0-done",
+      "name": "Party0 Done",
+      "parent": "party-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-done"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-check.png",
+          "tint": [
+            0.05,
+            0.36,
+            0.13,
+            0
+          ],
+          "anchor": "center",
+          "layer": 133
+        },
+        "sindri.ui.box": {
+          "order": 7
+        }
+      }
+    },
+    {
+      "id": "party-0-harpooner",
+      "name": "Party0 Harpooner",
+      "parent": "party-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-harpooner.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-0-lamplighter",
+      "name": "Party0 Lamplighter",
+      "parent": "party-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-lamplighter.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 2
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-0-mason",
+      "name": "Party0 Mason",
+      "parent": "party-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-mason.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 1
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-0-ring",
+      "name": "Party0 Ring",
+      "parent": "party-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-ring"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-ring.png",
+          "tint": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "anchor": "center",
+          "layer": 132
+        },
+        "sindri.ui.box": {
+          "order": 6
+        }
+      }
+    },
+    {
+      "id": "party-0-shieldback",
+      "name": "Party0 Shieldback",
+      "parent": "party-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-shieldback.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 5
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-0-tidecaller",
+      "name": "Party0 Tidecaller",
+      "parent": "party-0",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-tidecaller.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 3
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-1",
+      "name": "Party1",
+      "parent": "party",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-slot"
+          ]
+        },
+        "sindri.ui.button": {
+          "label": "Warden 2"
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 130,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.box": {
+          "order": 1
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-1-bulwark",
+      "name": "Party1 Bulwark",
+      "parent": "party-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-bulwark.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-1-done",
+      "name": "Party1 Done",
+      "parent": "party-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-done"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-check.png",
+          "tint": [
+            0.05,
+            0.36,
+            0.13,
+            0
+          ],
+          "anchor": "center",
+          "layer": 133
+        },
+        "sindri.ui.box": {
+          "order": 7
+        }
+      }
+    },
+    {
+      "id": "party-1-harpooner",
+      "name": "Party1 Harpooner",
+      "parent": "party-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-harpooner.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-1-lamplighter",
+      "name": "Party1 Lamplighter",
+      "parent": "party-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-lamplighter.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 2
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-1-mason",
+      "name": "Party1 Mason",
+      "parent": "party-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-mason.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 1
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-1-ring",
+      "name": "Party1 Ring",
+      "parent": "party-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-ring"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-ring.png",
+          "tint": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "anchor": "center",
+          "layer": 132
+        },
+        "sindri.ui.box": {
+          "order": 6
+        }
+      }
+    },
+    {
+      "id": "party-1-shieldback",
+      "name": "Party1 Shieldback",
+      "parent": "party-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-shieldback.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 5
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-1-tidecaller",
+      "name": "Party1 Tidecaller",
+      "parent": "party-1",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-tidecaller.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 3
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-2",
+      "name": "Party2",
+      "parent": "party",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-slot"
+          ]
+        },
+        "sindri.ui.button": {
+          "label": "Warden 3"
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 130,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.box": {
+          "order": 2
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-2-bulwark",
+      "name": "Party2 Bulwark",
+      "parent": "party-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-bulwark.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-2-done",
+      "name": "Party2 Done",
+      "parent": "party-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-done"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-check.png",
+          "tint": [
+            0.05,
+            0.36,
+            0.13,
+            0
+          ],
+          "anchor": "center",
+          "layer": 133
+        },
+        "sindri.ui.box": {
+          "order": 7
+        }
+      }
+    },
+    {
+      "id": "party-2-harpooner",
+      "name": "Party2 Harpooner",
+      "parent": "party-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-harpooner.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-2-lamplighter",
+      "name": "Party2 Lamplighter",
+      "parent": "party-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-lamplighter.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 2
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-2-mason",
+      "name": "Party2 Mason",
+      "parent": "party-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-mason.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 1
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-2-ring",
+      "name": "Party2 Ring",
+      "parent": "party-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-ring"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-ring.png",
+          "tint": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "anchor": "center",
+          "layer": 132
+        },
+        "sindri.ui.box": {
+          "order": 6
+        }
+      }
+    },
+    {
+      "id": "party-2-shieldback",
+      "name": "Party2 Shieldback",
+      "parent": "party-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-shieldback.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 5
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-2-tidecaller",
+      "name": "Party2 Tidecaller",
+      "parent": "party-2",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-tidecaller.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 3
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-3",
+      "name": "Party3",
+      "parent": "party",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-slot"
+          ]
+        },
+        "sindri.ui.button": {
+          "label": "Warden 4"
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 130,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.box": {
+          "order": 3
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-3-bulwark",
+      "name": "Party3 Bulwark",
+      "parent": "party-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-bulwark.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-3-done",
+      "name": "Party3 Done",
+      "parent": "party-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-done"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-check.png",
+          "tint": [
+            0.05,
+            0.36,
+            0.13,
+            0
+          ],
+          "anchor": "center",
+          "layer": 133
+        },
+        "sindri.ui.box": {
+          "order": 7
+        }
+      }
+    },
+    {
+      "id": "party-3-harpooner",
+      "name": "Party3 Harpooner",
+      "parent": "party-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-harpooner.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-3-lamplighter",
+      "name": "Party3 Lamplighter",
+      "parent": "party-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-lamplighter.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 2
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-3-mason",
+      "name": "Party3 Mason",
+      "parent": "party-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-mason.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 1
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-3-ring",
+      "name": "Party3 Ring",
+      "parent": "party-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "party-ring"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-ring.png",
+          "tint": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "anchor": "center",
+          "layer": 132
+        },
+        "sindri.ui.box": {
+          "order": 6
+        }
+      }
+    },
+    {
+      "id": "party-3-shieldback",
+      "name": "Party3 Shieldback",
+      "parent": "party-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-shieldback.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 5
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "party-3-tidecaller",
+      "name": "Party3 Tidecaller",
+      "parent": "party-3",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "frame"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/portrait-tidecaller.png",
+          "tint": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "anchor": "center",
+          "layer": 131
+        },
+        "sindri.ui.box": {
+          "order": 3
+        }
+      },
+      "disabled": true
     },
     {
       "id": "portrait-bulwark",
@@ -8482,19 +9218,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -8503,7 +9226,7 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 5
+          "order": 4
         }
       }
     },
@@ -8569,19 +9292,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -8612,7 +9322,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 131
+          "layer": 131,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -8701,7 +9413,7 @@
           ]
         },
         "sindri.ui.button": {
-          "label": "<"
+          "label": "Turn left"
         },
         "sindri.ui.shape": {
           "kind": "rect",
@@ -8748,7 +9460,7 @@
           "anchor": "center",
           "layer": 131,
           "draw": "sliced",
-          "border_scale": 0.0014
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -8756,45 +9468,25 @@
       }
     },
     {
-      "id": "rotate-left-label",
-      "name": "RotateLeft Label",
+      "id": "rotate-left-icon",
+      "name": "RotateLeft Icon",
       "parent": "rotate-left",
       "components": {
         "weave.style": {
           "classes": [
-            "button-label"
+            "chip-icon"
           ]
         },
-        "sindri.ui.text": {
-          "text": "<",
-          "font": "fonts/AlegreyaSans-Bold.ttf",
-          "font_size": 0.03,
-          "line_height": 0.0366,
-          "anchor": "center",
-          "layer": 133,
-          "color": [
-            1,
-            1,
-            1,
+        "sindri.ui.image": {
+          "texture": "textures/icon-left.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
-          "bounds": [
-            0.0,
-            0.0
-          ]
+          "anchor": "center",
+          "layer": 133
         },
         "sindri.ui.box": {
           "order": 1
@@ -8813,7 +9505,7 @@
           ]
         },
         "sindri.ui.button": {
-          "label": ">"
+          "label": "Turn right"
         },
         "sindri.ui.shape": {
           "kind": "rect",
@@ -8860,7 +9552,7 @@
           "anchor": "center",
           "layer": 131,
           "draw": "sliced",
-          "border_scale": 0.0014
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -8868,48 +9560,279 @@
       }
     },
     {
-      "id": "rotate-right-label",
-      "name": "RotateRight Label",
+      "id": "rotate-right-icon",
+      "name": "RotateRight Icon",
       "parent": "rotate-right",
       "components": {
         "weave.style": {
           "classes": [
-            "button-label"
+            "chip-icon"
           ]
         },
-        "sindri.ui.text": {
-          "text": ">",
-          "font": "fonts/AlegreyaSans-Bold.ttf",
-          "font_size": 0.03,
-          "line_height": 0.0366,
-          "anchor": "center",
-          "layer": 133,
-          "color": [
-            1,
-            1,
-            1,
+        "sindri.ui.image": {
+          "texture": "textures/icon-right.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
-          "bounds": [
-            0.0,
-            0.0
-          ]
+          "anchor": "center",
+          "layer": 133
         },
         "sindri.ui.box": {
           "order": 1
+        }
+      }
+    },
+    {
+      "id": "round-pip-0",
+      "name": "RoundPip0",
+      "parent": "round-pips",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pip"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-dot.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      }
+    },
+    {
+      "id": "round-pip-1",
+      "name": "RoundPip1",
+      "parent": "round-pips",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pip"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-dot.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 1
+        }
+      }
+    },
+    {
+      "id": "round-pip-2",
+      "name": "RoundPip2",
+      "parent": "round-pips",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pip"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-dot.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "round-pip-3",
+      "name": "RoundPip3",
+      "parent": "round-pips",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pip"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-dot.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 3
+        }
+      }
+    },
+    {
+      "id": "round-pip-4",
+      "name": "RoundPip4",
+      "parent": "round-pips",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pip"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-dot.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      }
+    },
+    {
+      "id": "round-pip-5",
+      "name": "RoundPip5",
+      "parent": "round-pips",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pip"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-dot.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 5
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "round-pip-6",
+      "name": "RoundPip6",
+      "parent": "round-pips",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pip"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-dot.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 6
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "round-pip-7",
+      "name": "RoundPip7",
+      "parent": "round-pips",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pip"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-dot.png",
+          "tint": [
+            0.016,
+            0.032,
+            0.045,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 7
+        }
+      },
+      "disabled": true
+    },
+    {
+      "id": "round-pips",
+      "name": "RoundPips",
+      "parent": "status",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "round-pips"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 102,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "row",
+          "spacing": 0.004,
+          "align": "center",
+          "justify": "start"
+        },
+        "sindri.ui.box": {
+          "order": 2
         }
       }
     },
@@ -8936,27 +9859,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 3
         }
       }
     },
@@ -9031,7 +9942,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -9238,7 +10149,7 @@
     {
       "id": "route-card-0-key",
       "name": "Route0Key",
-      "parent": "route-card-0-words",
+      "parent": "route-card-0",
       "components": {
         "weave.style": {
           "classes": [
@@ -9259,19 +10170,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -9279,7 +10177,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "route-card-0-lines",
+      "name": "Route0Lines",
+      "parent": "route-card-0-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "road-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -9307,19 +10246,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -9334,7 +10260,7 @@
     {
       "id": "route-card-0-text",
       "name": "Route0Text",
-      "parent": "route-card-0-words",
+      "parent": "route-card-0-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -9355,19 +10281,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -9376,14 +10289,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "route-card-0-title",
       "name": "Route0Title",
-      "parent": "route-card-0-words",
+      "parent": "route-card-0-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -9404,27 +10317,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -9528,7 +10429,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -9735,7 +10636,7 @@
     {
       "id": "route-card-1-key",
       "name": "Route1Key",
-      "parent": "route-card-1-words",
+      "parent": "route-card-1",
       "components": {
         "weave.style": {
           "classes": [
@@ -9756,19 +10657,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -9776,7 +10664,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "route-card-1-lines",
+      "name": "Route1Lines",
+      "parent": "route-card-1-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "road-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -9804,19 +10733,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -9831,7 +10747,7 @@
     {
       "id": "route-card-1-text",
       "name": "Route1Text",
-      "parent": "route-card-1-words",
+      "parent": "route-card-1-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -9852,19 +10768,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -9873,14 +10776,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "route-card-1-title",
       "name": "Route1Title",
-      "parent": "route-card-1-words",
+      "parent": "route-card-1-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -9901,27 +10804,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -10170,7 +11061,7 @@
           "layer": 199
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 2
         }
       }
     },
@@ -10196,7 +11087,7 @@
           "layer": 199
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 4
         }
       }
     },
@@ -10222,7 +11113,7 @@
           "layer": 199
         },
         "sindri.ui.box": {
-          "order": 5
+          "order": 6
         }
       }
     },
@@ -10248,7 +11139,7 @@
           "layer": 199
         },
         "sindri.ui.box": {
-          "order": 7
+          "order": 8
         }
       }
     },
@@ -10274,7 +11165,7 @@
           "layer": 199
         },
         "sindri.ui.box": {
-          "order": 9
+          "order": 10
         }
       }
     },
@@ -10419,6 +11310,34 @@
       }
     },
     {
+      "id": "route-sheet",
+      "name": "RouteSheet",
+      "parent": "route-map",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "route-sheet"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/frame.png",
+          "tint": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "anchor": "center",
+          "layer": 197,
+          "draw": "sliced",
+          "border_scale": 0.0024
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      }
+    },
+    {
       "id": "route-stats",
       "name": "RouteStats",
       "parent": "route-column",
@@ -10502,7 +11421,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 0
+          "order": 1
         }
       }
     },
@@ -10542,7 +11461,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 3
         }
       }
     },
@@ -10582,7 +11501,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 4
+          "order": 5
         }
       }
     },
@@ -10622,7 +11541,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 6
+          "order": 7
         }
       }
     },
@@ -10662,7 +11581,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 8
+          "order": 9
         }
       }
     },
@@ -10702,7 +11621,7 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 10
+          "order": 11
         }
       }
     },
@@ -10769,19 +11688,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -10883,19 +11789,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -10997,19 +11890,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -11111,19 +11991,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -11225,19 +12092,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -11339,19 +12193,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -11453,19 +12294,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -11567,19 +12395,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -11681,19 +12496,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -11795,19 +12597,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -11909,19 +12698,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12023,19 +12799,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12137,19 +12900,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12251,19 +13001,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12365,19 +13102,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12479,19 +13203,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12593,19 +13304,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12707,19 +13405,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12821,19 +13506,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -12935,19 +13607,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13049,19 +13708,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13163,19 +13809,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13277,19 +13910,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13391,19 +14011,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13505,19 +14112,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13619,19 +14213,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13733,19 +14314,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13847,19 +14415,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -13961,19 +14516,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -14075,19 +14617,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -14189,19 +14718,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -14303,19 +14819,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -14417,19 +14920,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -14531,19 +15021,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -14645,19 +15122,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -14759,19 +15223,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -14989,9 +15440,52 @@
       }
     },
     {
+      "id": "skill-band",
+      "name": "SkillBand",
+      "parent": "card-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "skill-band"
+          ]
+        },
+        "sindri.ui.button": {
+          "label": "Use the skill"
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 103,
+          "fill": [
+            0.9,
+            0.82,
+            0.62,
+            1.0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.012
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.002,
+          "align": "start",
+          "justify": "start"
+        },
+        "sindri.ui.box": {
+          "order": 2
+        }
+      }
+    },
+    {
       "id": "skill-name",
       "name": "SkillName",
-      "parent": "card-words",
+      "parent": "skill-band",
       "components": {
         "weave.style": {
           "classes": [
@@ -15011,19 +15505,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -15032,14 +15513,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 0
         }
       }
     },
     {
       "id": "skill-text",
       "name": "SkillText",
-      "parent": "card-words",
+      "parent": "skill-band",
       "components": {
         "weave.style": {
           "classes": [
@@ -15059,19 +15540,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -15080,7 +15548,7 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 1
         }
       }
     },
@@ -15131,7 +15599,8 @@
       "components": {
         "weave.style": {
           "classes": [
-            "frame"
+            "frame",
+            "status-frame"
           ]
         },
         "sindri.ui.image": {
@@ -15145,7 +15614,7 @@
           "anchor": "center",
           "layer": 101,
           "draw": "sliced",
-          "border_scale": 0.0011
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -15186,19 +15655,84 @@
       }
     },
     {
-      "id": "tide-text",
-      "name": "TideText",
+      "id": "tide-row",
+      "name": "TideRow",
       "parent": "status",
       "components": {
         "weave.style": {
           "classes": [
-            "status-line",
-            "dim"
+            "icon-row"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 102,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "row",
+          "spacing": 0.008,
+          "align": "center",
+          "justify": "start"
+        },
+        "sindri.ui.box": {
+          "order": 4
+        }
+      }
+    },
+    {
+      "id": "tide-row-icon",
+      "name": "TideRowIcon",
+      "parent": "tide-row",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "row-icon"
+          ]
+        },
+        "sindri.ui.image": {
+          "texture": "textures/icon-wave.png",
+          "tint": [
+            0.011,
+            0.21,
+            0.26,
+            1
+          ],
+          "anchor": "center",
+          "layer": 121
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      }
+    },
+    {
+      "id": "tide-text",
+      "name": "TideText",
+      "parent": "tide-row",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "status-line"
           ]
         },
         "sindri.ui.text": {
           "text": "Tide 0",
-          "font": "fonts/AlegreyaSans-Medium.ttf",
+          "font": "fonts/AlegreyaSans-Bold.ttf",
           "font_size": 0.026,
           "line_height": 0.03172,
           "anchor": "center",
@@ -15209,27 +15743,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 1
         }
       }
     },
@@ -15367,14 +15889,14 @@
           "justify": "center"
         },
         "sindri.ui.box": {
-          "order": 6
+          "order": 7
         }
       }
     },
     {
       "id": "title-prompt",
       "name": "TitlePrompt",
-      "parent": "title",
+      "parent": "title-prompt-box",
       "components": {
         "weave.style": {
           "classes": [
@@ -15414,7 +15936,41 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 7
+          "order": 0
+        }
+      }
+    },
+    {
+      "id": "title-prompt-box",
+      "name": "TitlePromptBox",
+      "parent": "title",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "title-prompt-box"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 180,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.box": {
+          "order": 6
         }
       }
     },
@@ -15546,7 +16102,7 @@
     {
       "id": "title-tagline",
       "name": "TitleTagline",
-      "parent": "title",
+      "parent": "title-tagline-box",
       "components": {
         "weave.style": {
           "classes": [
@@ -15584,6 +16140,40 @@
             0.0,
             0.0
           ]
+        },
+        "sindri.ui.box": {
+          "order": 0
+        }
+      }
+    },
+    {
+      "id": "title-tagline-box",
+      "name": "TitleTaglineBox",
+      "parent": "title",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "title-tagline-box"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 180,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
         },
         "sindri.ui.box": {
           "order": 5
@@ -15652,19 +16242,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -15695,7 +16272,9 @@
             0
           ],
           "anchor": "center",
-          "layer": 131
+          "layer": 131,
+          "draw": "sliced",
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -15725,19 +16304,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -15746,7 +16312,7 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 4
+          "order": 3
         }
       }
     },
@@ -15773,19 +16339,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -15821,19 +16374,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -15917,7 +16457,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -16124,7 +16664,7 @@
     {
       "id": "upgrade-card-0-key",
       "name": "Upgrade0Key",
-      "parent": "upgrade-card-0-words",
+      "parent": "upgrade-card-0",
       "components": {
         "weave.style": {
           "classes": [
@@ -16145,19 +16685,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -16165,7 +16692,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "upgrade-card-0-lines",
+      "name": "Upgrade0Lines",
+      "parent": "upgrade-card-0-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "boon-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -16193,19 +16761,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -16220,7 +16775,7 @@
     {
       "id": "upgrade-card-0-text",
       "name": "Upgrade0Text",
-      "parent": "upgrade-card-0-words",
+      "parent": "upgrade-card-0-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -16241,19 +16796,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -16262,14 +16804,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "upgrade-card-0-title",
       "name": "Upgrade0Title",
-      "parent": "upgrade-card-0-words",
+      "parent": "upgrade-card-0-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -16290,27 +16832,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -16414,7 +16944,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -16621,7 +17151,7 @@
     {
       "id": "upgrade-card-1-key",
       "name": "Upgrade1Key",
-      "parent": "upgrade-card-1-words",
+      "parent": "upgrade-card-1",
       "components": {
         "weave.style": {
           "classes": [
@@ -16642,19 +17172,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -16662,7 +17179,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "upgrade-card-1-lines",
+      "name": "Upgrade1Lines",
+      "parent": "upgrade-card-1-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "boon-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -16690,19 +17248,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -16717,7 +17262,7 @@
     {
       "id": "upgrade-card-1-text",
       "name": "Upgrade1Text",
-      "parent": "upgrade-card-1-words",
+      "parent": "upgrade-card-1-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -16738,19 +17283,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -16759,14 +17291,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "upgrade-card-1-title",
       "name": "Upgrade1Title",
-      "parent": "upgrade-card-1-words",
+      "parent": "upgrade-card-1-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -16787,27 +17319,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -16911,7 +17431,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -17118,7 +17638,7 @@
     {
       "id": "upgrade-card-2-key",
       "name": "Upgrade2Key",
-      "parent": "upgrade-card-2-words",
+      "parent": "upgrade-card-2",
       "components": {
         "weave.style": {
           "classes": [
@@ -17139,19 +17659,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -17159,7 +17666,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "upgrade-card-2-lines",
+      "name": "Upgrade2Lines",
+      "parent": "upgrade-card-2-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "boon-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -17187,19 +17735,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -17214,7 +17749,7 @@
     {
       "id": "upgrade-card-2-text",
       "name": "Upgrade2Text",
-      "parent": "upgrade-card-2-words",
+      "parent": "upgrade-card-2-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -17235,19 +17770,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -17256,14 +17778,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "upgrade-card-2-title",
       "name": "Upgrade2Title",
-      "parent": "upgrade-card-2-words",
+      "parent": "upgrade-card-2-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -17284,27 +17806,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -17408,7 +17918,7 @@
           "anchor": "center",
           "layer": 201,
           "draw": "sliced",
-          "border_scale": 0.0022
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -17615,7 +18125,7 @@
     {
       "id": "upgrade-card-3-key",
       "name": "Upgrade3Key",
-      "parent": "upgrade-card-3-words",
+      "parent": "upgrade-card-3",
       "components": {
         "weave.style": {
           "classes": [
@@ -17636,19 +18146,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -17656,7 +18153,48 @@
           ]
         },
         "sindri.ui.box": {
-          "order": 3
+          "order": 2
+        }
+      }
+    },
+    {
+      "id": "upgrade-card-3-lines",
+      "name": "Upgrade3Lines",
+      "parent": "upgrade-card-3-words",
+      "components": {
+        "weave.style": {
+          "classes": [
+            "boon-lines",
+            "boon-lines"
+          ]
+        },
+        "sindri.ui.shape": {
+          "kind": "rect",
+          "anchor": "center",
+          "layer": 203,
+          "fill": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "stroke_width": 0.0,
+          "corner_radius": 0.0
+        },
+        "sindri.ui.layout": {
+          "direction": "column",
+          "spacing": 0.006,
+          "align": "center",
+          "justify": "center"
+        },
+        "sindri.ui.box": {
+          "order": 1
         }
       }
     },
@@ -17684,19 +18222,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -17711,7 +18236,7 @@
     {
       "id": "upgrade-card-3-text",
       "name": "Upgrade3Text",
-      "parent": "upgrade-card-3-words",
+      "parent": "upgrade-card-3-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -17732,19 +18257,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
@@ -17753,14 +18265,14 @@
           "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 2
+          "order": 1
         }
       }
     },
     {
       "id": "upgrade-card-3-title",
       "name": "Upgrade3Title",
-      "parent": "upgrade-card-3-words",
+      "parent": "upgrade-card-3-lines",
       "components": {
         "weave.style": {
           "classes": [
@@ -17781,27 +18293,15 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "rich": true,
           "bounds": [
             0.0,
             0.0
-          ]
+          ],
+          "wrap": "word"
         },
         "sindri.ui.box": {
-          "order": 1
+          "order": 0
         }
       }
     },
@@ -18370,7 +18870,7 @@
           "anchor": "center",
           "layer": 131,
           "draw": "sliced",
-          "border_scale": 0.0014
+          "border_scale": 0.0024
         },
         "sindri.ui.box": {
           "order": 0
@@ -18400,19 +18900,6 @@
             1,
             1
           ],
-          "shadow": {
-            "offset": [
-              0.0,
-              -0.003
-            ],
-            "color": [
-              0.0,
-              0.02,
-              0.05,
-              0.6
-            ],
-            "softness": 0.003
-          },
           "bounds": [
             0.0,
             0.0

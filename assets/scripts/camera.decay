@@ -24,6 +24,9 @@ script CameraRig {
     // Nearer than the board needs, below 1: the title draws the island in.
     var zoom: number = 1.0;
     var applied: number = 1.0;
+    // Leaning in on a blow, or out as the sea comes up: a share of the view,
+    // settling back by itself.
+    var push: number = 0.0;
 
     var enabled: bool = false;
     var home_position: Vec3 = Vec3(0.0, 0.0, 0.0);
@@ -140,19 +143,26 @@ script CameraRig {
         }
     }
 
+    // Leans in by `amount` of the view (out, below 0) and settles back.
+    fn lean_in(amount: number) {
+        if abs(amount) > abs(push) { push = amount; }
+    }
+
     fn set_zoom(value: number) {
         zoom = value;
     }
 
     fn update(dt: number) {
         turn(dt);
-        if abs(Viewport.aspect - aspect) < 0.001 && abs(zoom - applied) < 0.0001 { return; }
+        push *= max(0.0, 1.0 - dt * 4.5);
+        if abs(push) < 0.0005 { push = 0.0; }
+        if abs(Viewport.aspect - aspect) < 0.001 && abs(zoom * (1.0 - push) - applied) < 0.0001 { return; }
         aspect = Viewport.aspect;
-        applied = zoom;
+        applied = zoom * (1.0 - push);
         var size = board_height;
         if aspect > 0.0 && board_width / aspect > size {
             size = board_width / aspect;
         }
-        Camera.orthographic_size(this.entity, size * zoom);
+        Camera.orthographic_size(this.entity, size * applied);
     }
 }

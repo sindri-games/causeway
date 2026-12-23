@@ -35,7 +35,8 @@
           "source": "scripts/piece.decay",
           "properties": {
             "alive": false,
-            "size": 1.0
+            "size": 1.0,
+            "hollow": false
           }
         }
       }
