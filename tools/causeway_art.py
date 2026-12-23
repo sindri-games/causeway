@@ -1374,6 +1374,48 @@ def textures():
         '    "spacing": [4, 0],\n    "names": ["spark-0", "spark-1", "spark-2", "spark-3"]\n  }\n}\n')
 
 
+def write_sheet(name, size, border):
+    """The sheet beside a texture that says where its nine-slice is cut."""
+    (TEXTURES / f"{name}.sheet").write_text(
+        '{\n  "format_version": 1,\n  "size": [%d, %d],\n'
+        '  "grid": { "columns": 1, "rows": 1, "names": ["%s"] },\n'
+        '  "borders": { "": [%d, %d, %d, %d] }\n}\n' % (*size, name, border, border, border, border))
+
+
+def raised(name, size, radius, top, bottom, lip, light, border, thick=6, margin=12):
+    """A slab of the interface: a face shading from `top` to `bottom`, standing
+    on a darker lip, lit along its upper edge, with a soft shadow under it.
+    The shadow lies in `margin`, so what is seen is that much smaller."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    scale = 4
+    w, h = size
+    W, H, m, r, t = w * scale, h * scale, margin * scale, radius * scale, thick * scale
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    shadow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(shadow).rounded_rectangle((m, m + 4 * scale, W - m, H - m + 3 * scale), r, fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(4 * scale))
+    out.paste((6, 16, 24, 255), (0, 0), shadow)
+    out.putalpha(shadow)
+    slab = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(slab).rounded_rectangle((m, m, W - m, H - m), r, fill=(*lip, 255))
+    out = Image.alpha_composite(out, slab)
+    face = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(face)
+    for y in range(H):
+        f = y / (H - 1)
+        d.line((0, y, W, y), fill=(*(int(top[i] + (bottom[i] - top[i]) * f) for i in range(3)), 255))
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((m, m, W - m, H - m - t), r, fill=255)
+    out.paste(face, (0, 0), mask)
+    edge = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(edge).rounded_rectangle((m + scale, m + scale, W - m - scale, H - m - t - scale), r - scale,
+                                           outline=(*light, 150), width=int(1.5 * scale))
+    out = Image.alpha_composite(out, edge)
+    out.resize((w, h), Image.LANCZOS).save(TEXTURES / f"{name}.png")
+    write_sheet(name, size, border)
+
+
 def title_textures():
     """The title's shading, the halo behind its logo, its button plates and a
     white square to fade with. Drawn at four times their size and scaled down,
@@ -1422,68 +1464,12 @@ def title_textures():
     white = Image.new("RGBA", (4, 4), (255, 255, 255, 255))
     white.save(TEXTURES / "white.png")
 
-    # A button plate: a banner with pointed ends, a brass rim, an inner line
-    # and a diamond at each point. Ember for the way in, ink for the rest.
-    scale = 4
-    w, h = 640, 128
-    for name, top, bottom, rim in (
-        ("plate-ember", (214, 124, 56), (148, 66, 28), (255, 222, 160)),
-        ("plate-ink", (22, 46, 58), (10, 24, 32), (233, 201, 138)),
-    ):
-        big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
-        W, H = big.size
-        tip = H * 0.42
-        inset = H * 0.16
-
-        def banner(margin):
-            m = margin
-            return [(tip + m * 0.4, m), (W - tip - m * 0.4, m), (W - m * 1.6, H / 2), (W - tip - m * 0.4, H - m),
-                    (tip + m * 0.4, H - m), (m * 1.6, H / 2)]
-
-        body = Image.new("RGBA", big.size, (0, 0, 0, 0))
-        mask = Image.new("L", big.size, 0)
-        ImageDraw.Draw(mask).polygon(banner(inset), fill=255)
-        for y in range(H):
-            t = y / (H - 1)
-            c = tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
-            ImageDraw.Draw(body).line((0, y, W, y), fill=(*c, 238))
-        big.paste(body, (0, 0), mask)
-        d = ImageDraw.Draw(big)
-        d.line(banner(inset) + [banner(inset)[0]], fill=(*rim, 255), width=3 * scale, joint="curve")
-        d.line(banner(inset + 7 * scale) + [banner(inset + 7 * scale)[0]], fill=(*rim, 110), width=scale,
-               joint="curve")
-        for cx in (inset * 0.55, W - inset * 0.55):
-            r = H * 0.1
-            d.polygon([(cx, H / 2 - r), (cx + r * 0.7, H / 2), (cx, H / 2 + r), (cx - r * 0.7, H / 2)],
-                      fill=(*rim, 255))
-        big.resize((w, h), Image.LANCZOS).save(TEXTURES / f"{name}.png")
-
-    # A boon card: dark and near grey, with a light rim and corner diamonds,
-    # so a tint colors it for the warden it is for.
-    w, h = 300, 400
-    big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
-    W, H = big.size
-    d = ImageDraw.Draw(big)
-    m = 10 * scale
-    for y in range(m, H - m):
-        t = (y - m) / (H - 2 * m)
-        c = int(40 - 18 * t)
-        d.line((m, y, W - m, y), fill=(c, c + 4, c + 8, 236))
-    d.rounded_rectangle((m, m, W - m, H - m), 14 * scale, outline=(236, 226, 205, 255), width=3 * scale)
-    d.rounded_rectangle((m + 9 * scale, m + 9 * scale, W - m - 9 * scale, H - m - 9 * scale), 10 * scale,
-                        outline=(236, 226, 205, 110), width=scale)
-    # Diamonds in the corners, which a nine-slice never stretches.
-    for cx, cy in ((m + 6 * scale, m + 6 * scale), (W - m - 6 * scale, m + 6 * scale),
-                   (m + 6 * scale, H - m - 6 * scale), (W - m - 6 * scale, H - m - 6 * scale)):
-        r = 8 * scale
-        d.polygon([(cx, cy - r), (cx + r * 0.7, cy), (cx, cy + r), (cx - r * 0.7, cy)], fill=(236, 226, 205, 255))
-    big.resize((w, h), Image.LANCZOS).save(TEXTURES / "card.png")
-    # Drawn sliced, so a card keeps its rim whether it stands tall on a desk or
-    # lies wide on a phone.
-    (TEXTURES / "card.sheet").write_text(
-        '{\n  "format_version": 1,\n  "size": [300, 400],\n'
-        '  "grid": { "columns": 1, "rows": 1, "names": ["card"] },\n'
-        '  "borders": { "": [40, 40, 40, 40] }\n}\n')
+    # Buttons: a raised slab with a lip under it, coral for the way on and paper
+    # for the rest. Sliced, so one drawing fits every size.
+    raised("plate-ember", (160, 96), 24, (240, 112, 78), (219, 80, 52), (150, 42, 28), (255, 190, 150), 44)
+    raised("plate-ink", (160, 96), 24, (255, 247, 228), (242, 226, 188), (176, 148, 98), (255, 255, 250), 44)
+    # A card, in near white paper so a tint colors it for the warden it is for.
+    raised("card", (160, 160), 22, (255, 251, 242), (246, 238, 222), (178, 168, 150), (255, 255, 255), 44)
 
 
 # --- The HUD ---------------------------------------------------------------------
@@ -1498,47 +1484,50 @@ def hud_textures():
 
     scale = 4
 
-    def sheet(name, size, border):
-        (TEXTURES / f"{name}.sheet").write_text(
-            '{\n  "format_version": 1,\n  "size": [%d, %d],\n'
-            '  "grid": { "columns": 1, "rows": 1, "names": ["%s"] },\n'
-            '  "borders": { "": [%d, %d, %d, %d] }\n}\n' % (*size, name, border, border, border, border))
+    # A panel: a sheet of chart paper, raised off the world.
+    raised("frame", (160, 160), 22, (252, 243, 222), (243, 229, 196), (178, 150, 102), (255, 255, 248), 44)
+    # A small raised key, for the view's buttons.
+    raised("chip", (96, 96), 16, (255, 247, 228), (242, 226, 188), (176, 148, 98), (255, 255, 250), 34, thick=4,
+           margin=8)
 
-    # A panel: ink deepening downwards inside a brass rule, a fainter rule
-    # within it, and a bracket and rivet at each corner, which a nine-slice
-    # keeps whole however the panel is stretched.
-    w = h = 240
-    big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
-    W, H = big.size
-    d = ImageDraw.Draw(big)
-    m = 8 * scale
-    body = Image.new("RGBA", big.size, (0, 0, 0, 0))
-    for y in range(H):
-        t = y / H
-        body_line = (int(18 - 8 * t), int(36 - 14 * t), int(46 - 16 * t), 238)
-        ImageDraw.Draw(body).line((0, y, W, y), fill=body_line)
-    mask = Image.new("L", big.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((m, m, W - m, H - m), 12 * scale, fill=255)
-    big.paste(body, (0, 0), mask)
-    d.rounded_rectangle((m, m, W - m, H - m), 12 * scale, outline=(*BRASS, 255), width=2 * scale)
-    d.rounded_rectangle((m + 7 * scale, m + 7 * scale, W - m - 7 * scale, H - m - 7 * scale), 8 * scale,
-                        outline=(*BRASS, 70), width=scale)
-    d.line((m + 16 * scale, m + 4 * scale, W - m - 16 * scale, m + 4 * scale), fill=(255, 240, 210, 40),
-           width=scale)
-    arm, thick = 34 * scale, 7 * scale
-    for sx, sy in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
-        cx = m if sx > 0 else W - m
-        cy = m if sy > 0 else H - m
-        d.polygon([(cx - sx * scale, cy - sy * scale), (cx + sx * arm, cy - sy * scale),
-                   (cx + sx * arm, cy + sy * (thick - scale)), (cx + sx * (thick - scale), cy + sy * (thick - scale)),
-                   (cx + sx * (thick - scale), cy + sy * arm), (cx - sx * scale, cy + sy * arm)],
-                  fill=(*BRASS, 255))
-        r = 7 * scale
-        rx, ry = cx + sx * 2 * scale, cy + sy * 2 * scale
-        d.polygon([(rx, ry - r), (rx + r, ry), (rx, ry + r), (rx - r, ry)], fill=(255, 226, 150, 255),
-                  outline=(120, 86, 40, 255))
-    big.resize((w, h), Image.LANCZOS).save(TEXTURES / "frame.png")
-    sheet("frame", (w, h), 48)
+    # What the panels say in pictures: white, for a tint to color.
+    def icon(name, draw, size=64):
+        big = Image.new("RGBA", (size * scale, size * scale), (0, 0, 0, 0))
+        draw(ImageDraw.Draw(big), size * scale / 64)
+        big.resize((size, size), Image.LANCZOS).save(TEXTURES / f"icon-{name}.png")
+
+    white = (255, 255, 255, 255)
+
+    def wave(d, k):
+        for y in (20, 36, 52):
+            points = [(x * k, (y + 5.5 * math.sin(x / 64 * math.tau * 1.5)) * k) for x in range(4, 61)]
+            d.line(points, fill=white, width=int(7 * k), joint="curve")
+
+    def star(d, k):
+        d.polygon([((32 + math.sin(i * math.pi / 5) * (28 if i % 2 == 0 else 12.5)) * k,
+                    (34 - math.cos(i * math.pi / 5) * (28 if i % 2 == 0 else 12.5)) * k) for i in range(10)], fill=white)
+
+    def dot(d, k):
+        d.ellipse((8 * k, 8 * k, 56 * k, 56 * k), fill=white)
+
+    def ring(d, k):
+        d.ellipse((2 * k, 2 * k, 62 * k, 62 * k), outline=white, width=int(5 * k))
+
+    def check(d, k):
+        d.ellipse((2 * k, 2 * k, 62 * k, 62 * k), fill=(255, 255, 255, 255))
+        d.line([(18 * k, 33 * k), (28 * k, 44 * k), (47 * k, 21 * k)], fill=(255, 250, 236, 0), width=int(8 * k),
+               joint="curve")
+
+    def arrow(left):
+        def draw(d, k):
+            xs = (42, 20, 42) if left else (22, 44, 22)
+            d.line([(xs[0] * k, 12 * k), (xs[1] * k, 32 * k), (xs[2] * k, 52 * k)], fill=white, width=int(10 * k),
+                   joint="curve")
+        return draw
+
+    for name, draw in (("wave", wave), ("star", star), ("dot", dot), ("ring", ring), ("check", check),
+                       ("left", arrow(True)), ("right", arrow(False))):
+        icon(name, draw)
 
     # A lantern of the Hearth, burning, and the same lantern gone out.
     w, h = 48, 64
@@ -1569,26 +1558,6 @@ def hud_textures():
                   fill=(*brass, 255), outline=(*dark, 255))
         big.resize((w, h), Image.LANCZOS).save(TEXTURES / f"{name}.png")
 
-    # A chip for the view's buttons: ink inside a brass edge, lit along the top.
-    w, h = 96, 72
-    big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
-    W, H = big.size
-    d = ImageDraw.Draw(big)
-    m = 4 * scale
-    for y in range(m, H - m):
-        t = (y - m) / (H - 2 * m)
-        d.line((m, y, W - m, y), fill=(int(30 - 16 * t), int(58 - 26 * t), int(70 - 30 * t), 245))
-    mask = Image.new("L", big.size, 0)
-    ImageDraw.Draw(mask).rounded_rectangle((m, m, W - m, H - m), 14 * scale, fill=255)
-    chip = Image.new("RGBA", big.size, (0, 0, 0, 0))
-    chip.paste(big, (0, 0), mask)
-    d = ImageDraw.Draw(chip)
-    d.rounded_rectangle((m, m, W - m, H - m), 14 * scale, outline=(*BRASS, 255), width=3 * scale)
-    d.line((m + 14 * scale, m + 5 * scale, W - m - 14 * scale, m + 5 * scale), fill=(255, 240, 210, 70),
-           width=2 * scale)
-    chip.resize((w, h), Image.LANCZOS).save(TEXTURES / "chip.png")
-    sheet("chip", (w, h), 24)
-
 
 def route_textures():
     """A stop on the route map: a pale disc in a ring, with a diamond at its
@@ -1600,9 +1569,9 @@ def route_textures():
     big = Image.new("RGBA", (w * scale, h * scale), (0, 0, 0, 0))
     d = ImageDraw.Draw(big)
     S = scale
-    d.ellipse((4 * S, 4 * S, 60 * S, 60 * S), fill=(40, 52, 60, 235), outline=(255, 255, 255, 255), width=4 * S)
-    d.ellipse((11 * S, 11 * S, 53 * S, 53 * S), outline=(255, 255, 255, 110), width=S)
-    d.polygon([(32 * S, 18 * S), (44 * S, 32 * S), (32 * S, 46 * S), (20 * S, 32 * S)], fill=(255, 255, 255, 255))
+    d.ellipse((4 * S, 4 * S, 60 * S, 60 * S), fill=(255, 255, 255, 255))
+    d.ellipse((11 * S, 11 * S, 53 * S, 53 * S), fill=(255, 250, 238, 255), outline=(200, 200, 200, 255), width=S)
+    d.polygon([(32 * S, 18 * S), (44 * S, 32 * S), (32 * S, 46 * S), (20 * S, 32 * S)], fill=(150, 150, 150, 255))
     big.resize((w, h), Image.LANCZOS).save(TEXTURES / "node.png")
 
 
@@ -1681,7 +1650,8 @@ def portraits():
         build, palette, _ = FIGURES[name]
         m = Mesh()
         build(m, "idle")
-        figure = render_figure(m, palette, big, centre=0.92, half=0.52)
+        m.reshape(BUILD[name])
+        figure = render_figure(m, palette, big, centre=1.06, half=0.6)
         disc = Image.new("RGBA", (big, big), (0, 0, 0, 0))
         mask = Image.new("L", (big, big), 0)
         inset = 10 * scale

@@ -23,7 +23,8 @@ shared fn image_alpha(name: String) -> number {
     return e.ui_image.tint.a;
 }
 
-// Words in color `rgb` (six hex digits) at `alpha`; nothing at all when they
+// Words in color `rgb` (six hex digits, which a span takes as light rather than
+// as sRGB: ink that should look like #22323c is written 04080b) at `alpha`; nothing at all when they
 // are gone, so an invisible line costs no glyphs.
 shared fn fade_words(name: String, text: String, rgb: String, alpha: number) {
     let e = World.find(name);

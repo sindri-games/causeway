@@ -129,12 +129,12 @@ script TitleShow {
         fade("TitleLogo", ramp(1.1, 2.6));
         words("TitleTagline", "Hold the islands  ·  Turn the tide", "f3e3bf", ramp(2.0, 3.0));
         plate("BeginButton", "Begin a crossing", "fff4dc", ramp(2.5, 3.3));
-        plate("HowToButton", "How to play", "e9dcc0", ramp(2.7, 3.5));
+        plate("HowToButton", "How to play", "04080c", ramp(2.7, 3.5));
         let crossings = Save.number("crossings", 0.0);
         var record = "No warden has yet held the whole causeway.";
         if crossings == 1.0 { record = "One crossing made."; }
         if crossings > 1.0 { record = "Crossings made: " + crossings; }
-        words("TitleRecord", record, "9fb4bf", ramp(3.0, 3.8));
+        words("TitleRecord", record, "c5d3d9", ramp(3.0, 3.8));
         var prompt = "";
         // A phone has no Enter key to be told about.
         if Viewport.aspect >= 1.0 && clock > 3.8 {
@@ -142,7 +142,7 @@ script TitleShow {
         }
         words("TitlePrompt", prompt, "c9d6dc", 0.4 + 0.35 * (0.5 + 0.5 * sin(clock * 2.6)));
         if howto_open {
-            plate("HowToClose", "Back", "e9dcc0", 1.0);
+            plate("HowToClose", "Back", "04080c", 1.0);
         }
 
         // Nothing is pressed before there is something to see, except by a
@@ -191,7 +191,7 @@ script TitleShow {
         }
         words("TitleTagline", "Hold the islands  ·  Turn the tide", "f3e3bf", out);
         plate("BeginButton", "Begin a crossing", "fff4dc", out);
-        plate("HowToButton", "How to play", "e9dcc0", out);
+        plate("HowToButton", "How to play", "04080c", out);
         words("TitleRecord", "", "9fb4bf", 0.0);
         words("TitlePrompt", "", "c9d6dc", 0.0);
         let dip = 0.45;

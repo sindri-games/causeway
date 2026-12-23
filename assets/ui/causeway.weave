@@ -1,13 +1,18 @@
-/* Causeway's screens: a captain's log on the sea. Ink-dark panels with a
-   brass edge, small caps for the names of things, and the board left as clear
-   as it can be -- the HUD hugs the corners and the middle belongs to the
-   island. */
+/* Causeway's screens: chart paper and ink. Every panel is a sheet of warm
+   paper standing a little off the world, dark ink on it, with coral for the
+   way on and sea-green for what the island adds. The HUD hugs the corners and
+   the middle belongs to the island.
+
+   A panel's sheet is an image (`.frame`) laid out of the flow behind its
+   words. `100%` is the panel without its padding, so the sheet adds that back:
+   change a panel's padding and its frame's `calc()` together. The image's own
+   shadow takes a further 9px or so inside its edge. */
 
 .panel {
-    background: #0b1a22e0;
-    border-color: #e9c98a55;
-    border-width: 1.5px;
-    border-radius: 10px;
+    background: #fbf1da;
+    border-color: #b29666;
+    border-width: 2px;
+    border-radius: 18px;
 }
 
 /* --- The HUD ------------------------------------------------------------- */
@@ -21,52 +26,18 @@
 /* An anchored element is placed by its middle, so each corner panel sits
    half its own size in from the margin. */
 .status {
-    width: 320px;
-    height: 152px;
-    x: 180px;
-    y: -96px;
+    width: 326px;
+    height: 184px;
+    x: 175px;
+    y: -104px;
     anchor: top_left;
-    padding: 16px 20px;
+    padding: 24px 30px;
     direction: column;
-    gap: 2px;
+    gap: 5px;
     align-items: start;
+    justify-content: center;
 }
 
-.island-name {
-    width: 100%;
-    height: 40px;
-    color: #f3d79a;
-    font-size: 34px;
-    line-height: 40px;
-    text-align: start;
-}
-
-.status-line {
-    width: 100%;
-    height: 24px;
-    color: #e8eef2;
-    font-size: 19px;
-    line-height: 24px;
-    text-align: start;
-}
-
-.dim {
-    color: #9fb4bf;
-}
-
-.hearth {
-    width: 300px;
-    height: 92px;
-    x: -170px;
-    y: -66px;
-    anchor: top_right;
-    padding: 12px;
-    direction: column;
-    gap: 2px;
-    align-items: center;
-}
-
-/* A HUD panel's framed back: out of the flow, filling its panel. */
 .frame {
     position: absolute;
     x: 0px;
@@ -75,168 +46,254 @@
     height: 100%;
 }
 
+.status-frame { width: calc(100% + 60px); height: calc(100% + 48px); }
+.hearth-frame { width: calc(100% + 48px); height: calc(100% + 40px); }
+.card-frame { width: calc(100% + 60px); height: calc(100% + 52px); }
+
+.island-name {
+    width: 100%;
+    height: 32px;
+    color: #22323c;
+    font-size: 28px;
+    line-height: 32px;
+    text-align: start;
+}
+
+.round-pips {
+    width: 100%;
+    height: 14px;
+    direction: row;
+    gap: 5px;
+    align-items: center;
+    justify-content: start;
+}
+
+.round-pip { width: 15px; height: 15px; }
+
+.status-line {
+    width: 100%;
+    height: 21px;
+    color: #3f4d52;
+    font-size: 17px;
+    line-height: 21px;
+    text-align: start;
+}
+
+.icon-row {
+    width: 100%;
+    height: 21px;
+    direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: start;
+}
+
+.icon-row > .status-line { width: calc(100% - 26px); }
+.row-icon { width: 18px; height: 18px; }
+
+.dim {
+    color: #7a7258;
+}
+
+.hearth {
+    width: 338px;
+    height: 112px;
+    x: -181px;
+    y: -68px;
+    anchor: top_right;
+    padding: 20px 24px;
+    direction: column;
+    gap: 3px;
+    align-items: center;
+    justify-content: center;
+}
+
 .hearth-lamps {
     width: 100%;
-    height: 34px;
+    height: 40px;
     direction: row;
-    gap: 2px;
+    gap: 1px;
     justify-content: center;
     align-items: center;
 }
 
 .hearth-lamp {
-    width: 22px;
-    height: 30px;
+    width: 23px;
+    height: 33px;
 }
 
 .hearth-title {
     width: 100%;
-    height: 24px;
-    color: #f3d79a;
+    height: 22px;
+    color: #22323c;
     font-size: 20px;
-    line-height: 24px;
-    letter-spacing: 3px;
+    line-height: 22px;
+    letter-spacing: 1px;
     text-align: center;
 }
 
-.hearth-pips {
-    width: 100%;
-    height: 32px;
-    font-size: 28px;
-    line-height: 32px;
-    letter-spacing: 3px;
-    text-align: end;
-}
-
 .card {
-    width: 530px;
-    height: 230px;
-    x: 285px;
-    y: 135px;
+    width: 520px;
+    height: 236px;
+    x: 272px;
+    y: 130px;
     anchor: bottom_left;
-    padding: 20px 24px;
+    padding: 26px 30px;
     direction: row;
-    gap: 14px;
-    align-items: start;
+    gap: 16px;
+    align-items: center;
 }
 
 .card-portrait {
-    width: 112px;
-    height: 112px;
+    width: 118px;
+    height: 118px;
 }
 
 .card-words {
-    width: 350px;
+    width: 326px;
     height: auto;
     direction: column;
-    gap: 4px;
+    gap: 6px;
     align-items: start;
 }
 
 .unit-name {
     width: 100%;
-    height: 36px;
-    color: #f3d79a;
-    font-size: 30px;
-    line-height: 36px;
+    height: 32px;
+    color: #22323c;
+    font-size: 29px;
+    line-height: 32px;
     text-align: start;
 }
 
-.unit-stats, .skill-name {
+.unit-stats {
     width: 100%;
-    height: 24px;
-    color: #e8eef2;
-    font-size: 19px;
-    line-height: 24px;
+    height: 22px;
+    color: #3f4d52;
+    font-size: 18px;
+    line-height: 22px;
     text-align: start;
 }
+
+/* What the warden does, and the button that readies it. */
+.skill-band {
+    width: 100%;
+    height: auto;
+    padding: 8px 12px;
+    direction: column;
+    gap: 1px;
+    align-items: start;
+    background: #ecdcb4;
+    border-radius: 10px;
+    transition: background 90ms ease;
+}
+
+.skill-band:hover { background: #f7dfa0; }
+.skill-band:active { background: #dcc690; }
 
 .skill-name {
-    color: #ffcf7a;
+    width: 100%;
+    height: 22px;
+    color: #c4431f;
+    font-size: 18px;
+    line-height: 22px;
+    text-align: start;
 }
 
 .skill-text, .unit-hint, .preview {
     width: 100%;
     height: auto;
-    color: #c9d6dc;
-    font-size: 17px;
-    line-height: 22px;
+    color: #33434a;
+    font-size: 16px;
+    line-height: 20px;
     text-align: start;
     text-wrap: word;
 }
 
 .unit-hint {
-    color: #8fa7b2;
+    color: #857a5c;
+    font-size: 15px;
+    line-height: 18px;
 }
 
 .preview {
-    color: #ffd27a;
+    color: #b8431f;
+}
+
+/* The wardens on the island, over the card. */
+.party {
+    width: 300px;
+    height: 68px;
+    x: 180px;
+    y: 284px;
+    anchor: bottom_left;
+    direction: row;
+    gap: 6px;
+    align-items: center;
+    justify-content: start;
+}
+
+.party-slot { width: 64px; height: 64px; }
+
+.party-ring {
+    position: absolute;
+    x: 0px;
+    y: 0px;
+    width: 72px;
+    height: 72px;
+}
+
+.party-done {
+    position: absolute;
+    x: 21px;
+    y: 21px;
+    width: 24px;
+    height: 24px;
 }
 
 .actions {
-    width: 600px;
-    height: 66px;
-    x: -320px;
-    y: 50px;
+    width: 640px;
+    height: 82px;
+    x: -336px;
+    y: 54px;
     anchor: bottom_right;
     direction: row;
-    gap: 12px;
+    gap: 0px;
     justify-content: end;
     align-items: center;
-}
-
-.button {
-    background: #12303a;
-    border-color: #e9c98a88;
-    border-width: 1.5px;
-    border-radius: 9px;
-    transition: background 90ms ease, border-color 90ms ease;
-}
-
-.button:hover {
-    background: #1d4a57;
-    border-color: #ffe2a6;
-}
-
-.button:active {
-    background: #0b222a;
-}
-
-.button.small {
-    width: 150px;
-    height: 48px;
-}
-
-.button.primary {
-    width: 190px;
-    height: 56px;
-    background: #b5642a;
-    border-color: #ffd58a;
-}
-
-.button.primary:hover {
-    background: #d07733;
-}
-
-.button.wide {
-    width: 300px;
-    height: 58px;
 }
 
 .button-label {
     width: 100%;
     height: 100%;
-    color: #fff4dc;
-    font-size: 21px;
-    line-height: 26px;
+    color: #22323c;
+    font-size: 19px;
+    line-height: 24px;
     text-align: center;
 }
 
+/* A compact quarter-turn pair under the Hearth, reachable with either hand. */
+.view-controls {
+    anchor: top_right;
+    x: -112px;
+    y: -154px;
+    width: 200px;
+    height: 58px;
+    direction: row;
+    gap: 0px;
+    align-items: center;
+    justify-content: end;
+}
+
+.chip-button.rotate { width: 58px; height: 58px; }
+.chip-button.rotate.top { width: 78px; }
+.chip-icon { position: absolute; x: 0px; y: 1px; width: 19px; height: 19px; }
+
 .banner {
-    width: 620px;
-    height: 112px;
+    width: 560px;
+    height: 120px;
     x: 0px;
-    y: -80px;
+    y: -78px;
     anchor: top;
     direction: column;
     gap: 2px;
@@ -244,38 +301,37 @@
     justify-content: center;
 }
 
-/* A soft dark cloud under the words, out of the column's flow. */
+/* The sheet under the words, out of the column's flow. */
 .banner-halo {
     position: absolute;
     x: 0px;
     y: 0px;
-    width: 930px;
-    height: 230px;
+    width: 560px;
+    height: 120px;
 }
 
 .banner-title {
-    width: 100%;
-    height: 50px;
-    color: #f3d79a;
-    font-size: 42px;
-    line-height: 50px;
+    width: 480px;
+    height: 42px;
+    font-size: 36px;
+    line-height: 42px;
     text-align: center;
 }
 
 .banner-text {
-    width: 100%;
+    width: 480px;
     height: auto;
-    color: #d5e0e5;
-    font-size: 19px;
-    line-height: 24px;
+    font-size: 18px;
+    line-height: 22px;
     text-align: center;
     text-wrap: word;
 }
 
 /* --- The screens between islands ------------------------------------------ */
 
-/* Built like the title: the board dimmed and shaded behind a column of words,
-   all brought in by `screens.decay`. */
+/* The board dimmed and shaded behind a column of words, all brought in by
+   `screens.decay`: on a sheet of their own where they are all there is, over
+   the board where there are cards to choose from. */
 
 .screen-root, .screen-dim {
     width: 100vw;
@@ -302,45 +358,50 @@
     height: 80vh;
 }
 
+.screen-sheet {
+    width: 112vh;
+    max-width: 96vw;
+    height: 64vh;
+}
+
 .screen-column {
-    width: 140vh;
+    width: 150vh;
     max-width: 96vw;
     height: auto;
     direction: column;
-    gap: 1.2vh;
+    gap: 1vh;
     align-items: center;
 }
 
 .screen-kicker {
     width: 100%;
-    height: 3.4vh;
-    font-size: 2.4vh;
+    height: 3.2vh;
+    font-size: 2.5vh;
     line-height: 3vh;
-    letter-spacing: 0.8vh;
+    letter-spacing: 0.35vh;
     text-align: center;
 }
 
 .screen-title {
     width: 100%;
-    height: 11vh;
-    font-size: 9.5vh;
-    line-height: 11vh;
-    letter-spacing: 0.3vh;
+    height: 9.4vh;
+    font-size: 8.2vh;
+    line-height: 9.4vh;
     text-align: center;
 }
 
 .screen-ornament {
     width: 100%;
-    height: 3vh;
-    font-size: 2.4vh;
-    line-height: 3vh;
-    letter-spacing: 0.6vh;
+    height: 2.6vh;
+    font-size: 2.2vh;
+    line-height: 2.6vh;
+    letter-spacing: 0.5vh;
     text-align: center;
 }
 
 .screen-text {
     width: 80vh;
-    max-width: 90vw;
+    max-width: 88vw;
     height: auto;
     font-size: 2.8vh;
     line-height: 3.8vh;
@@ -351,43 +412,53 @@
 .screen-stats {
     width: 100%;
     height: 3.4vh;
-    font-size: 2.2vh;
+    font-size: 2.4vh;
     line-height: 3vh;
-    letter-spacing: 0.3vh;
     text-align: center;
 }
 
 .boons {
-    width: 136vh;
+    width: 150vh;
     max-width: 96vw;
-    height: 40vh;
+    height: 46vh;
     direction: row;
-    gap: 2.4vh;
+    gap: 1vh;
     justify-content: center;
     align-items: center;
 }
 
 .boon-card {
-    width: 30vh;
-    height: 40vh;
+    width: 34vh;
+    height: 46vh;
 }
 
-.boon-art, .boon-words {
+.boon-art {
     width: 100%;
     height: 100%;
 }
 
+/* Inside the card's edge, shadow and lip and all. */
 .boon-words {
-    padding: 3vh;
+    width: 26vh;
+    height: 38vh;
     direction: column;
-    gap: 1.2vh;
+    gap: 1.6vh;
+    align-items: center;
+    justify-content: center;
+}
+
+.boon-lines {
+    width: 100%;
+    height: auto;
+    direction: column;
+    gap: 0.6vh;
     align-items: center;
     justify-content: center;
 }
 
 .boon-face {
-    width: 13vh;
-    height: 13vh;
+    width: 15vh;
+    height: 15vh;
 }
 
 /* The mark lies over the face, for a card no warden's portrait fits. */
@@ -397,16 +468,16 @@
     y: 0px;
     width: 100%;
     height: 100%;
-    font-size: 7vh;
-    line-height: 13vh;
+    font-size: 9vh;
+    line-height: 15vh;
     text-align: center;
 }
 
 .boon-title {
     width: 100%;
-    height: 4.6vh;
+    height: 4vh;
     font-size: 3.4vh;
-    line-height: 4.2vh;
+    line-height: 4vh;
     text-align: center;
 }
 
@@ -414,97 +485,97 @@
     width: 100%;
     height: auto;
     font-size: 2.3vh;
-    line-height: 3vh;
+    line-height: 2.9vh;
     text-align: center;
     text-wrap: word;
 }
 
+/* The key that takes the card, in its corner. */
 .boon-key {
-    width: 100%;
+    position: absolute;
+    x: 12.4vh;
+    y: 18.6vh;
+    width: 4vh;
     height: 3vh;
-    font-size: 2vh;
-    line-height: 2.6vh;
-    letter-spacing: 0.4vh;
+    font-size: 2.3vh;
+    line-height: 3vh;
     text-align: center;
 }
 
 /* The muster's six wardens, three to a row, and the two roads at a fork:
    the same cards, shaped for more words. */
 .boons.heros {
-    height: 21vh;
-    gap: 2vh;
+    width: 160vh;
+    height: 24vh;
 }
 
 .boon-card.hero-card {
-    width: 46vh;
-    height: 21vh;
+    width: 52vh;
+    height: 24vh;
 }
 
 .boon-words.hero-words {
-    padding: 1.6vh;
-    gap: 0.5vh;
+    width: 44.5vh;
+    height: 18vh;
+    direction: row;
+    gap: 1.8vh;
 }
 
+.boon-lines.hero-lines { width: 29.5vh; align-items: start; }
+
 .boon-face.hero-face {
-    width: 8vh;
-    height: 8vh;
+    width: 13vh;
+    height: 13vh;
 }
 
 .boon-mark.hero-mark {
-    font-size: 3.8vh;
-    line-height: 8vh;
-}
-
-.boon-face.road-face {
-    width: 6vh;
-    height: 6vh;
-}
-
-.boon-mark.road-mark {
-    font-size: 4vh;
-    line-height: 6vh;
+    font-size: 6vh;
+    line-height: 13vh;
 }
 
 .boon-title.hero-title {
     height: 3.6vh;
-    font-size: 3vh;
+    font-size: 3.2vh;
     line-height: 3.6vh;
+    text-align: start;
 }
 
 .boon-text.hero-text {
-    font-size: 1.9vh;
+    font-size: 2.05vh;
     line-height: 2.5vh;
+    text-align: start;
 }
 
-.boon-key.hero-key {
-    height: 2.4vh;
-    font-size: 1.7vh;
-    line-height: 2.2vh;
-}
+.boon-key.hero-key { x: 22vh; y: 8vh; }
 
 /* The muster says all it has to say on its cards and its stats line. */
-.screen-text.muster-text {
-    height: 0px;
-}
-
-.screen-text.route-text {
+.screen-text.muster-text, .screen-ornament.muster-ornament,
+.screen-text.route-text, .screen-ornament.route-ornament {
     height: 0px;
 }
 
 /* The road: a stop for each island, a column for each step. */
 .route-map {
-    width: 136vh;
+    width: 152vh;
     max-width: 96vw;
-    height: 18vh;
+    height: 28vh;
     direction: row;
-    gap: 0.6vh;
+    gap: 0.4vh;
     justify-content: center;
     align-items: center;
 }
 
+.route-sheet {
+    position: absolute;
+    x: 0px;
+    y: 0px;
+    width: 164vh;
+    height: 29vh;
+}
+
 .route-step {
-    width: 19vh;
-    height: 18vh;
+    width: 22.6vh;
+    height: 23vh;
     direction: column;
     gap: 0.4vh;
     justify-content: center;
@@ -513,44 +584,59 @@
 
 .route-stop {
     width: 100%;
-    height: 2.7vh;
+    height: 3.3vh;
     direction: row;
-    gap: 0.6vh;
+    gap: 0.7vh;
     align-items: center;
 }
 
 .route-node {
-    width: 2.4vh;
-    height: 2.4vh;
+    width: 2.7vh;
+    height: 2.7vh;
 }
 
 .route-name {
-    width: 15.6vh;
-    height: 2.7vh;
-    font-size: 1.55vh;
-    line-height: 1.8vh;
+    width: 19vh;
+    height: 3.3vh;
+    font-size: 2.1vh;
+    line-height: 2.5vh;
     text-align: start;
-    text-wrap: word;
 }
 
 .route-link {
-    width: 2vh;
-    height: 0.3vh;
+    width: 1.8vh;
+    height: 0.4vh;
 }
 
 .boons.roads {
-    height: 32vh;
+    height: 34vh;
 }
 
 .boon-card.road-card {
-    width: 56vh;
-    height: 32vh;
+    width: 74vh;
+    height: 34vh;
 }
 
-.boon-text.road-text {
-    font-size: 2.2vh;
-    line-height: 2.9vh;
+.boon-words.road-words { width: 63vh; height: 26vh; gap: 0.6vh; }
+
+.boon-face.road-face {
+    width: 5vh;
+    height: 4vh;
 }
+
+.boon-mark.road-mark {
+    font-size: 4vh;
+    line-height: 5vh;
+}
+
+.boon-title.road-title { height: 4.4vh; font-size: 3.8vh; line-height: 4.4vh; }
+
+.boon-text.road-text {
+    font-size: 2.35vh;
+    line-height: 3vh;
+}
+
+.boon-key.road-key { x: 32vh; y: 12.4vh; }
 
 /* --- The title ------------------------------------------------------------------ */
 
@@ -604,33 +690,38 @@
     anchor: top_left;
 }
 
-.title-tagline {
+.title-tagline-box {
     width: 84vh;
     height: 4vh;
     x: 46vh;
     y: -53vh;
     anchor: top_left;
-    font-size: 2.5vh;
-    line-height: 3vh;
-    letter-spacing: 0.7vh;
+}
+
+.title-tagline {
+    width: 100%;
+    height: 100%;
+    font-size: 2.9vh;
+    line-height: 3.6vh;
+    letter-spacing: 0.25vh;
     text-align: center;
 }
 
 .title-menu {
     width: 60vh;
-    height: 23.6vh;
+    height: 28vh;
     x: 46vh;
     y: 25vh;
     anchor: bottom_left;
     direction: column;
-    gap: 1.4vh;
+    gap: 0.2vh;
     align-items: center;
     justify-content: center;
 }
 
-.plate-button.begin { width: 52vh; height: 10.4vh; }
-.plate-button.guide { width: 34vh; height: 6.8vh; }
-.plate-button.close { width: 30vh; height: 6vh; }
+.plate-button.begin { width: 52vh; height: 12vh; }
+.plate-button.guide { width: 38vh; height: 10vh; }
+.plate-button.close { width: 30vh; height: 9.4vh; }
 
 .plate {
     width: 100%;
@@ -640,9 +731,8 @@
 .plate-label {
     width: 100%;
     height: 100%;
-    font-size: 3.3vh;
-    line-height: 4vh;
-    letter-spacing: 0.1vh;
+    font-size: 3.5vh;
+    line-height: 4.2vh;
     text-align: center;
 }
 
@@ -652,13 +742,13 @@
 }
 
 .plate-button.action {
-    width: 172px;
-    height: 54px;
+    width: 178px;
+    height: 72px;
 }
 
 .plate-button.action.end {
-    width: 214px;
-    height: 64px;
+    width: 216px;
+    height: 82px;
 }
 
 .plate-label.action {
@@ -671,15 +761,6 @@
     line-height: 28px;
 }
 
-.chip-button.rotate {
-    width: 44px;
-    height: 44px;
-}
-
-.chip-button.rotate.top {
-    width: 60px;
-}
-
 .title-record {
     width: 100%;
     height: 3vh;
@@ -688,15 +769,20 @@
     text-align: center;
 }
 
-.title-prompt {
+.title-prompt-box {
     width: 60vh;
     height: 3vh;
     x: 46vh;
     y: 6vh;
     anchor: bottom_left;
-    font-size: 1.9vh;
-    line-height: 2.4vh;
-    letter-spacing: 0.4vh;
+}
+
+.title-prompt {
+    width: 100%;
+    height: 100%;
+    font-size: 2.1vh;
+    line-height: 2.6vh;
+    letter-spacing: 0.15vh;
     text-align: center;
 }
 
@@ -707,13 +793,12 @@
     direction: column;
     gap: 0.9vh;
     align-items: center;
-    background: #0b1a22f2;
 }
 
 .howto-title {
     width: 100%;
     height: 6vh;
-    color: #f3d79a;
+    color: #22323c;
     font-size: 4.6vh;
     line-height: 5.6vh;
     text-align: center;
@@ -722,7 +807,7 @@
 .howto-head {
     width: 100%;
     height: 3.2vh;
-    color: #ffcf7a;
+    color: #c4431f;
     font-size: 2.4vh;
     line-height: 3vh;
     text-align: start;
@@ -731,7 +816,7 @@
 .howto-body {
     width: 100%;
     height: auto;
-    color: #dfe8ec;
+    color: #33434a;
     font-size: 2.1vh;
     line-height: 2.8vh;
     text-align: start;
@@ -741,85 +826,150 @@
 /* --- A phone held upright -------------------------------------------------- */
 
 @media (orientation: portrait) {
-    .status { width: 47vw; height: 144px; x: 26vw; y: -76px; padding: 28px 22px; gap: 0px; }
-    .island-name { font-size: 19px; line-height: 23px; height: 23px; }
-    .status-line { font-size: 12px; line-height: 17px; height: 17px; }
-    .hearth { width: 46vw; height: 144px; x: -25vw; y: -76px; padding: 40px 14px; }
-    .hearth-title { font-size: 14px; line-height: 18px; height: 18px; }
-    .hearth-lamps { height: 26px; gap: 0px; }
-    .hearth-lamp { width: 13px; height: 18px; }
-    .card { width: 94vw; height: 176px; x: 50vw; y: 132px; padding: 26px 26px; gap: 8px; }
-    .card-portrait { width: 64px; height: 64px; }
-    .card-words { width: 60vw; gap: 2px; }
-    .unit-name { font-size: 20px; line-height: 24px; height: 24px; }
-    .unit-stats, .skill-name { font-size: 15px; line-height: 19px; height: 19px; }
-    .skill-text, .unit-hint, .preview { font-size: 12px; line-height: 16px; }
-    .actions { width: 94vw; height: 48px; x: -50vw; y: 30px; gap: 6px; justify-content: center; }
-    .plate-button.action { width: 29vw; height: 44px; }
-    .plate-button.action.end { width: 33vw; height: 48px; }
-    .plate-label.action { font-size: 14px; line-height: 18px; }
-    .plate-label.action.end { font-size: 17px; line-height: 21px; }
+    .status { width: 51vw; height: 158px; x: 26vw; y: -84px; padding: 22px 22px; gap: 3px; }
+    .status-frame { width: calc(100% + 44px); height: calc(100% + 44px); }
+    .island-name { font-size: 19px; line-height: 22px; height: 22px; }
+    .round-pips { height: 11px; gap: 3px; }
+    .round-pip { width: 11px; height: 11px; }
+    .status-line { font-size: 12.5px; line-height: 16px; height: 16px; }
+    .icon-row { height: 16px; gap: 5px; }
+    .row-icon { width: 13px; height: 13px; }
+    .icon-row > .status-line { width: calc(100% - 18px); }
+    .hearth { width: 48vw; height: 96px; x: -24.5vw; y: -53px; padding: 18px 18px; }
+    .hearth-frame { width: calc(100% + 36px); height: calc(100% + 36px); }
+    .hearth-title { font-size: 16px; line-height: 18px; height: 18px; }
+    .hearth-lamps { height: 27px; gap: 0px; }
+    .hearth-lamp { width: 12px; height: 18px; }
+    .view-controls { x: -94px; y: -126px; width: 176px; height: 54px; }
+    .chip-button.rotate { width: 54px; height: 54px; }
+    .chip-button.rotate.top { width: 68px; }
     .button-label { font-size: 15px; line-height: 19px; }
-    .banner { width: 94vw; height: 96px; y: -150px; }
-    .banner-title { font-size: 30px; line-height: 36px; height: 36px; }
+    .card { width: 98vw; height: 206px; x: 50vw; y: 176px; padding: 22px 24px; gap: 10px; }
+    .card-frame { width: calc(100% + 48px); height: calc(100% + 44px); }
+    .card-portrait { width: 70px; height: 70px; }
+    .card-words { width: calc(98vw - 128px); gap: 4px; }
+    .unit-name { font-size: 21px; line-height: 24px; height: 24px; }
+    .unit-stats, .skill-name { font-size: 15px; line-height: 18px; height: 18px; }
+    .skill-band { padding: 6px 9px; }
+    .skill-text, .unit-hint, .preview { font-size: 13px; line-height: 16px; }
+    .party { width: 220px; height: 50px; x: 122px; y: 300px; gap: 4px; }
+    .party-slot { width: 48px; height: 48px; }
+    .party-ring { width: 54px; height: 54px; }
+    .party-done { x: 16px; y: 16px; width: 18px; height: 18px; }
+    .actions { width: 98vw; height: 66px; x: -50vw; y: 38px; gap: 0px; justify-content: center; }
+    .plate-button.action { width: 31vw; height: 62px; }
+    .plate-button.action.end { width: 34vw; height: 66px; }
+    .plate-label.action { font-size: 14.5px; line-height: 18px; }
+    .plate-label.action.end { font-size: 17px; line-height: 21px; }
+    .banner { width: 96vw; height: 120px; y: -222px; }
+    .banner-halo { width: 96vw; height: 120px; }
+    .banner-title { width: 82vw; font-size: 26px; line-height: 30px; height: 30px; }
+    .banner-text { width: 82vw; font-size: 14px; line-height: 18px; }
+
     .title-shade-side { width: 1px; height: 1px; }
     .title-shade-top { height: 42vh; y: -21vh; }
     .title-shade-bottom { height: 40vh; y: 20vh; }
     .title-halo { width: 140vw; height: 70vw; x: 0px; y: -30vw; anchor: top; }
     .title-logo { width: 94vw; height: 43.5vw; x: 0px; y: -27vw; anchor: top; }
-    .title-tagline { width: 96vw; height: 6vw; x: 0px; y: -54vw; anchor: top; font-size: 3.5vw; line-height: 4.4vw; letter-spacing: 0.9vw; }
-    .title-menu { width: 92vw; height: 36vw; x: 0px; y: 30vw; anchor: bottom; gap: 2vw; }
-    .plate-button.begin { width: 82vw; height: 16.4vw; }
-    .plate-button.guide { width: 56vw; height: 11.2vw; }
-    .plate-button.close { width: 50vw; height: 10vw; }
-    .plate-label { font-size: 5.2vw; line-height: 6.2vw; }
-    .plate-label.guide, .plate-label.close { font-size: 4vw; line-height: 5vw; }
-    .title-record { height: 5vw; font-size: 3.4vw; line-height: 4.2vw; }
-    .title-prompt { width: 92vw; height: 5vw; x: 0px; y: 6vw; anchor: bottom; font-size: 3.2vw; line-height: 4vw; }
-    .howto { width: 92vw; padding: 5vw; gap: 1.6vw; }
+    .title-tagline-box { width: 96vw; height: 6vw; x: 0px; y: -54vw; anchor: top; }
+    .title-tagline { font-size: 4.4vw; line-height: 5.4vw; letter-spacing: 0.3vw; }
+    .title-menu { width: 92vw; height: 46vw; x: 0px; y: 34vw; anchor: bottom; gap: 0.6vw; }
+    .plate-button.begin { width: 82vw; height: 19vw; }
+    .plate-button.guide { width: 60vw; height: 16vw; }
+    .plate-button.close { width: 50vw; height: 15vw; }
+    .plate-label { font-size: 5.6vw; line-height: 6.6vw; }
+    .plate-label.guide, .plate-label.close { font-size: 4.4vw; line-height: 5.4vw; }
+    .title-record { height: 5vw; font-size: 3.6vw; line-height: 4.4vw; }
+    .title-prompt-box { width: 92vw; height: 5vw; x: 0px; y: 6vw; anchor: bottom; }
+    .title-prompt { font-size: 3.4vw; line-height: 4.2vw; letter-spacing: 0px; }
+    .howto { width: 94vw; padding: 5vw; gap: 1.4vw; }
     .howto-title { height: 10vw; font-size: 8vw; line-height: 9.6vw; }
     .howto-head { height: 5.4vw; font-size: 4.2vw; line-height: 5.2vw; }
     .howto-body { font-size: 3.6vw; line-height: 4.8vw; }
+
+    .screen-column { gap: 0.5vh; }
+    .screen-sheet { width: 98vw; height: 104vw; }
+    .screen-kicker { height: 5vw; font-size: 4.2vw; line-height: 5vw; letter-spacing: 0.4vw; }
+    .screen-title { height: 12vw; font-size: 9.6vw; line-height: 12vw; }
+    .screen-ornament { height: 5vw; font-size: 3.6vw; line-height: 4.4vw; }
+    .screen-text { width: 80vw; font-size: 4.2vw; line-height: 5.6vw; }
+    .screen-stats { height: 5vw; font-size: 3.7vw; line-height: 4.6vw; }
+    .boons { width: 98vw; height: auto; direction: column; gap: 0.4vw; }
+    .boon-card { width: 97vw; height: 33vw; }
+    .boon-words { width: 82vw; height: 22vw; direction: row; gap: 3vw; }
+    .boon-lines { width: 59vw; align-items: start; }
+    .boon-face { width: 20vw; height: 20vw; }
+    .boon-mark { font-size: 10vw; line-height: 20vw; }
+    .boon-title { height: 6vw; font-size: 5.2vw; line-height: 6vw; text-align: start; }
+    .boon-text { font-size: 3.6vw; line-height: 4.5vw; text-align: start; }
+    .boon-key { x: 42vw; y: 10vw; width: 5vw; height: 4vw; font-size: 3.4vw; line-height: 4vw; }
+    .boons.heros { width: 98vw; height: auto; direction: column; gap: 0px; }
+    .boon-card.hero-card { width: 97vw; height: 24vw; }
+    .screen-title.muster-title { height: 10vw; font-size: 8.2vw; line-height: 10vw; }
+    .boon-words.hero-words { width: 84vw; height: 17vw; gap: 2.6vw; }
+    .boon-lines.hero-lines { width: 67vw; gap: 0px; }
+    .boon-face.hero-face { width: 15.4vw; height: 15.4vw; }
+    .boon-mark.hero-mark { font-size: 7vw; line-height: 15.4vw; }
+    .boon-title.hero-title { height: 5vw; font-size: 4.4vw; line-height: 5vw; }
+    .boon-text.hero-text { font-size: 3vw; line-height: 3.5vw; }
+    .boon-key.hero-key { x: 42vw; y: 7vw; }
+    .route-map { width: 92vw; height: 78vw; gap: 0px; }
+    .route-sheet { width: 99vw; height: 78vw; }
+    .route-step { width: 14.8vw; height: 66vw; gap: 0.4vw; align-items: center; }
+    .route-stop { height: 10.4vw; direction: column; gap: 0.3vw; align-items: center; }
+    .route-node { width: 4vw; height: 4vw; }
+    .route-name { width: 14.8vw; height: 6vw; font-size: 2.5vw; line-height: 2.8vw; text-align: center; text-wrap: word; }
+    .route-link { width: 0.6vw; height: 0.5vw; }
+    .boons.roads { width: 98vw; height: auto; direction: column; gap: 0px; }
+    .boon-card.road-card { width: 97vw; height: 45vw; }
+    .boon-words.road-words { width: 82vw; height: 37vw; direction: column; gap: 0.4vw; }
+    .boon-lines.road-lines { width: 80vw; }
+    .boon-face.road-face { width: 5vw; height: 5vw; }
+    .boon-mark.road-mark { font-size: 4vw; line-height: 5vw; }
+    .boon-title.road-title { height: 6vw; font-size: 5vw; line-height: 6vw; }
+    .boon-text.road-text { font-size: 3.3vw; line-height: 4.1vw; }
+    .boon-key.road-key { x: 42vw; y: 16.5vw; }
 }
 
-/* A compact quarter-turn pair under the Hearth, reachable with either hand. */
-.view-controls { anchor: top_right; x: -99px; y: -136px; width: 158px; height: 48px; direction: row; gap: 6px; }
-.button.rotate { width: 44px; height: 44px; }
-.button.rotate.top { width: 58px; }
-@media (orientation: portrait) {
-    .view-controls { x: -86px; y: -174px; }
-    .banner { y: -186px; }
-    .screen-kicker { height: 5vw; font-size: 3.6vw; line-height: 4.4vw; letter-spacing: 1vw; }
-    .screen-title { height: 13vw; font-size: 11vw; line-height: 13vw; letter-spacing: 0.3vw; }
-    .screen-ornament { height: 5vw; font-size: 3.6vw; line-height: 4.4vw; }
-    .screen-text { width: 88vw; font-size: 4.2vw; line-height: 5.6vw; }
-    .screen-stats { height: 5vw; font-size: 3.4vw; line-height: 4.4vw; }
-    .boons { width: 92vw; height: auto; direction: column; gap: 2vw; }
-    .boon-card { width: 88vw; height: 20vw; }
-    .boon-words { padding: 2vw; direction: row; gap: 3vw; }
-    .boon-face { width: 13vw; height: 13vw; }
-    .boon-mark { font-size: 7vw; line-height: 13vw; }
-    .boon-title { width: 26vw; height: 6vw; font-size: 4.4vw; line-height: 5.4vw; text-align: start; }
-    .boon-text { width: 40vw; font-size: 3.2vw; line-height: 4.2vw; text-align: start; }
-    .boon-key { width: 5vw; font-size: 3.2vw; }
-    .boons.heros { width: 92vw; height: auto; direction: column; gap: 1.6vw; }
-    .boon-card.hero-card { width: 88vw; height: 15vw; }
-    .boon-words.hero-words { padding: 1.6vw 3vw; direction: row; gap: 2.4vw; }
-    .boon-face.hero-face { width: 10vw; height: 10vw; }
-    .boon-mark.hero-mark { font-size: 5.6vw; line-height: 10vw; }
-    .boon-face.road-face { width: 9vw; height: 9vw; }
-    .boon-mark.road-mark { font-size: 5vw; line-height: 9vw; }
-    .boon-title.hero-title { width: 22vw; height: 5vw; font-size: 3.8vw; line-height: 4.8vw; text-align: start; }
-    .boon-text.hero-text { width: 46vw; font-size: 2.7vw; line-height: 3.5vw; text-align: start; }
-    .boon-key.hero-key { width: 8vw; height: 4vw; font-size: 2.6vw; line-height: 3.4vw; }
-    .screen-title.muster-title { font-size: 8.4vw; letter-spacing: 0px; }
-    .route-map { width: 96vw; height: 62vw; gap: 0.4vw; }
-    .route-step { width: 14.6vw; height: 62vw; gap: 0.6vw; align-items: center; }
-    .route-stop { height: 9.6vw; direction: column; gap: 0.2vw; align-items: center; }
-    .route-node { width: 3.6vw; height: 3.6vw; }
-    .route-name { width: 14.6vw; height: 5.6vw; font-size: 2vw; line-height: 2.4vw; text-align: center; }
-    .route-link { width: 1.4vw; height: 0.5vw; }
-    .boons.roads { width: 92vw; height: auto; direction: column; gap: 2vw; }
-    .boon-card.road-card { width: 88vw; height: 30vw; }
-    .boon-text.road-text { width: 48vw; font-size: 2.9vw; line-height: 3.8vw; text-align: start; }
+/* --- A phone on its side, or a very short window --------------------------- */
+
+@media (orientation: landscape) and (max-height: 520px) {
+    .status { width: 236px; height: 134px; x: 120px; y: -68px; padding: 16px 20px; gap: 2px; }
+    .status-frame { width: calc(100% + 40px); height: calc(100% + 32px); }
+    .island-name { font-size: 18px; line-height: 21px; height: 21px; }
+    .round-pips { height: 10px; gap: 3px; }
+    .round-pip { width: 10px; height: 10px; }
+    .status-line { font-size: 12.5px; line-height: 15px; height: 15px; }
+    .icon-row { height: 15px; gap: 5px; }
+    .row-icon { width: 13px; height: 13px; }
+    .hearth { width: 230px; height: 78px; x: -118px; y: -42px; padding: 12px 18px; gap: 0px; }
+    .hearth-frame { width: calc(100% + 36px); height: calc(100% + 24px); }
+    .hearth-title { font-size: 14px; line-height: 16px; height: 16px; }
+    .hearth-lamps { height: 26px; }
+    .hearth-lamp { width: 15px; height: 22px; }
+    .view-controls { x: -98px; y: -106px; width: 176px; height: 50px; }
+    .chip-button.rotate { width: 50px; height: 50px; }
+    .chip-button.rotate.top { width: 62px; }
+    .button-label { font-size: 14px; line-height: 18px; }
+    .card { width: 300px; height: 178px; x: 152px; y: 92px; padding: 16px 20px; gap: 0px; }
+    .card-frame { width: calc(100% + 40px); height: calc(100% + 32px); }
+    .card-portrait { width: 1px; height: 1px; }
+    .card-words { width: 256px; gap: 3px; }
+    .unit-name { font-size: 18px; line-height: 20px; height: 20px; }
+    .unit-stats, .skill-name { font-size: 13px; line-height: 16px; height: 16px; }
+    .skill-band { padding: 4px 8px; }
+    .skill-text, .unit-hint, .preview { font-size: 12px; line-height: 14px; }
+    .party { width: 200px; height: 44px; x: 114px; y: 204px; gap: 3px; }
+    .party-slot { width: 42px; height: 42px; }
+    .party-ring { width: 47px; height: 47px; }
+    .party-done { x: 14px; y: 14px; width: 16px; height: 16px; }
+    .actions { width: 420px; height: 58px; x: -216px; y: 32px; }
+    .plate-button.action { width: 122px; height: 56px; }
+    .plate-button.action.end { width: 136px; height: 60px; }
+    .plate-label.action { font-size: 13.5px; line-height: 17px; }
+    .plate-label.action.end { font-size: 16px; line-height: 20px; }
+    .banner { width: 326px; height: 96px; y: -52px; }
+    .banner-halo { width: 326px; height: 96px; }
+    .banner-title { width: 276px; font-size: 22px; line-height: 26px; height: 26px; }
+    .banner-text { width: 276px; font-size: 12.5px; line-height: 15px; }
 }

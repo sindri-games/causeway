@@ -243,6 +243,8 @@ script Atmosphere {
     // Smoke from the chimneys, and the motes rising from the rifts.
     @export let puffs_max: number = 18.0;
     @export let motes_max: number = 16.0;
+    // Drops and chips thrown up when something goes in the water or breaks.
+    @export let spray_max: number = 36.0;
 
     var shown: Mood = mood_of(0.0);
     var from: Mood = mood_of(0.0);
@@ -269,6 +271,12 @@ script Atmosphere {
     var puffs: List<Fleck> = [];
     var mote_pool: List<Entity> = [];
     var motes: List<Fleck> = [];
+    var spray_pool: List<Entity> = [];
+    var spray: List<Fleck> = [];
+    var spray_colors: List<Color> = [];
+    var next_spray: number = 0.0;
+    // How hard the sea or the lava is working at the island, easing off.
+    var surging: number = 0.0;
     // The battle says where each house and rift is and whether it is lit;
     // how lit each one is eases here, so none of them switches on or off.
     var window_at: List<Vec3> = [];
@@ -311,6 +319,14 @@ script Atmosphere {
             World.set_active(e, false);
             puff_pool.push(e);
             puffs.push(Fleck(x: 0.0, y: 0.0, z: 0.0, vx: 0.0, vy: 0.0, vz: 0.0,
+                age: 1.0, life: 0.0, seed: i * 0.618, ember: false));
+        }
+        for i in 0..spray_max {
+            let e = World.spawn(fleck);
+            World.set_active(e, false);
+            spray_pool.push(e);
+            spray_colors.push(Color(1.0, 1.0, 1.0));
+            spray.push(Fleck(x: 0.0, y: 0.0, z: 0.0, vx: 0.0, vy: 0.0, vz: 0.0,
                 age: 1.0, life: 0.0, seed: i * 0.618, ember: false));
         }
         for i in 0..motes_max {
@@ -401,6 +417,95 @@ script Atmosphere {
         rain(dt);
         smoke(dt);
         rise_from_rifts(dt);
+        throw_spray(dt);
+        surge(dt);
+    }
+
+    // --- Big moments ----------------------------------------------------------------
+
+    // Something goes into the water, or the lava: a crown of drops thrown up.
+    fn plunge(at: Vec3, molten: bool) {
+        var color = Color(0.86, 0.96, 1.0);
+        if molten { color = Color(1.0, 0.42, 0.08); }
+        throw_up(at, 14.0, 3.4, color);
+        surging = max(surging, 0.45);
+        steam(at);
+    }
+
+    // Something breaks: chips of it, low and wide.
+    fn shatter(at: Vec3, color: Color, count: number) {
+        throw_up(at, count, 2.2, color);
+    }
+
+    // The tide coming up: the whole shore works while it does, and spray goes
+    // up off the rock all round.
+    fn tide_surge(level: number, molten: bool) {
+        surging = 1.0;
+        var color = Color(0.86, 0.96, 1.0);
+        if molten { color = Color(1.0, 0.42, 0.08); }
+        for side in 0..4 {
+            let along = 25.5 + roll() * 5.0;
+            var at = Vec3(along, level, 24.2);
+            if side == 1.0 { at = Vec3(31.8, level, along); }
+            if side == 2.0 { at = Vec3(along, level, 31.8); }
+            if side == 3.0 { at = Vec3(24.2, level, along); }
+            throw_up(at, 6.0, 2.8, color);
+        }
+    }
+
+    // Drops thrown up and out from a point, oldest replaced first.
+    fn throw_up(at: Vec3, count: number, speed: number, color: Color) {
+        for k in 0..count {
+            let angle = (k + roll() * 0.7) / count * TAU;
+            let out = 0.5 + roll() * 0.7;
+            let i = next_spray;
+            next_spray = (next_spray + 1.0) % spray.length;
+            spray_colors[i] = color;
+            spray[i] = Fleck(x: at.x + cos(angle) * 0.18, y: at.y + 0.05, z: at.z + sin(angle) * 0.18,
+                vx: cos(angle) * out, vy: speed * (0.65 + roll() * 0.5), vz: sin(angle) * out,
+                age: 0.0, life: 0.7 + roll() * 0.35, seed: roll(), ember: false);
+        }
+    }
+
+    fn throw_spray(dt: number) {
+        for i in 0..spray.length {
+            var f = spray[i];
+            if f.life <= 0.0 { continue; }
+            let e = spray_pool[i];
+            f.age += dt;
+            if f.age >= f.life {
+                f.life = 0.0;
+                spray[i] = f;
+                World.set_active(e, false);
+                continue;
+            }
+            f.vy -= 8.5 * dt;
+            f.x += f.vx * dt;
+            f.y += f.vy * dt;
+            f.z += f.vz * dt;
+            spray[i] = f;
+            let k = f.age / f.life;
+            let size = (0.1 + f.seed * 0.1) * (1.0 - k * 0.6);
+            World.set_active(e, true);
+            e.transform.position = Vec3(f.x, f.y, f.z);
+            e.transform.scale = Vec3(size, size, size);
+            let c = spray_colors[i];
+            e.sprite.tint = Color(c.r, c.g, c.b, min(1.0, (1.0 - k) * 1.6));
+        }
+    }
+
+    // The water stirred, over what the mood asks of it.
+    fn surge(dt: number) {
+        if surging <= 0.0 { return; }
+        surging = max(0.0, surging - dt * 0.42);
+        let k = surging * surging * (3.0 - 2.0 * surging);
+        for tile in World.with_tag("sea") {
+            tile.sprite.shader_params.x = shown.swell + k * 0.7;
+            tile.sprite.shader_params.y = min(1.6, shown.foam + k * 0.8);
+        }
+        for tile in World.with_tag("lava") {
+            tile.sprite.shader_params.x = shown.heat + k * 0.7;
+        }
     }
 
     // --- Lights the battle places -------------------------------------------------
